@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 01 — First Phrases & Greetings</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2ED;
+  --card: #FFFFFF;
+  --accent: #2D6A4F;
+  --accent2: #B7410E;
+  --accent3: #1A5276;
+  --text: #1C1C1C;
+  --text2: #555550;
+  --text3: #888880;
+  --border: #E0DDD7;
+  --tag-vocab: #EAF4EE;
+  --tag-vocab-t: #1A5C35;
+  --tag-gram: #FEF3E8;
+  --tag-gram-t: #B7410E;
+  --tag-audio: #EAF0FB;
+  --tag-audio-t: #1A4C8A;
+  --tag-dial: #FDF0F8;
+  --tag-dial-t: #7B2060;
+  --tag-check: #F5F5F0;
+  --tag-check-t: #444440;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --radius: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.course-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 28px 40px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.course-header .meta { display: flex; flex-direction: column; gap: 4px; }
+.course-label { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.course-title { font-family: 'DM Serif Display', serif; font-size: 26px; line-height: 1.2; }
+.header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ── TIMER BAR ── */
+.timer-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  flex-wrap: wrap;
+}
+.timer-steps { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+.tstep {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  background: var(--bg);
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.tstep.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tstep.done { background: #EAF4EE; color: var(--tag-vocab-t); border-color: #C5E4CE; }
+.tstep .mins { opacity: .7; }
+.timer-clock {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--accent2);
+  min-width: 58px;
+  text-align: right;
+  cursor: pointer;
+  user-select: none;
+}
+.timer-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background .15s;
+}
+.timer-btn:hover { background: #235c42; }
+
+/* ── MAIN LAYOUT ── */
+.main { max-width: 860px; margin: 0 auto; padding: 32px 24px 60px; }
+
+/* ── SECTION CARDS ── */
+.section {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.section-meta { flex: 1; }
+.section-name { font-size: 17px; font-weight: 600; color: var(--text); }
+.section-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
+.section-time {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  white-space: nowrap;
+}
+.section-body { padding: 22px 24px; }
+
+/* ── WARMUP ── */
+.warmup-text {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.75;
+  background: var(--tag-vocab);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.warmup-question {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.warmup-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.wopt {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+}
+.wopt:hover { border-color: var(--accent); color: var(--accent); }
+.wopt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── VOCAB ── */
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.vocab-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: box-shadow .15s;
+}
+.vocab-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.09); }
+.vocab-play {
+  width: 34px; height: 34px;
+  background: var(--tag-vocab);
+  border: none;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .15s;
+  font-size: 14px;
+  color: var(--accent);
+}
+.vocab-play:hover { background: var(--accent); color: #fff; }
+.vocab-play.playing { background: var(--accent); color: #fff; }
+.vocab-en { font-size: 15px; font-weight: 600; color: var(--text); }
+.vocab-ru { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.vocab-controls { display: flex; gap: 8px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
+.btn-secondary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text2);
+  transition: all .15s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  color: #fff;
+  transition: background .15s;
+}
+.btn-primary:hover { background: #235c42; }
+
+/* ── GRAMMAR ── */
+.grammar-box {
+  background: var(--tag-gram);
+  border-left: 3px solid var(--accent2);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.grammar-rule { font-size: 15px; font-weight: 600; color: var(--accent2); margin-bottom: 8px; }
+.grammar-examples { display: flex; flex-direction: column; gap: 6px; }
+.gram-ex {
+  display: flex; align-items: baseline; gap: 10px;
+}
+.gram-en { font-size: 15px; font-weight: 500; color: var(--text); }
+.gram-ru { font-size: 13px; color: var(--text3); }
+.gram-play {
+  background: none; border: none; cursor: pointer;
+  font-size: 14px; color: var(--accent2); padding: 0 4px;
+  transition: transform .1s;
+}
+.gram-play:hover { transform: scale(1.2); }
+
+.exercise-title { font-size: 14px; font-weight: 600; color: var(--text2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.exercise-items { display: flex; flex-direction: column; gap: 10px; }
+.ex-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ex-prompt { font-size: 15px; color: var(--text); }
+.ex-input {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  width: 160px;
+  outline: none;
+  transition: border-color .15s;
+}
+.ex-input:focus { border-color: var(--accent); }
+.ex-input.correct { border-color: #27AE60; background: #EAF9EE; }
+.ex-input.wrong { border-color: #E74C3C; background: #FDECEA; }
+.ex-hint { font-size: 13px; color: var(--text3); font-style: italic; }
+.check-btn {
+  background: var(--accent);
+  color: #fff; border: none;
+  border-radius: 8px; padding: 8px 20px;
+  font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  margin-top: 12px; transition: background .15s;
+}
+.check-btn:hover { background: #235c42; }
+
+/* ── LISTENING ── */
+.audio-player {
+  background: var(--tag-audio);
+  border: 1px solid #C5D9F2;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.audio-title { font-size: 13px; font-weight: 600; color: var(--accent3); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.audio-script { font-size: 15px; line-height: 1.8; color: var(--text); margin-bottom: 14px; display: none; }
+.audio-script.show { display: block; }
+.audio-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.play-btn {
+  width: 44px; height: 44px;
+  background: var(--accent3);
+  border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 18px; color: #fff;
+  flex-shrink: 0; transition: background .15s;
+}
+.play-btn:hover { background: #14416e; }
+.play-btn.playing { background: var(--accent2); }
+.audio-label { font-size: 13px; color: var(--accent3); font-weight: 500; }
+.speed-btns { display: flex; gap: 4px; margin-left: auto; }
+.speed-btn {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 6px; padding: 3px 9px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  color: var(--text2); transition: all .15s;
+}
+.speed-btn.active { background: var(--accent3); color: #fff; border-color: var(--accent3); }
+
+.listen-questions { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.lq-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.lq-text { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+.lq-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+.lq-opt {
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 8px; padding: 5px 12px;
+  font-size: 13px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text); transition: all .15s;
+}
+.lq-opt:hover { border-color: var(--accent3); color: var(--accent3); }
+.lq-opt.correct { border-color: #27AE60; background: #EAF9EE; color: #1A6B38; font-weight: 600; }
+.lq-opt.wrong { border-color: #E74C3C; background: #FDECEA; color: #922B21; }
+
+/* ── DIALOGUE ── */
+.dialogue-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg.right { flex-direction: row-reverse; }
+.msg-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.msg-bubble {
+  max-width: 75%;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.msg .msg-bubble { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 4px 12px 12px 12px; }
+.msg.right .msg-bubble { background: var(--accent); color: #fff; border-radius: 12px 4px 12px 12px; }
+.msg-name { font-size: 11px; font-weight: 600; color: var(--text3); margin-bottom: 3px; }
+.msg.right .msg-name { text-align: right; color: rgba(255,255,255,0.7); }
+.msg-play-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 16px; margin-top: 2px;
+  color: var(--accent); transition: transform .1s;
+}
+.msg.right .msg-play-btn { color: rgba(255,255,255,0.8); }
+.msg-play-btn:hover { transform: scale(1.2); }
+
+.dialogue-practice { background: var(--tag-dial); border-left: 3px solid #C0399A; border-radius: 0 10px 10px 0; padding: 14px 18px; margin-top: 4px; }
+.dp-title { font-size: 13px; font-weight: 600; color: #7B2060; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .05em; }
+.dp-text { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+/* ── ACTIVITY ── */
+.activity-steps { display: flex; flex-direction: column; gap: 10px; }
+.act-step {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+}
+.act-num {
+  width: 28px; height: 28px;
+  background: var(--accent); color: #fff;
+  border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.act-content { flex: 1; }
+.act-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.act-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.roleplay-cards { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rcard {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 13px; flex: 1; min-width: 180px;
+}
+.rcard-role { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.rcard-text { color: var(--text2); line-height: 1.5; }
+
+/* ── CHECK ── */
+.check-intro { font-size: 15px; color: var(--text2); margin-bottom: 18px; line-height: 1.7; }
+.quiz-items { display: flex; flex-direction: column; gap: 16px; }
+.quiz-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.quiz-q { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 10px; display: flex; gap: 10px; align-items: baseline; }
+.quiz-num { font-size: 12px; font-weight: 700; color: var(--text3); min-width: 20px; }
+.quiz-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+.quiz-opt {
+  background: #fff; border: 2px solid var(--border);
+  border-radius: 8px; padding: 6px 14px;
+  font-size: 14px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text); transition: all .15s;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.selected { border-color: var(--accent); background: var(--tag-vocab); color: var(--accent); }
+.quiz-opt.correct { border-color: #27AE60; background: #EAF9EE; color: #1A6B38; font-weight: 600; }
+.quiz-opt.wrong { border-color: #E74C3C; background: #FDECEA; color: #922B21; }
+.quiz-feedback { font-size: 13px; margin-top: 8px; font-weight: 500; }
+.quiz-feedback.ok { color: #27AE60; }
+.quiz-feedback.bad { color: #E74C3C; }
+
+.score-box {
+  display: none;
+  text-align: center;
+  padding: 24px;
+  background: var(--tag-vocab);
+  border-radius: 12px;
+  margin-top: 16px;
+  border: 1px solid #C5E4CE;
+}
+.score-box.show { display: block; }
+.score-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--accent); }
+.score-label { font-size: 15px; color: var(--text2); margin-top: 4px; }
+.score-msg { font-size: 14px; color: var(--text3); margin-top: 8px; }
+
+/* ── PROGRESS ── */
+.lesson-progress {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.prog-label { font-size: 13px; font-weight: 600; color: var(--text2); }
+.prog-bar-wrap { flex: 1; min-width: 120px; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.prog-bar { height: 100%; background: var(--accent); border-radius: 4px; width: 0%; transition: width .5s ease; }
+.prog-pct { font-size: 13px; font-weight: 600; color: var(--accent); min-width: 36px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .course-header { padding: 20px; }
+  .course-title { font-size: 20px; }
+  .timer-bar { padding: 10px 16px; }
+  .main { padding: 20px 14px 50px; }
+  .section-head, .section-body { padding: 14px 16px; }
+  .vocab-grid { grid-template-columns: 1fr 1fr; }
+  .msg-bubble { max-width: 88%; }
+}
+
+/* ── ANIMATE ── */
+.section { animation: fadeUp .4s ease both; }
+.section:nth-child(2) { animation-delay: .05s; }
+.section:nth-child(3) { animation-delay: .1s; }
+.section:nth-child(4) { animation-delay: .15s; }
+.section:nth-child(5) { animation-delay: .2s; }
+.section:nth-child(6) { animation-delay: .25s; }
+.section:nth-child(7) { animation-delay: .3s; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="course-header">
+  <div class="meta">
+    <span class="course-label">English for Immigrants · Lesson 01 of 16</span>
+    <h1 class="course-title">Hello! First Phrases &amp; Greetings</h1>
+  </div>
+  <div class="header-badges">
+    <span class="badge">⏱ 60 minutes</span>
+    <span class="badge">📘 Level A0</span>
+    <span class="badge">🎯 To be · Greetings</span>
+  </div>
+</header>
+
+<!-- TIMER BAR -->
+<div class="timer-bar">
+  <div class="timer-steps">
+    <div class="tstep active" data-section="warmup" onclick="goTo('warmup')">🌅 Warm-up <span class="mins">5'</span></div>
+    <div class="tstep" data-section="vocab" onclick="goTo('vocab')">📖 Vocab <span class="mins">10'</span></div>
+    <div class="tstep" data-section="grammar" onclick="goTo('grammar')">📐 Grammar <span class="mins">10'</span></div>
+    <div class="tstep" data-section="listening" onclick="goTo('listening')">🎧 Listening <span class="mins">10'</span></div>
+    <div class="tstep" data-section="dialogue" onclick="goTo('dialogue')">💬 Dialogue <span class="mins">10'</span></div>
+    <div class="tstep" data-section="activity" onclick="goTo('activity')">✍️ Practice <span class="mins">10'</span></div>
+    <div class="tstep" data-section="check" onclick="goTo('check')">✅ Check <span class="mins">5'</span></div>
+  </div>
+  <div class="timer-clock" id="clock" onclick="toggleTimer()" title="Click to start/pause">60:00</div>
+  <button class="timer-btn" onclick="toggleTimer()" id="timer-toggle-btn">▶ Start</button>
+</div>
+
+<main class="main">
+
+  <!-- PROGRESS -->
+  <div class="lesson-progress">
+    <span class="prog-label">Lesson progress</span>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="progbar"></div></div>
+    <span class="prog-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- 1. WARM-UP -->
+  <section class="section" id="warmup">
+    <div class="section-head">
+      <div class="section-icon" style="background:#EAF4EE; font-size:20px;">🌅</div>
+      <div class="section-meta">
+        <div class="section-name">Warm-up — Разминка</div>
+        <div class="section-sub">Активируем внимание и вводим тему</div>
+      </div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="warmup-text">
+        <strong>Добро пожаловать на первый урок!</strong><br>
+        Сегодня мы научимся здороваться, представляться и говорить самые важные первые фразы на английском. Это основа всего — без этого ни шагу вперёд! 😊
+      </div>
+      <p class="warmup-question">Как вы думаете — что вы скажете первым делом, если встретите нового соседа?</p>
+      <div class="warmup-options">
+        <button class="wopt" onclick="selectOpt(this)">Ничего, улыбнусь</button>
+        <button class="wopt" onclick="selectOpt(this)">Hello!</button>
+        <button class="wopt" onclick="selectOpt(this)">Hi, I'm new here</button>
+        <button class="wopt" onclick="selectOpt(this)">Good morning!</button>
+      </div>
+      <p style="font-size:13px;color:var(--text3);margin-top:12px;">После этого урока вы сможете уверенно выбрать любой вариант! 🎯</p>
+    </div>
+  </section>
+
+  <!-- 2. VOCABULARY -->
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <div class="section-icon" style="background:#EAF4EE;">📖</div>
+      <div class="section-meta">
+        <div class="section-name">Vocabulary — Новые слова</div>
+        <div class="section-sub">Нажмите 🔊 чтобы услышать произношение</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="vocab-grid" id="vocab-grid">
+        <!-- JS renders cards -->
+      </div>
+      <div class="vocab-controls" style="margin-top:18px;">
+        <button class="btn-secondary" onclick="playAll()">🔊 Play all words</button>
+        <button class="btn-primary" onclick="repeatAll()">🔁 Repeat after me</button>
+        <span style="font-size:12px;color:var(--text3);margin-left:4px;">Повторяйте вслух каждое слово!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GRAMMAR -->
+  <section class="section" id="grammar">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FEF3E8;">📐</div>
+      <div class="section-meta">
+        <div class="section-name">Grammar — Грамматика</div>
+        <div class="section-sub">Глагол to be: I am / You are / He is</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="grammar-box">
+        <div class="grammar-rule">To be — быть / являться</div>
+        <div class="grammar-examples" id="gram-examples">
+          <!-- JS renders -->
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:16px;">
+        💡 <strong>Правило:</strong> В русском языке мы говорим «Я — Анна», «Он — учитель». В английском нужен глагол: I <em>am</em> Anna. He <em>is</em> a teacher.
+      </p>
+      <div class="exercise-title">Упражнение — заполните пропуски</div>
+      <div class="exercise-items" id="gram-exercise">
+        <!-- JS renders -->
+      </div>
+      <button class="check-btn" onclick="checkGrammar()">Проверить ответы</button>
+    </div>
+  </section>
+
+  <!-- 4. LISTENING -->
+  <section class="section" id="listening">
+    <div class="section-head">
+      <div class="section-icon" style="background:#EAF0FB;">🎧</div>
+      <div class="section-meta">
+        <div class="section-name">Listening — Аудирование</div>
+        <div class="section-sub">Слушайте и выполняйте задания</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <!-- Audio track 1 -->
+      <div class="audio-player">
+        <div class="audio-title">🎙 Track 1 — Morning greetings at the office</div>
+        <div class="audio-script" id="script1">
+          <strong>Anna:</strong> Good morning, John! How are you?<br>
+          <strong>John:</strong> I'm fine, thank you! And you?<br>
+          <strong>Anna:</strong> I'm great! Nice to meet you.<br>
+          <strong>John:</strong> Nice to meet you too. My name is John. What's your name?<br>
+          <strong>Anna:</strong> My name is Anna. I'm new here.<br>
+          <strong>John:</strong> Welcome! Have a good day!<br>
+          <strong>Anna:</strong> You too. Goodbye!
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playAudio('track1')">▶</button>
+          <span class="audio-label" id="label1">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75, this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0, this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25, this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-secondary" onclick="toggleScript('script1')">📄 Show/hide text</button>
+        </div>
+      </div>
+
+      <div class="listen-questions" id="listen-qs">
+        <!-- JS renders -->
+      </div>
+
+      <!-- Audio track 2 -->
+      <div class="audio-player" style="margin-top:16px;">
+        <div class="audio-title">🎙 Track 2 — Meeting a neighbour</div>
+        <div class="audio-script" id="script2">
+          <strong>Maria:</strong> Hello! I'm Maria. I live next door.<br>
+          <strong>Tom:</strong> Oh, hi Maria! I'm Tom. Nice to meet you!<br>
+          <strong>Maria:</strong> Nice to meet you too! Where are you from?<br>
+          <strong>Tom:</strong> I'm from Ukraine. And you?<br>
+          <strong>Maria:</strong> I'm from Mexico. Welcome to the building!<br>
+          <strong>Tom:</strong> Thank you so much!
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play2" onclick="playAudio('track2')">▶</button>
+          <span class="audio-label" id="label2">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75, this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0, this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25, this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-secondary" onclick="toggleScript('script2')">📄 Show/hide text</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DIALOGUE -->
+  <section class="section" id="dialogue">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDF0F8;">💬</div>
+      <div class="section-meta">
+        <div class="section-name">Dialogue — Диалог</div>
+        <div class="section-sub">Читайте, слушайте, повторяйте вслух</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="dialogue-box" id="dialogue-box">
+        <!-- JS renders -->
+      </div>
+      <div class="dialogue-practice">
+        <div class="dp-title">🎭 Ролевая игра — Role Play</div>
+        <div class="dp-text">
+          Представьте: вы только приехали и знакомитесь с новым соседом. Прочитайте диалог вслух сначала за Person A, потом за Person B. Затем — без подглядывания!<br><br>
+          <strong>Подсказка:</strong> Можно изменить имя и страну на свои — так практика станет живой! 🌍
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ACTIVITY -->
+  <section class="section" id="activity">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5F5F0;">✍️</div>
+      <div class="section-meta">
+        <div class="section-name">Practice — Практика</div>
+        <div class="section-sub">Закрепляем материал в действии</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="activity-steps">
+        <div class="act-step">
+          <div class="act-num">1</div>
+          <div class="act-content">
+            <div class="act-title">Напишите о себе — Tell me about yourself</div>
+            <div class="act-desc">Заполните пропуски своими данными и прочитайте вслух:</div>
+            <div style="margin-top:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:15px;line-height:2.2;">
+              Hello! My name is <input class="ex-input" placeholder="your name" style="width:130px"> . 
+              I am from <input class="ex-input" placeholder="your country" style="width:130px"> . 
+              I am <input class="ex-input" placeholder="your job" style="width:130px"> . 
+              Nice to meet you!
+            </div>
+            <button class="btn-primary" style="margin-top:10px;" onclick="speakSentence()">🔊 Hear it read aloud</button>
+          </div>
+        </div>
+        <div class="act-step">
+          <div class="act-num">2</div>
+          <div class="act-content">
+            <div class="act-title">Ролевые карточки — Role Cards</div>
+            <div class="act-desc">Разыграйте знакомство с учителем или партнёром по карточкам:</div>
+            <div class="roleplay-cards">
+              <div class="rcard">
+                <div class="rcard-role">Person A</div>
+                <div class="rcard-text">You are new in the building. Introduce yourself. Ask your neighbour's name and where they are from.</div>
+              </div>
+              <div class="rcard">
+                <div class="rcard-role">Person B</div>
+                <div class="rcard-text">You have lived here for 2 years. Welcome the new neighbour. Tell them your name and country.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="act-step">
+          <div class="act-num">3</div>
+          <div class="act-content">
+            <div class="act-title">Flashcard drill — Быстрый повтор</div>
+            <div class="act-desc">Нажмите на карточку — увидите перевод. Цель: угадать все 8 слов без подсказки.</div>
+            <div style="margin-top:10px;" id="flashcard-area">
+              <!-- JS renders -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CHECK -->
+  <section class="section" id="check">
+    <div class="section-head">
+      <div class="section-icon" style="background:#EAF4EE;">✅</div>
+      <div class="section-meta">
+        <div class="section-name">Check — Проверка понимания</div>
+        <div class="section-sub">Мини-тест по уроку · 5 вопросов</div>
+      </div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <p class="check-intro">Ответьте на вопросы без подсказки. Это покажет насколько хорошо вы усвоили материал урока.</p>
+      <div class="quiz-items" id="quiz-items">
+        <!-- JS renders -->
+      </div>
+      <div class="score-box" id="score-box">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-label">Lesson 01 complete!</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="check-btn" onclick="showScore()">Завершить урок ✓</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Попробовать снова</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ── DATA ──
+const vocabData = [
+  {en:"Hello", ru:"Привет", phonetic:"[həˈloʊ]"},
+  {en:"Hi", ru:"Привет (неформально)", phonetic:"[haɪ]"},
+  {en:"Good morning", ru:"Доброе утро", phonetic:"[ɡʊd ˈmɔːrnɪŋ]"},
+  {en:"Good afternoon", ru:"Добрый день", phonetic:"[ɡʊd ˌæftərˈnuːn]"},
+  {en:"Good evening", ru:"Добрый вечер", phonetic:"[ɡʊd ˈiːvnɪŋ]"},
+  {en:"My name is...", ru:"Меня зовут...", phonetic:"[maɪ neɪm ɪz]"},
+  {en:"What's your name?", ru:"Как вас зовут?", phonetic:"[wɒts jɔːr neɪm]"},
+  {en:"Nice to meet you", ru:"Приятно познакомиться", phonetic:"[naɪs tə miːt juː]"},
+  {en:"How are you?", ru:"Как дела?", phonetic:"[haʊ ɑːr juː]"},
+  {en:"I'm fine", ru:"Я в порядке", phonetic:"[aɪm faɪn]"},
+  {en:"Thank you", ru:"Спасибо", phonetic:"[θæŋk juː]"},
+  {en:"Please", ru:"Пожалуйста", phonetic:"[pliːz]"},
+  {en:"Sorry", ru:"Извините", phonetic:"[ˈsɒri]"},
+  {en:"Excuse me", ru:"Простите / Позвольте", phonetic:"[ɪkˈskjuːz miː]"},
+  {en:"I don't understand", ru:"Я не понимаю", phonetic:"[aɪ doʊnt ˌʌndərˈstænd]"},
+  {en:"Goodbye", ru:"До свидания", phonetic:"[ˌɡʊdˈbaɪ]"},
+];
+
+const grammarExamples = [
+  {en:"I am Anna.", ru:"Я — Анна.", note:"I → am"},
+  {en:"You are my neighbour.", ru:"Вы — мой сосед.", note:"You → are"},
+  {en:"He is a doctor.", ru:"Он — врач.", note:"He → is"},
+  {en:"She is from Mexico.", ru:"Она из Мексики.", note:"She → is"},
+  {en:"We are new here.", ru:"Мы здесь новые.", note:"We → are"},
+];
+
+const grammarExercises = [
+  {prompt:"I ___ Anna.", answer:"am", hint:"I → ?"},
+  {prompt:"She ___ from Brazil.", answer:"is", hint:"She → ?"},
+  {prompt:"We ___ students.", answer:"are", hint:"We → ?"},
+  {prompt:"He ___ a teacher.", answer:"is", hint:"He → ?"},
+  {prompt:"You ___ my friend.", answer:"are", hint:"You → ?"},
+];
+
+const listenQuestions = [
+  {q:"What is Anna's name? (Track 1)", opts:["Anna","Maria","John","Tom"], correct:0},
+  {q:"How is John feeling? (Track 1)", opts:["Bad","Tired","Fine","Sick"], correct:2},
+  {q:"Where is Tom from? (Track 2)", opts:["Mexico","Russia","Ukraine","Brazil"], correct:2},
+  {q:"Who lives next door? (Track 2)", opts:["Tom","Maria","Anna","John"], correct:1},
+];
+
+const dialogueData = [
+  {side:"left", avatar:"👤", name:"Person A (you)", text:"Hello! My name is Alex. I'm new here.", en:true},
+  {side:"right", avatar:"🏠", name:"Person B (neighbour)", text:"Oh, hi Alex! I'm Sarah. Nice to meet you!", en:true},
+  {side:"left", avatar:"👤", name:"Person A", text:"Nice to meet you too! How are you?", en:true},
+  {side:"right", avatar:"🏠", name:"Person B", text:"I'm fine, thank you. Where are you from?", en:true},
+  {side:"left", avatar:"👤", name:"Person A", text:"I'm from Ukraine. And you?", en:true},
+  {side:"right", avatar:"🏠", name:"Person B", text:"I'm from Colombia. Welcome to the neighbourhood!", en:true},
+  {side:"left", avatar:"👤", name:"Person A", text:"Thank you so much! Have a good day!", en:true},
+  {side:"right", avatar:"🏠", name:"Person B", text:"You too! Goodbye!", en:true},
+];
+
+const quizData = [
+  {q:"How do you greet someone in the morning?", opts:["Good night","Good morning","Goodbye","Sorry"], correct:1},
+  {q:"Complete: 'My ___ is Maria.'", opts:["am","name","is","are"], correct:1},
+  {q:"What does 'Nice to meet you' mean?", opts:["До свидания","Спасибо","Приятно познакомиться","Извините"], correct:2},
+  {q:"Complete: 'I ___ from Brazil.'", opts:["am","is","are","be"], correct:0},
+  {q:"How do you say 'Я не понимаю' in English?", opts:["I am fine","Excuse me","I don't understand","Thank you"], correct:2},
+];
+
+const flashcards = [
+  {en:"Hello", ru:"Привет"},
+  {en:"Thank you", ru:"Спасибо"},
+  {en:"Sorry", ru:"Извините"},
+  {en:"Goodbye", ru:"До свидания"},
+  {en:"I don't understand", ru:"Я не понимаю"},
+  {en:"Nice to meet you", ru:"Приятно познакомиться"},
+  {en:"How are you?", ru:"Как дела?"},
+  {en:"My name is...", ru:"Меня зовут..."},
+];
+
+// ── SPEECH ──
+let speechRate = 0.75;
+let currentUtterance = null;
+function speak(text, rate, btn) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = rate || speechRate;
+  if (btn) {
+    btn.classList.add('playing');
+    u.onend = () => btn.classList.remove('playing');
+  }
+  currentUtterance = u;
+  window.speechSynthesis.speak(u);
+}
+function setSpeed(s, btn) {
+  speechRate = s;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+function playAll() {
+  let i = 0;
+  function next() {
+    if (i >= vocabData.length) return;
+    speak(vocabData[i].en, speechRate);
+    i++;
+    setTimeout(next, 1800);
+  }
+  next();
+}
+function repeatAll() {
+  let i = 0;
+  function next() {
+    if (i >= vocabData.length) return;
+    const btn = document.querySelectorAll('.vocab-play')[i];
+    speak(vocabData[i].en, 0.75, btn);
+    i++;
+    setTimeout(next, 2200);
+  }
+  next();
+}
+
+// ── VOCAB RENDER ──
+const vocabGrid = document.getElementById('vocab-grid');
+vocabData.forEach((w, i) => {
+  const card = document.createElement('div');
+  card.className = 'vocab-card';
+  card.innerHTML = `
+    <button class="vocab-play" onclick="speak('${w.en.replace(/'/g,"\\'")}', speechRate, this)" title="Hear pronunciation">🔊</button>
+    <div>
+      <div class="vocab-en">${w.en}</div>
+      <div class="vocab-ru">${w.ru}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:1px;">${w.phonetic}</div>
+    </div>`;
+  vocabGrid.appendChild(card);
+});
+
+// ── GRAMMAR RENDER ──
+const gramEx = document.getElementById('gram-examples');
+grammarExamples.forEach(e => {
+  gramEx.innerHTML += `<div class="gram-ex">
+    <button class="gram-play" onclick="speak('${e.en}')">🔊</button>
+    <span class="gram-en">${e.en}</span>
+    <span class="gram-ru">${e.ru}</span>
+    <span style="font-size:11px;background:var(--tag-gram);color:var(--accent2);padding:1px 7px;border-radius:6px;font-weight:600;">${e.note}</span>
+  </div>`;
+});
+
+const gramExDiv = document.getElementById('gram-exercise');
+grammarExercises.forEach((ex, i) => {
+  const parts = ex.prompt.split('___');
+  gramExDiv.innerHTML += `<div class="ex-item" id="ex${i}">
+    <span class="ex-prompt">${parts[0]}</span>
+    <input class="ex-input" id="grinput${i}" placeholder="am/is/are" data-answer="${ex.answer}" onkeydown="if(event.key==='Enter')checkGrammar()">
+    <span class="ex-prompt">${parts[1]}</span>
+    <span class="ex-hint">(${ex.hint})</span>
+  </div>`;
+});
+
+function checkGrammar() {
+  grammarExercises.forEach((ex, i) => {
+    const inp = document.getElementById('grinput'+i);
+    if (!inp) return;
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if (val === ex.answer) inp.classList.add('correct');
+    else if (val) inp.classList.add('wrong');
+  });
+}
+
+// ── LISTENING RENDER ──
+const listenQsDiv = document.getElementById('listen-qs');
+listenQuestions.forEach((lq, qi) => {
+  const div = document.createElement('div');
+  div.className = 'lq-item';
+  div.innerHTML = `<div class="lq-text">${qi+1}. ${lq.q}</div>
+    <div class="lq-opts">${lq.opts.map((o,oi)=>`<button class="lq-opt" onclick="answerLQ(this,${qi},${oi},${lq.correct})">${o}</button>`).join('')}</div>`;
+  listenQsDiv.appendChild(div);
+});
+
+function answerLQ(btn, qi, oi, correct) {
+  const parent = btn.closest('.lq-item').querySelector('.lq-opts');
+  [...parent.children].forEach(b => b.classList.remove('correct','wrong'));
+  btn.classList.add(oi === correct ? 'correct' : 'wrong');
+  if (oi === correct) setTimeout(()=>speak(btn.textContent), 200);
+}
+
+// ── AUDIO PLAYER ──
+let audioUtterances = {
+  track1: `Good morning, John! How are you? I'm fine, thank you! And you? I'm great! Nice to meet you. Nice to meet you too. My name is John. What's your name? My name is Anna. I'm new here. Welcome! Have a good day! You too. Goodbye!`,
+  track2: `Hello! I'm Maria. I live next door. Oh, hi Maria! I'm Tom. Nice to meet you! Nice to meet you too! Where are you from? I'm from Ukraine. And you? I'm from Mexico. Welcome to the building! Thank you so much!`
+};
+function playAudio(trackId) {
+  const btn = document.getElementById(trackId==='track1'?'play1':'play2');
+  const label = document.getElementById(trackId==='track1'?'label1':'label2');
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    btn.textContent = '▶';
+    label.textContent = 'Нажмите ▶ чтобы прослушать';
+    return;
+  }
+  btn.textContent = '⏸';
+  btn.classList.add('playing');
+  label.textContent = 'Playing...';
+  const u = new SpeechSynthesisUtterance(audioUtterances[trackId]);
+  u.lang = 'en-US'; u.rate = speechRate;
+  u.onend = () => { btn.textContent = '▶'; btn.classList.remove('playing'); label.textContent = 'Прослушано ✓'; };
+  window.speechSynthesis.speak(u);
+}
+function toggleScript(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+
+// ── DIALOGUE RENDER ──
+const dialogueBox = document.getElementById('dialogue-box');
+dialogueData.forEach(msg => {
+  dialogueBox.innerHTML += `<div class="msg ${msg.side==='right'?'right':''}">
+    <div class="msg-avatar">${msg.avatar}</div>
+    <div>
+      <div class="msg-name">${msg.name}</div>
+      <div class="msg-bubble">${msg.text}
+        <button class="msg-play-btn" onclick="speak('${msg.text.replace(/'/g,"\\'")}')">🔊</button>
+      </div>
+    </div>
+  </div>`;
+});
+
+// ── FLASHCARD ──
+let fcIndex = 0, fcFlipped = false;
+function renderFlashcard() {
+  const area = document.getElementById('flashcard-area');
+  const fc = flashcards[fcIndex];
+  area.innerHTML = `
+    <div style="text-align:center;">
+      <div id="fc-card" onclick="flipCard()" style="
+        background:var(--card);border:2px solid var(--border);border-radius:14px;
+        padding:32px 24px;cursor:pointer;min-height:100px;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;gap:8px;margin-bottom:12px;
+        transition:all .2s;box-shadow:var(--shadow);max-width:320px;margin:0 auto 12px;">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;">${fcFlipped?'Russian':'English'}</div>
+        <div style="font-size:24px;font-weight:600;color:var(--text);">${fcFlipped?fc.ru:fc.en}</div>
+        <div style="font-size:12px;color:var(--text3);">Нажмите чтобы перевернуть</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;">
+        <button class="btn-secondary" onclick="prevFC()" ${fcIndex===0?'disabled':''}>← Prev</button>
+        <span style="font-size:13px;color:var(--text3);">${fcIndex+1} / ${flashcards.length}</span>
+        <button class="btn-secondary" onclick="nextFC()" ${fcIndex===flashcards.length-1?'disabled':''}>Next →</button>
+        <button class="btn-secondary" onclick="speak('${fc.en}')">🔊</button>
+      </div>
+    </div>`;
+}
+function flipCard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+function nextFC() { if(fcIndex<flashcards.length-1){fcIndex++;fcFlipped=false;renderFlashcard();} }
+function prevFC() { if(fcIndex>0){fcIndex--;fcFlipped=false;renderFlashcard();} }
+renderFlashcard();
+
+// ── SPEAK SENTENCE (activity) ──
+function speakSentence() {
+  const inputs = document.querySelectorAll('#activity .ex-input');
+  const name = inputs[0]?.value || 'Alex';
+  const country = inputs[1]?.value || 'somewhere';
+  const job = inputs[2]?.value || 'a student';
+  speak(`Hello! My name is ${name}. I am from ${country}. I am ${job}. Nice to meet you!`);
+}
+
+// ── QUIZ ──
+const quizContainer = document.getElementById('quiz-items');
+quizData.forEach((q, qi) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-item';
+  div.innerHTML = `<div class="quiz-q"><span class="quiz-num">${qi+1}.</span>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQuiz(this,${qi},${oi},${q.correct})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qf${qi}"></div>`;
+  quizContainer.appendChild(div);
+});
+
+const quizAnswers = new Array(quizData.length).fill(null);
+function answerQuiz(btn, qi, oi, correct) {
+  const parent = btn.closest('.quiz-item');
+  [...parent.querySelectorAll('.quiz-opt')].forEach(b => {
+    b.classList.remove('correct','wrong','selected');
+    b.disabled = true;
+  });
+  const isCorrect = oi === correct;
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) parent.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  quizAnswers[qi] = isCorrect;
+  const fb = document.getElementById('qf'+qi);
+  fb.className = 'quiz-feedback ' + (isCorrect?'ok':'bad');
+  fb.textContent = isCorrect ? '✓ Correct!' : `✗ The answer is: ${quizData[qi].opts[correct]}`;
+  if (isCorrect) speak(quizData[qi].opts[correct]);
+  updateProgress();
+}
+
+function showScore() {
+  const correct = quizAnswers.filter(a=>a===true).length;
+  const box = document.getElementById('score-box');
+  box.classList.add('show');
+  document.getElementById('score-num').textContent = `${correct}/5`;
+  const msgs = ['Keep practicing! Продолжайте!','Good effort! Хорошая работа!','Well done! Молодец!','Great job! Отлично!','Perfect! Идеально! 🎉'];
+  document.getElementById('score-msg').textContent = msgs[correct] || msgs[4];
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+  setProgress(100);
+}
+
+function resetQuiz() {
+  quizAnswers.fill(null);
+  document.getElementById('score-box').classList.remove('show');
+  document.querySelectorAll('.quiz-opt').forEach(b => { b.classList.remove('correct','wrong','selected'); b.disabled = false; });
+  document.querySelectorAll('.quiz-feedback').forEach(f => f.textContent = '');
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  const answered = quizAnswers.filter(a=>a!==null).length;
+  const pct = Math.round((answered/quizData.length)*100);
+  setProgress(pct);
+}
+function setProgress(pct) {
+  document.getElementById('progbar').style.width = pct+'%';
+  document.getElementById('progpct').textContent = pct+'%';
+}
+
+// ── WARMUP ──
+function selectOpt(btn) {
+  document.querySelectorAll('.wopt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  if (btn.textContent !== 'Ничего, улыбнусь') speak(btn.textContent);
+}
+
+// ── TIMER ──
+let totalSecs = 3600, timerInterval = null, timerRunning = false;
+function toggleTimer() {
+  const btn = document.getElementById('timer-toggle-btn');
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.textContent = '▶ Resume';
+  } else {
+    timerInterval = setInterval(() => {
+      if (totalSecs <= 0) { clearInterval(timerInterval); return; }
+      totalSecs--;
+      const m = Math.floor(totalSecs/60), s = totalSecs%60;
+      document.getElementById('clock').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      updateTimerSteps();
+    }, 1000);
+    timerRunning = true;
+    btn.textContent = '⏸ Pause';
+  }
+}
+
+const stepTimes = [55,45,35,25,15,5,0]; // minutes left when each step should be active
+const stepIds = ['warmup','vocab','grammar','listening','dialogue','activity','check'];
+function updateTimerSteps() {
+  const minsLeft = Math.floor(totalSecs/60);
+  let activeIdx = 0;
+  for (let i=0;i<stepTimes.length;i++) { if (minsLeft <= 60 && minsLeft > stepTimes[i]) { activeIdx = i; } }
+  document.querySelectorAll('.tstep').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if (i === activeIdx) s.classList.add('active');
+    else if (i < activeIdx) s.classList.add('done');
+  });
+}
+
+function goTo(id) {
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('.tstep').forEach(s => { s.classList.remove('active'); if(s.dataset.section===id) s.classList.add('active'); });
+}
+</script>
+</body>
+</html>

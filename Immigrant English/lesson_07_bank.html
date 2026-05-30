@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 07 — At the Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F7;--card:#fff;--accent:#1A3A6B;--accent2:#C0902B;--accent3:#1E7A4A;
+  --text:#1A1A1A;--text2:#555;--text3:#999;--border:#DDE0E8;
+  --shadow:0 2px 14px rgba(0,0,0,0.07);--radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+.course-header{background:linear-gradient(135deg,#1A3A6B 0%,#0D2040 100%);color:#fff;padding:28px 40px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.course-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
+.course-title{font-family:'Playfair Display',serif;font-size:26px;line-height:1.25;margin-top:4px;}
+.badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.timer-bar{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-wrap:wrap;}
+.tstep{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text3);background:var(--bg);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tstep.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tstep.done{background:#E8ECF5;color:#1A3A6B;border-color:#B0BDD8;}
+.timer-steps{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
+.timer-clock{font-family:'Playfair Display',serif;font-size:22px;color:var(--accent2);min-width:58px;text-align:right;cursor:pointer;user-select:none;}
+.timer-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s;}
+.timer-btn:hover{background:#0D2040;}
+.main{max-width:860px;margin:0 auto;padding:32px 24px 60px;}
+.lesson-progress{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.prog-label{font-size:13px;font-weight:600;color:var(--text2);}
+.prog-bar-wrap{flex:1;min-width:120px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;background:var(--accent);border-radius:4px;width:0%;transition:width .5s ease;}
+.prog-pct{font-size:13px;font-weight:700;color:var(--accent);min-width:36px;}
+.section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;border:1px solid var(--border);}
+.section:nth-child(1){animation:fadeUp .35s ease both;}
+.section:nth-child(2){animation:fadeUp .35s .05s ease both;}
+.section:nth-child(3){animation:fadeUp .35s .10s ease both;}
+.section:nth-child(4){animation:fadeUp .35s .15s ease both;}
+.section:nth-child(5){animation:fadeUp .35s .20s ease both;}
+.section:nth-child(6){animation:fadeUp .35s .25s ease both;}
+.section:nth-child(7){animation:fadeUp .35s .30s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section-head{display:flex;align-items:center;gap:14px;padding:18px 24px 16px;border-bottom:1px solid var(--border);}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-meta{flex:1;}
+.section-name{font-size:17px;font-weight:700;color:var(--text);}
+.section-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.section-time{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.section-body{padding:22px 24px;}
+.info-box{background:#E8ECF5;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:18px;font-size:15px;color:var(--text2);line-height:1.75;}
+
+/* BANK CARDS */
+.bank-services{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:20px;}
+.bank-service{border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.bank-service:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,0,0,.1);}
+.bs-icon{font-size:32px;margin-bottom:8px;}
+.bs-en{font-size:14px;font-weight:700;}
+.bs-ru{font-size:12px;opacity:.8;margin-top:2px;}
+
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:16px;}
+.vocab-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:11px;}
+.vocab-play{width:34px;height:34px;background:#E8ECF5;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;color:var(--accent);transition:background .15s;}
+.vocab-play:hover{background:var(--accent);color:#fff;}
+.vocab-en{font-size:15px;font-weight:600;color:var(--text);}
+.vocab-ru{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* ATM SIMULATOR */
+.atm{background:#1A1A1A;border-radius:16px;padding:24px;margin-bottom:16px;max-width:380px;}
+.atm-screen{background:#0A2A0A;border-radius:10px;padding:16px;margin-bottom:16px;font-family:'Courier New',monospace;min-height:140px;border:2px solid #1E4A1E;}
+.atm-line{color:#4AE04A;font-size:13px;line-height:2;}
+.atm-line.dim{color:#1E6A1E;}
+.atm-line.bold{color:#7AFF7A;font-weight:700;font-size:14px;}
+.atm-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.atm-key{background:#2C2C2C;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;color:#E0E0E0;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.atm-key:hover{background:#3A3A3A;color:#fff;}
+.atm-key.action{background:#1A3A6B;color:#fff;}
+.atm-key.action:hover{background:#0D2040;}
+.atm-key.cancel{background:#6B1A1A;color:#fff;}
+.atm-key.cancel:hover{background:#400D0D;}
+
+/* FORM */
+.bank-form{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;}
+.form-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:16px;text-transform:uppercase;letter-spacing:.05em;}
+.form-row{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
+.form-label{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
+.form-input{border:2px solid var(--border);border-radius:8px;padding:8px 12px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;outline:none;transition:border-color .15s;width:100%;}
+.form-input:focus{border-color:var(--accent);}
+.form-row-h{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* GRAM */
+.gram-box{background:#FFF8E8;border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:14px;}
+.gram-rule{font-size:15px;font-weight:700;color:var(--accent2);margin-bottom:10px;}
+.gram-table{width:100%;border-collapse:collapse;}
+.gram-table th{background:#FDECC8;font-size:12px;font-weight:700;color:#A06010;padding:7px 12px;text-align:left;border-bottom:1px solid #FAD880;}
+.gram-table td{font-size:14px;padding:7px 12px;border-bottom:1px solid #FEF3D0;color:var(--text);}
+.gram-table tr:last-child td{border-bottom:none;}
+.gram-play{background:none;border:none;cursor:pointer;font-size:14px;color:var(--accent2);padding:0 4px;}
+.ex-input{border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s;}
+.ex-input:focus{border-color:var(--accent);}
+.ex-input.correct{border-color:#27AE60;background:#EAF9EE;}
+.ex-input.wrong{border-color:#E74C3C;background:#FDECEA;}
+
+/* AUDIO */
+.audio-player{background:#E8ECF5;border:1px solid #B0BDD8;border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.audio-title{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.audio-script{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:12px;display:none;}
+.audio-script.show{display:block;}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.play-btn{width:44px;height:44px;background:var(--accent);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;flex-shrink:0;transition:background .15s;}
+.play-btn:hover{background:#0D2040;}.play-btn.playing{background:var(--accent2);}
+.speed-btns{display:flex;gap:4px;margin-left:auto;}
+.speed-btn{background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text2);transition:all .15s;}
+.speed-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.lq-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.lq-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.lq-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.lq-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text);transition:all .15s;}
+.lq-opt:hover{border-color:var(--accent);color:var(--accent);}
+.lq-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.lq-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+
+/* DIALOGUE */
+.dialogue-box{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.msg{display:flex;gap:12px;align-items:flex-start;}
+.msg.right{flex-direction:row-reverse;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg);border:1px solid var(--border);}
+.msg-name{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:3px;}
+.msg.right .msg-name{text-align:right;color:rgba(255,255,255,.7);}
+.msg-bubble{max-width:78%;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;}
+.msg .msg-bubble{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px 12px 12px 12px;}
+.msg.right .msg-bubble{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-play-btn{background:none;border:none;cursor:pointer;font-size:15px;margin-left:6px;color:var(--accent);transition:transform .1s;}
+.msg.right .msg-play-btn{color:rgba(255,255,255,.8);}
+.msg-play-btn:hover{transform:scale(1.2);}
+
+/* PHONE SIM */
+.phone-sim{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;}
+.phone-screen{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;min-height:100px;}
+.phone-bubble{background:#E8ECF5;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px;color:var(--text2);line-height:1.6;}
+.phone-bubble.bank{background:#1A3A6B;color:#fff;}
+.phone-opts{display:flex;flex-wrap:wrap;gap:8px;}
+.phone-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text);transition:all .15s;}
+.phone-opt:hover{border-color:var(--accent);color:var(--accent);}
+.phone-opt.picked{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* QUIZ */
+.quiz-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.quiz-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;gap:10px;}
+.quiz-num{font-size:12px;font-weight:700;color:var(--text3);min-width:20px;}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.quiz-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text);transition:all .15s;}
+.quiz-opt:hover{border-color:var(--accent);}
+.quiz-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.quiz-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.quiz-feedback{font-size:13px;margin-top:8px;font-weight:600;}
+.quiz-feedback.ok{color:#27AE60;}.quiz-feedback.bad{color:#E74C3C;}
+.score-box{display:none;text-align:center;padding:24px;background:#E8ECF5;border-radius:12px;margin-top:16px;border:2px solid #B0BDD8;}
+.score-box.show{display:block;}
+.score-num{font-family:'Playfair Display',serif;font-size:48px;color:var(--accent);}
+.score-label{font-size:15px;color:var(--text2);margin-top:4px;}
+.score-msg{font-size:14px;color:var(--text3);margin-top:8px;}
+.btn-primary{background:var(--accent);border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;color:#fff;transition:background .15s;}
+.btn-primary:hover{background:#0D2040;}
+.btn-secondary{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text2);transition:all .15s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:12px;transition:background .15s;}
+.check-btn:hover{background:#0D2040;}
+@media(max-width:600px){.course-header{padding:20px;}.course-title{font-size:20px;}.timer-bar{padding:10px 14px;}.main{padding:18px 12px 50px;}.section-head,.section-body{padding:14px 16px;}.bank-services{grid-template-columns:repeat(2,1fr);}.form-row-h{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="course-header">
+  <div>
+    <div class="course-label">English for Immigrants · Lesson 07 of 16</div>
+    <h1 class="course-title">At the Bank 🏦</h1>
+  </div>
+  <div class="header-badges">
+    <span class="badge">⏱ 60 minutes</span>
+    <span class="badge">📗 Level A1</span>
+    <span class="badge">🏦 Banking · 💳 Cards · 🏧 ATM</span>
+  </div>
+</header>
+
+<div class="timer-bar">
+  <div class="timer-steps">
+    <div class="tstep active" onclick="goTo('warmup')">🌅 Warm-up <span style="opacity:.7">5'</span></div>
+    <div class="tstep" onclick="goTo('vocab')">📖 Vocab <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('grammar')">📐 Grammar <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('listening')">🎧 Listening <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('dialogue')">💬 Dialogue <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('activity')">✍️ Practice <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('check')">✅ Check <span style="opacity:.7">5'</span></div>
+  </div>
+  <div class="timer-clock" id="clock" onclick="toggleTimer()">60:00</div>
+  <button class="timer-btn" onclick="toggleTimer()" id="tbtn">▶ Start</button>
+</div>
+
+<main class="main">
+  <div class="lesson-progress">
+    <span class="prog-label">Lesson progress</span>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="progbar"></div></div>
+    <span class="prog-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- WARM-UP -->
+  <section class="section" id="warmup">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8ECF5;">🌅</div>
+      <div class="section-meta"><div class="section-name">Warm-up — Разминка</div><div class="section-sub">Банк — первый шаг к самостоятельности</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="info-box"><strong>Урок 07 — В банке.</strong><br>
+      Один из первых важных шагов в новой стране — открыть счёт в банке. Без этого сложно получать зарплату, платить за аренду и пользоваться картой. Сегодня научимся говорить с банковским менеджером, пользоваться банкоматом и звонить по вопросам карты! 💳</div>
+      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;">Из урока 06 — что значит "on sale"?</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="warmup-opts">
+        <button class="lq-opt" onclick="warmupAns(this,false)">Продаётся</button>
+        <button class="lq-opt" onclick="warmupAns(this,true)">Со скидкой</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">На полке</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Свежий товар</button>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-top:10px;min-height:20px;" id="warmup-fb"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8ECF5;">📖</div>
+      <div class="section-meta"><div class="section-name">Vocabulary — Банк и финансы</div><div class="section-sub">Нажмите на карточку услуги · 🔊 для слов</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">🏦 Банковские услуги — нажмите чтобы услышать</p>
+      <div class="bank-services" id="bank-services"></div>
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px;">📖 Ключевые слова</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="playAllVocab()">🔊 Play all words</button>
+        <button class="btn-secondary" onclick="playAllSlow()">🐢 Slow playback</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="section" id="grammar">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FFF8E8;">📐</div>
+      <div class="section-meta"><div class="section-name">Grammar — Could / Would (вежливые просьбы)</div><div class="section-sub">Could you help me? · I would like to open an account</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="gram-box">
+        <div class="gram-rule">Could / Would — вежливые просьбы в банке</div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:12px;">💡 <strong>Could you...?</strong> — вежливая просьба (Не могли бы вы...?) · <strong>I would like to...</strong> — я хотел бы... (формально и вежливо)</p>
+        <table class="gram-table" id="gram-table"></table>
+      </div>
+      <div class="gram-box" style="background:#E8F5EE;border-color:#1E7A4A;margin-top:0;">
+        <div class="gram-rule" style="color:#1E7A4A;">Полезные банковские фразы</div>
+        <table class="gram-table" id="gram-table2"></table>
+      </div>
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin:16px 0 10px;text-transform:uppercase;letter-spacing:.05em;">Упражнение — составьте вежливую просьбу</p>
+      <div id="gram-ex" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <button class="check-btn" onclick="checkGrammar()">Проверить ✓</button>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="section" id="listening">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8ECF5;">🎧</div>
+      <div class="section-meta"><div class="section-name">Listening — Аудирование</div><div class="section-sub">Открытие счёта · Звонок по карте</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="audio-player">
+        <div class="audio-title">🎙 Track 1 — Opening a bank account</div>
+        <div class="audio-script" id="script1">
+          <strong>Manager:</strong> Good morning! How can I help you today?<br>
+          <strong>Customer:</strong> Good morning. I'd like to open a current account, please.<br>
+          <strong>Manager:</strong> Of course. Do you have any ID with you? A passport or national ID card?<br>
+          <strong>Customer:</strong> Yes, here's my passport.<br>
+          <strong>Manager:</strong> Thank you. And do you have proof of address? A utility bill or a rental agreement?<br>
+          <strong>Customer:</strong> I have my rental contract here.<br>
+          <strong>Manager:</strong> Perfect. I'll just need you to fill in this form. It should take about ten minutes. Would you like a debit card as well?<br>
+          <strong>Customer:</strong> Yes please. How long will it take to arrive?<br>
+          <strong>Manager:</strong> Your card will be posted within five to seven working days.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playTrack('t1')">▶</button>
+          <span id="lbl1" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script1')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs1"></div>
+
+      <div class="audio-player" style="margin-top:14px;">
+        <div class="audio-title">🎙 Track 2 — Calling the bank about a lost card</div>
+        <div class="audio-script" id="script2">
+          <strong>Automated:</strong> Welcome to City Bank. For account balance, press one. To report a lost or stolen card, press two. For all other enquiries, press three.<br>
+          <strong>Agent:</strong> Hello, City Bank, this is James speaking. How can I help you?<br>
+          <strong>Customer:</strong> Hi, I think I've lost my debit card. I need to block it immediately.<br>
+          <strong>Agent:</strong> Of course, I can help with that. Can I take your full name and date of birth for security?<br>
+          <strong>Customer:</strong> Anna Petrova, fifteenth of March, nineteen eighty-five.<br>
+          <strong>Agent:</strong> Thank you. I've now blocked your card. No further transactions will be possible. Would you like a replacement card?<br>
+          <strong>Customer:</strong> Yes please. How soon can I get it?<br>
+          <strong>Agent:</strong> A new card will arrive in three to five working days.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play2" onclick="playTrack('t2')">▶</button>
+          <span id="lbl2" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script2')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs2"></div>
+    </div>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section class="section" id="dialogue">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDF0F8;">💬</div>
+      <div class="section-meta"><div class="section-name">Dialogue — В банке: открываем счёт</div><div class="section-sub">Читайте вслух · нажмите 🔊 для озвучки</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="dialogue-box" id="dialogue-box"></div>
+      <div style="background:#E8ECF5;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;">
+        <div style="font-size:13px;font-weight:700;color:#0D2040;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;">🎭 Ролевая игра</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;">Разыграйте 2 сценария: <strong>открытие счёта</strong> и <strong>звонок с просьбой заблокировать карту</strong>. Используйте своё настоящее имя и данные!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="section" id="activity">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5F5F0;">✍️</div>
+      <div class="section-meta"><div class="section-name">Practice — Практика</div><div class="section-sub">Банкомат · Форма · Звонок</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+
+      <!-- ATM Simulator -->
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">🏧 ATM Simulator — Снять деньги</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;margin-bottom:20px;">
+        <div class="atm">
+          <div class="atm-screen" id="atm-screen"></div>
+          <div class="atm-keypad" id="atm-keypad"></div>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px;">ATM Vocabulary:</div>
+            <div id="atm-vocab" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text2);line-height:1.7;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank form -->
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">📝 Account Opening Form — Заполните форму</p>
+      <div class="bank-form">
+        <div class="form-title">🏦 New Account Application</div>
+        <div class="form-row-h">
+          <div class="form-row">
+            <label class="form-label">First Name</label>
+            <input class="form-input" placeholder="e.g. Anna" id="f-first">
+          </div>
+          <div class="form-row">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" placeholder="e.g. Petrova" id="f-last">
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Date of Birth</label>
+          <input class="form-input" placeholder="e.g. 15 March 1985" id="f-dob" style="max-width:260px;">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Address</label>
+          <input class="form-input" placeholder="e.g. 12 Oak Street, Apartment 3" id="f-addr">
+        </div>
+        <div class="form-row-h">
+          <div class="form-row">
+            <label class="form-label">Account Type</label>
+            <select class="form-input" id="f-type">
+              <option>Current Account</option>
+              <option>Savings Account</option>
+              <option>Student Account</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Debit Card?</label>
+            <select class="form-input" id="f-card">
+              <option>Yes, please</option>
+              <option>No, thank you</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:8px;" onclick="submitForm()">Submit Application 📨</button>
+        <div id="form-result" style="margin-top:12px;font-size:14px;font-weight:600;min-height:20px;"></div>
+      </div>
+
+      <!-- Phone call practice -->
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">📞 Phone Call Practice — Позвоните в банк</p>
+      <div class="phone-sim">
+        <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;">Scenario: You lost your card. Call the bank!</div>
+        <div class="phone-screen" id="phone-screen"></div>
+        <div class="phone-opts" id="phone-opts"></div>
+        <div style="font-size:13px;font-weight:600;margin-top:10px;color:var(--accent3);min-height:18px;" id="phone-fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="section" id="check">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8ECF5;">✅</div>
+      <div class="section-meta"><div class="section-name">Check — Проверка понимания</div><div class="section-sub">5 вопросов · Без подсказок!</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:15px;color:var(--text2);margin-bottom:18px;line-height:1.7;">Проверьте себя без подсказок!</p>
+      <div id="quiz-items"></div>
+      <div class="score-box" id="score-box">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-label">Lesson 07 complete! 🏦</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="check-btn" onclick="showScore()">Завершить урок ✓</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Попробовать снова</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+let speechRate=0.75;
+function speak(text,btn){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=speechRate;
+  if(btn){btn.style.opacity='.5';u.onend=()=>btn.style.opacity='1';}
+  window.speechSynthesis.speak(u);
+}
+function setSpeed(s,btn){speechRate=s;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+
+const bankServices=[
+  {icon:'🏦',en:'Open an account',ru:'Открыть счёт',bg:'#E8ECF5',color:'#1A3A6B'},
+  {icon:'💳',en:'Debit card',ru:'Дебетовая карта',bg:'#E8F5EE',color:'#1E7A4A'},
+  {icon:'💰',en:'Deposit money',ru:'Внести деньги',bg:'#FFF8E8',color:'#C0902B'},
+  {icon:'💸',en:'Withdraw cash',ru:'Снять наличные',bg:'#FDECEA',color:'#C0392B'},
+  {icon:'🔄',en:'Transfer money',ru:'Перевести деньги',bg:'#F3E8FA',color:'#7B2FBE'},
+  {icon:'📊',en:'Check balance',ru:'Узнать баланс',bg:'#E8F0FD',color:'#1565C0'},
+  {icon:'🔒',en:'Block card',ru:'Заблокировать карту',bg:'#FEF0F0',color:'#C62828'},
+  {icon:'📋',en:'Bank statement',ru:'Выписка по счёту',bg:'#F5F5F5',color:'#555'},
+];
+const vocabData=[
+  {en:'Current account',ru:'Текущий счёт'},{en:'Savings account',ru:'Сберегательный счёт'},
+  {en:'PIN number',ru:'ПИН-код'},{en:'Balance',ru:'Баланс / остаток'},
+  {en:'Deposit',ru:'Вклад / внести деньги'},{en:'Withdrawal',ru:'Снятие наличных'},
+  {en:'Transfer',ru:'Перевод'},{en:'Interest rate',ru:'Процентная ставка'},
+  {en:'Direct debit',ru:'Прямой дебет (автоплатёж)'},{en:'Proof of address',ru:'Подтверждение адреса'},
+  {en:'ID / Passport',ru:'Удостоверение / паспорт'},{en:'Working days',ru:'Рабочие дни'},
+];
+const gramRows=[
+  {en:"Could you help me, please?",ru:'Не могли бы вы помочь мне?',note:'Вежливая просьба'},
+  {en:"I would like to open an account.",ru:'Я хотел бы открыть счёт.',note:'Формальное желание'},
+  {en:"Could you tell me my balance?",ru:'Не могли бы вы сообщить мне баланс?',note:'Просьба об информации'},
+  {en:"I would like to transfer some money.",ru:'Я хотел бы перевести деньги.',note:'Запрос услуги'},
+  {en:"Could I speak to the manager?",ru:'Могу ли я поговорить с менеджером?',note:'Просьба о встрече'},
+];
+const gramRows2=[
+  {en:'I need to report a lost card.',ru:'Мне нужно сообщить о потере карты.'},
+  {en:'Can I have a bank statement, please?',ru:'Можно мне выписку по счёту?'},
+  {en:'How long will it take?',ru:'Сколько времени это займёт?'},
+  {en:'What documents do I need?',ru:'Какие документы мне нужны?'},
+  {en:'Is there a fee for this service?',ru:'За эту услугу взимается комиссия?'},
+];
+const gramExercises=[
+  {prompt:'___ you help me open an account?',answer:'Could',hint:'Could / Would'},
+  {prompt:'I ___ like to check my balance.',answer:'would',hint:'would / could'},
+  {prompt:'___ I speak to the manager?',answer:'Could',hint:'Could / Would'},
+  {prompt:'I ___ like a bank statement.',answer:'would',hint:'would / could'},
+  {prompt:'___ you tell me the interest rate?',answer:'Could',hint:'Could / Would'},
+];
+const listenQs1=[
+  {q:'What type of account does the customer want? (Track 1)',opts:['Savings account','Current account','Student account','Business account'],correct:1},
+  {q:'How long will the card take? (Track 1)',opts:['1-2 days','3-4 days','5-7 days','10 days'],correct:2},
+];
+const listenQs2=[
+  {q:'Why is the customer calling? (Track 2)',opts:['To check balance','To open account','To block lost card','To transfer money'],correct:2},
+  {q:'When will the new card arrive? (Track 2)',opts:['1-2 days','3-5 days','5-7 days','Next week'],correct:1},
+];
+const dialogueData=[
+  {side:'right',avatar:'🏦',name:'Bank Manager',text:"Good morning! Welcome to City Bank. How can I help you today?"},
+  {side:'left',avatar:'🧳',name:'You (customer)',text:"Good morning. I would like to open a current account, please."},
+  {side:'right',avatar:'🏦',name:'Manager',text:"Of course! Could I see your passport and proof of address?"},
+  {side:'left',avatar:'🧳',name:'You',text:"Yes, here is my passport and my rental contract."},
+  {side:'right',avatar:'🏦',name:'Manager',text:"Perfect. Would you also like a debit card with your account?"},
+  {side:'left',avatar:'🧳',name:'You',text:"Yes please. Could you also tell me — is there a monthly fee?"},
+  {side:'right',avatar:'🏦',name:'Manager',text:"No, this account is completely free. You'll just need to make at least one transaction per month."},
+  {side:'left',avatar:'🧳',name:'You',text:"That's great. How long will it take to set everything up?"},
+  {side:'right',avatar:'🏦',name:'Manager',text:"Your account will be active today. Your debit card arrives in 5 to 7 working days."},
+  {side:'left',avatar:'🧳',name:'You',text:"Thank you so much for your help!"},
+];
+
+// ATM simulator
+const atmSteps=[
+  {lines:['> CITY BANK ATM','> Please insert your card','> (Press any key to simulate)'],keys:['Insert Card →']},
+  {lines:['> Card accepted','> Please enter your PIN','> _ _ _ _'],keys:['1','2','3','4','5','6','7','8','9','Clear','0','Enter →']},
+  {lines:['> PIN accepted ✓','> What would you like to do?'],keys:['Check Balance','Withdraw Cash','Deposit','Exit']},
+  {lines:['> Withdraw Cash','> Select amount:'],keys:['$20','$50','$100','$200','Other','← Back']},
+  {lines:['> $100 selected','> Please confirm:'],keys:['Confirm ✓','Cancel ✗']},
+  {lines:['> Processing...','> ✓ Please take your cash','> $100 dispensed','> Thank you! Have a great day!'],keys:['New Transaction','Exit 🏧']},
+];
+const atmVocabItems=['Insert card → Вставьте карту','Enter PIN → Введите ПИН','Check balance → Узнать баланс','Withdraw → Снять наличные','Deposit → Внести деньги','Confirm → Подтвердить','Cancel → Отменить','Receipt → Чек'];
+let atmStep=0;
+function renderATM(){
+  const step=atmSteps[Math.min(atmStep,atmSteps.length-1)];
+  document.getElementById('atm-screen').innerHTML=step.lines.map((l,i)=>`<div class="atm-line ${i===step.lines.length-1?'bold':'dim'}">${l}</div>`).join('');
+  const kp=document.getElementById('atm-keypad');
+  const isNumPad=step.keys.includes('1');
+  if(isNumPad){
+    kp.innerHTML=step.keys.map(k=>`<button class="atm-key ${k==='Enter →'?'action':k==='Clear'?'cancel':''}" onclick="atmKey('${k}')">${k}</button>`).join('');
+  } else {
+    kp.innerHTML=`<div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;">${step.keys.map(k=>`<button class="atm-key ${k.includes('✓')||k.includes('→')?'action':k.includes('✗')||k==='Exit 🏧'?'cancel':''}" style="flex:1;min-width:80px;" onclick="atmKey('${k.replace(/'/g,"\\'")}')">${k}</button>`).join('')}</div>`;
+  }
+}
+function atmKey(key){
+  speak(key.replace('→','').replace('✓','').replace('✗','').trim());
+  if(key==='Exit 🏧'){atmStep=0;}
+  else if(key==='New Transaction'){atmStep=2;}
+  else if(key==='← Back'){atmStep=Math.max(0,atmStep-1);}
+  else if(key==='Cancel ✗'){atmStep=0;}
+  else{atmStep=Math.min(atmStep+1,atmSteps.length-1);}
+  renderATM();
+}
+document.getElementById('atm-vocab').innerHTML=atmVocabItems.map(i=>`<div>• ${i}</div>`).join('');
+renderATM();
+
+// Grammar
+const gt=document.getElementById('gram-table');
+gt.innerHTML='<tr><th>English</th><th>По-русски</th><th>Тип</th></tr>';
+gramRows.forEach(r=>{
+  gt.innerHTML+=`<tr><td><button class="gram-play" onclick="speak('${r.en.replace(/'/g,"\\'")}')">🔊</button> <strong>${r.en}</strong></td><td style="color:var(--text3);font-size:13px;">${r.ru}</td><td style="font-size:11px;color:var(--accent2);">${r.note}</td></tr>`;
+});
+const gt2=document.getElementById('gram-table2');
+gt2.innerHTML='<tr><th>English</th><th>По-русски</th></tr>';
+gramRows2.forEach(r=>{
+  gt2.innerHTML+=`<tr><td><button class="gram-play" style="color:#1E7A4A;" onclick="speak('${r.en.replace(/'/g,"\\'")}')">🔊</button> <strong>${r.en}</strong></td><td style="color:var(--text3);font-size:13px;">${r.ru}</td></tr>`;
+});
+const gex=document.getElementById('gram-ex');
+gramExercises.forEach((ex,i)=>{
+  const parts=ex.prompt.split('___');
+  gex.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="font-size:15px;">${parts[0]}</span>
+    <input class="ex-input" id="gi${i}" placeholder="${ex.hint}" data-answer="${ex.answer}" style="width:120px;" onkeydown="if(event.key==='Enter')checkGrammar()">
+    <span style="font-size:15px;">${parts[1]||''}</span>
+    <button style="background:none;border:none;cursor:pointer;font-size:15px;color:var(--accent);" onclick="speak('${ex.prompt.replace('___',ex.answer).replace(/'/g,"\\'")}')">🔊</button>
+  </div>`;
+});
+function checkGrammar(){
+  gramExercises.forEach((ex,i)=>{
+    const inp=document.getElementById('gi'+i);if(!inp)return;
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===ex.answer.toLowerCase())inp.classList.add('correct');
+    else if(inp.value.trim())inp.classList.add('wrong');
+  });
+}
+
+// Bank services render
+const bsg=document.getElementById('bank-services');
+bankServices.forEach(s=>{
+  const d=document.createElement('div');d.className='bank-service';
+  d.style.background=s.bg;d.style.borderColor=s.color;
+  d.onclick=()=>speak(s.en);
+  d.innerHTML=`<div class="bs-icon">${s.icon}</div><div class="bs-en" style="color:${s.color}">${s.en}</div><div class="bs-ru" style="color:${s.color}">${s.ru}</div>`;
+  bsg.appendChild(d);
+});
+
+// Vocab
+const vg=document.getElementById('vocab-grid');
+vocabData.forEach(w=>{
+  const d=document.createElement('div');d.className='vocab-card';
+  d.innerHTML=`<button class="vocab-play" onclick="speak('${w.en}',this)">🔊</button>
+    <div><div class="vocab-en">${w.en}</div><div class="vocab-ru">${w.ru}</div></div>`;
+  vg.appendChild(d);
+});
+function playAllVocab(){let i=0;function n(){if(i>=vocabData.length)return;speak(vocabData[i].en);i++;setTimeout(n,1800);}n();}
+function playAllSlow(){let i=0;const p=speechRate;speechRate=0.6;function n(){if(i>=vocabData.length){speechRate=p;return;}speak(vocabData[i].en);i++;setTimeout(n,2200);}n();}
+
+// Audio
+const tracks={
+  t1:`Good morning! How can I help you today? Good morning. I'd like to open a current account, please. Of course. Do you have any ID with you? A passport or national ID card? Yes, here's my passport. Thank you. And do you have proof of address? A utility bill or a rental agreement? I have my rental contract here. Perfect. I'll just need you to fill in this form. It should take about ten minutes. Would you like a debit card as well? Yes please. How long will it take to arrive? Your card will be posted within five to seven working days.`,
+  t2:`Welcome to City Bank. For account balance, press one. To report a lost or stolen card, press two. For all other enquiries, press three. Hello, City Bank, this is James speaking. How can I help you? Hi, I think I've lost my debit card. I need to block it immediately. Of course, I can help with that. Can I take your full name and date of birth for security? Anna Petrova, fifteenth of March, nineteen eighty-five. Thank you. I've now blocked your card. No further transactions will be possible. Would you like a replacement card? Yes please. How soon can I get it? A new card will arrive in three to five working days.`
+};
+function playTrack(id){
+  const n=id==='t1'?1:2;const btn=document.getElementById('play'+n),lbl=document.getElementById('lbl'+n);
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.classList.remove('playing');btn.textContent='▶';lbl.textContent='Нажмите ▶ чтобы прослушать';return;}
+  btn.textContent='⏸';btn.classList.add('playing');lbl.textContent='Playing...';
+  const u=new SpeechSynthesisUtterance(tracks[id]);u.lang='en-US';u.rate=speechRate;
+  u.onend=()=>{btn.textContent='▶';btn.classList.remove('playing');lbl.textContent='Прослушано ✓';};
+  window.speechSynthesis.speak(u);
+}
+function toggleScript(id){document.getElementById(id).classList.toggle('show');}
+function renderLQs(data,cid){
+  const c=document.getElementById(cid);
+  data.forEach((lq,qi)=>{
+    const d=document.createElement('div');d.className='lq-item';
+    d.innerHTML=`<div class="lq-text">${qi+1}. ${lq.q}</div>
+      <div class="lq-opts">${lq.opts.map((o,oi)=>`<button class="lq-opt" onclick="answerLQ(this,${oi},${lq.correct})">${o}</button>`).join('')}</div>`;
+    c.appendChild(d);
+  });
+}
+renderLQs(listenQs1,'lqs1');renderLQs(listenQs2,'lqs2');
+function answerLQ(btn,oi,correct){
+  btn.closest('.lq-opts').querySelectorAll('.lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi===correct)speak(btn.textContent);
+}
+
+// Dialogue
+const db=document.getElementById('dialogue-box');
+dialogueData.forEach(msg=>{
+  db.innerHTML+=`<div class="msg ${msg.side==='right'?'right':''}">
+    <div class="msg-avatar">${msg.avatar}</div>
+    <div><div class="msg-name">${msg.name}</div>
+    <div class="msg-bubble">${msg.text}<button class="msg-play-btn" onclick="speak('${msg.text.replace(/'/g,"\\'")}')">🔊</button></div></div></div>`;
+});
+
+// Form submit
+function submitForm(){
+  const first=document.getElementById('f-first').value.trim();
+  const last=document.getElementById('f-last').value.trim();
+  const dob=document.getElementById('f-dob').value.trim();
+  const addr=document.getElementById('f-addr').value.trim();
+  const res=document.getElementById('form-result');
+  if(!first||!last||!dob||!addr){res.style.color='#C0392B';res.textContent='⚠️ Please fill in all fields!';return;}
+  res.style.color='#1E7A4A';
+  res.textContent=`✓ Application submitted for ${first} ${last}! Your account will be ready shortly.`;
+  speak(`Thank you ${first}. Your application has been submitted successfully. Welcome to City Bank!`);
+}
+
+// Phone call sim
+const phoneSteps=[
+  {bank:"Welcome to City Bank. To report a lost or stolen card, press two.",opts:["Press 2 — Report lost card","Press 1 — Balance","Press 3 — Other"],correct:0},
+  {bank:"You're through to our card services team. Can I have your full name please?",opts:["My name is Anna Petrova.","I lost my card.","Hello, I need help."],correct:0},
+  {bank:"Thank you Anna. And your date of birth for security?",opts:["Fifteenth March, nineteen eighty-five.","I don't remember.","Please hurry!"],correct:0},
+  {bank:"Perfect. What would you like to do?",opts:["I need to block my card immediately.","Can I check my balance?","I want a new card."],correct:0},
+  {bank:"Your card has been blocked. No further transactions are possible. Would you like a replacement?",opts:["Yes please. How long will it take?","No thank you.","What is my balance?"],correct:0},
+  {bank:"Your new card will arrive in 3 to 5 working days. Is there anything else I can help you with?",opts:["No, that's all. Thank you very much!","Yes, I have more questions.","Can I speak to a manager?"],correct:0},
+];
+let phoneStep=0;
+function renderPhone(){
+  const step=phoneSteps[Math.min(phoneStep,phoneSteps.length-1)];
+  const screen=document.getElementById('phone-screen');
+  screen.innerHTML+=`<div class="phone-bubble bank">🏦 ${step.bank}</div>`;
+  const opts=document.getElementById('phone-opts');
+  opts.innerHTML=step.opts.map((o,i)=>`<button class="phone-opt" onclick="selectPhone(this,${i},${step.correct},'${o.replace(/'/g,"\\'")}','${step.bank.replace(/'/g,"\\'")}',${phoneStep===phoneSteps.length-1})">${o}</button>`).join('');
+  screen.scrollTop=screen.scrollHeight;
+}
+function selectPhone(btn,oi,correct,text,bankText,isLast){
+  document.querySelectorAll('.phone-opts .phone-opt').forEach(b=>{b.classList.remove('picked');b.disabled=true;});
+  btn.classList.add('picked');
+  speak(text);
+  document.getElementById('phone-screen').innerHTML+=`<div class="phone-bubble">👤 ${text}</div>`;
+  document.getElementById('phone-screen').scrollTop=9999;
+  const fb=document.getElementById('phone-fb');
+  if(isLast){fb.textContent='✓ Call complete! Great job! 🎉';document.getElementById('phone-opts').innerHTML=`<button class="phone-opt" onclick="resetPhone()">🔄 Try again</button>`;return;}
+  setTimeout(()=>{phoneStep++;renderPhone();fb.textContent='';},800);
+}
+function resetPhone(){phoneStep=0;document.getElementById('phone-screen').innerHTML='';document.getElementById('phone-fb').textContent='';renderPhone();}
+renderPhone();
+
+// Warmup
+function warmupAns(btn,correct){
+  document.querySelectorAll('#warmup-opts .lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById('warmup-fb');
+  if(correct){fb.style.color='#27AE60';fb.textContent="✓ Правильно! Теперь идём в банк! 🏦";speak('on sale means discount');}
+  else{fb.style.color='#E74C3C';fb.textContent='✗ Try again!';}
+}
+
+// Quiz
+const quizData=[
+  {q:'How do you politely ask for help in a bank?',opts:['Help me!','I want help.','Could you help me, please?','Help now.'],correct:2},
+  {q:'What is a "current account"?',opts:['Сберегательный счёт','Текущий счёт','Кредитная карта','Выписка'],correct:1},
+  {q:'What documents do you usually need to open a bank account?',opts:['Only your name','Passport and proof of address','Just a phone number','A credit card'],correct:1},
+  {q:'"I would like to withdraw cash" means:',opts:['Я хочу внести деньги','Я хочу проверить баланс','Я хочу снять наличные','Я хочу открыть счёт'],correct:2},
+  {q:'What does "working days" mean?',opts:['Все дни недели','Только выходные','Понедельник-пятница (рабочие дни)','24 часа'],correct:2},
+];
+const qc=document.getElementById('quiz-items');
+const quizAnswers=new Array(quizData.length).fill(null);
+quizData.forEach((q,qi)=>{
+  const d=document.createElement('div');d.className='quiz-item';
+  d.innerHTML=`<div class="quiz-q"><span class="quiz-num">${qi+1}.</span>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQ(this,${qi},${oi},${q.correct})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qf${qi}"></div>`;
+  qc.appendChild(d);
+});
+function answerQ(btn,qi,oi,correct){
+  const parent=btn.closest('.quiz-item');
+  [...parent.querySelectorAll('.quiz-opt')].forEach(b=>{b.classList.remove('correct','wrong');b.disabled=true;});
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi!==correct)parent.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  quizAnswers[qi]=oi===correct;
+  const fb=document.getElementById('qf'+qi);
+  fb.className='quiz-feedback '+(oi===correct?'ok':'bad');
+  fb.textContent=oi===correct?'✓ Correct!':'✗ Correct: '+quizData[qi].opts[correct];
+  if(oi===correct)speak(quizData[qi].opts[correct]);
+  updateProgress();
+}
+function showScore(){
+  const c=quizAnswers.filter(a=>a===true).length;
+  const box=document.getElementById('score-box');box.classList.add('show');
+  document.getElementById('score-num').textContent=c+'/5';
+  const msgs=['Keep practising!','Good effort!','Well done!','Almost perfect!','Perfect! Ready to bank in any country! 🏦'];
+  document.getElementById('score-msg').textContent=msgs[c]||msgs[4];
+  box.scrollIntoView({behavior:'smooth',block:'center'});setProgress(100);
+}
+function resetQuiz(){
+  quizAnswers.fill(null);document.getElementById('score-box').classList.remove('show');
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  document.querySelectorAll('.quiz-feedback').forEach(f=>f.textContent='');
+}
+function updateProgress(){const a=quizAnswers.filter(a=>a!==null).length;setProgress(Math.round(a/quizData.length*100));}
+function setProgress(p){document.getElementById('progbar').style.width=p+'%';document.getElementById('progpct').textContent=p+'%';}
+
+// Timer
+let totalSecs=3600,timerInterval=null,timerRunning=false;
+function toggleTimer(){
+  const btn=document.getElementById('tbtn');
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;btn.textContent='▶ Resume';}
+  else{
+    timerInterval=setInterval(()=>{
+      if(totalSecs<=0){clearInterval(timerInterval);return;}
+      totalSecs--;
+      const m=Math.floor(totalSecs/60),s=totalSecs%60;
+      document.getElementById('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      const steps=document.querySelectorAll('.tstep');
+      const mLeft=Math.floor(totalSecs/60);
+      const thr=[55,45,35,25,15,5,0];let ai=0;
+      for(let i=0;i<thr.length;i++){if(mLeft<=60&&mLeft>thr[i])ai=i;}
+      steps.forEach((s,i)=>{s.classList.remove('active','done');if(i===ai)s.classList.add('active');else if(i<ai)s.classList.add('done');});
+    },1000);
+    timerRunning=true;btn.textContent='⏸ Pause';
+  }
+}
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const ids=['warmup','vocab','grammar','listening','dialogue','activity','check'];
+  document.querySelectorAll('.tstep').forEach((s,i)=>{s.classList.remove('active');if(ids[i]===id)s.classList.add('active');});
+}
+</script>
+</body>
+</html>

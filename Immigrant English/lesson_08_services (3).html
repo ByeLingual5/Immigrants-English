@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 08 — Post Office, Pharmacy & Dry Cleaner</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4F1;--card:#fff;--accent:#7B3F00;--accent2:#1A6B4A;--accent3:#1A4A8A;
+  --text:#1A1A1A;--text2:#555;--text3:#999;--border:#E0DAD0;
+  --shadow:0 2px 14px rgba(0,0,0,0.07);--radius:14px;
+  --post:#C0392B;--pharma:#1A6B4A;--dry:#7B3F00;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+
+.course-header{background:linear-gradient(135deg,#7B3F00 0%,#4A2500 100%);color:#fff;padding:28px 40px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.course-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
+.course-title{font-family:'Libre Baskerville',serif;font-size:24px;line-height:1.25;margin-top:4px;}
+.badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap;}
+
+.timer-bar{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-wrap:wrap;}
+.tstep{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text3);background:var(--bg);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tstep.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tstep.done{background:#F5EDE0;color:var(--accent);border-color:#D4B896;}
+.timer-steps{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
+.timer-clock{font-family:'Libre Baskerville',serif;font-size:22px;color:var(--post);min-width:58px;text-align:right;cursor:pointer;user-select:none;}
+.timer-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:background .15s;}
+.timer-btn:hover{background:#4A2500;}
+
+.main{max-width:860px;margin:0 auto;padding:32px 24px 60px;}
+.lesson-progress{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);}
+.prog-bar-wrap{flex:1;min-width:120px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;background:var(--accent);border-radius:4px;width:0%;transition:width .5s ease;}
+.prog-pct{font-size:13px;font-weight:700;color:var(--accent);min-width:36px;}
+
+.section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;border:1px solid var(--border);}
+.section:nth-child(1){animation:fadeUp .35s ease both;}
+.section:nth-child(2){animation:fadeUp .35s .05s ease both;}
+.section:nth-child(3){animation:fadeUp .35s .10s ease both;}
+.section:nth-child(4){animation:fadeUp .35s .15s ease both;}
+.section:nth-child(5){animation:fadeUp .35s .20s ease both;}
+.section:nth-child(6){animation:fadeUp .35s .25s ease both;}
+.section:nth-child(7){animation:fadeUp .35s .30s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section-head{display:flex;align-items:center;gap:14px;padding:18px 24px 16px;border-bottom:1px solid var(--border);}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-meta{flex:1;}
+.section-name{font-size:17px;font-weight:700;color:var(--text);}
+.section-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.section-time{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.section-body{padding:22px 24px;}
+.info-box{background:#F5EDE0;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:18px;font-size:15px;color:var(--text2);line-height:1.75;}
+
+/* SERVICE TABS */
+.service-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.stab{padding:10px 20px;border-radius:10px;border:2px solid var(--border);background:var(--bg);cursor:pointer;font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;transition:all .2s;}
+.stab.post{border-color:var(--post);}
+.stab.pharma{border-color:var(--pharma);}
+.stab.dry{border-color:var(--dry);}
+.stab.active-post{background:var(--post);color:#fff;border-color:var(--post);}
+.stab.active-pharma{background:var(--pharma);color:#fff;border-color:var(--pharma);}
+.stab.active-dry{background:var(--dry);color:#fff;border-color:var(--dry);}
+.service-panel{display:none;}
+.service-panel.active{display:block;}
+
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px;}
+.vocab-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:11px;}
+.vocab-play{width:34px;height:34px;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;transition:background .15s;}
+.vocab-en{font-size:15px;font-weight:700;color:var(--text);}
+.vocab-ru{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* PARCEL FORM */
+.parcel-form{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;}
+.pf-title{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;}
+.pf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;}
+.pf-field{display:flex;flex-direction:column;gap:4px;}
+.pf-label{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
+.pf-input{border:2px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;font-family:'Nunito',sans-serif;outline:none;background:#fff;transition:border-color .15s;}
+.pf-input:focus{border-color:var(--post);}
+.pf-select{border:2px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;font-family:'Nunito',sans-serif;background:#fff;cursor:pointer;}
+
+/* MEDICINE LABEL */
+.med-label{background:#fff;border:2px solid var(--pharma);border-radius:12px;padding:18px;margin-bottom:14px;}
+.med-name{font-family:'Libre Baskerville',serif;font-size:18px;font-weight:700;color:var(--pharma);margin-bottom:8px;}
+.med-dosage{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.med-instructions{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:8px;}
+.med-warning{background:#FFF3CD;border-left:3px solid #F9A825;border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;color:#7A5200;}
+.med-vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.med-pill{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--text2);}
+
+/* GRAMMAR */
+.gram-box{background:#FFF5E0;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:14px;}
+.gram-rule{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:10px;}
+.gram-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.gram-en{font-size:15px;font-weight:700;color:var(--text);}
+.gram-ru{font-size:13px;color:var(--text3);}
+.gram-play{background:none;border:none;cursor:pointer;font-size:14px;color:var(--accent);padding:0 4px;}
+.ex-input{border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:15px;font-family:'Nunito',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s;}
+.ex-input:focus{border-color:var(--accent);}
+.ex-input.correct{border-color:#27AE60;background:#EAF9EE;}
+.ex-input.wrong{border-color:#E74C3C;background:#FDECEA;}
+
+/* 3-SCENE MINI DIALOGUES */
+.scene-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.scene-tab{padding:8px 16px;border-radius:8px;border:2px solid var(--border);background:var(--bg);cursor:pointer;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;transition:all .15s;}
+.scene-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.scene-panel{display:none;}
+.scene-panel.active{display:block;}
+
+/* AUDIO */
+.audio-player{background:#F5EDE0;border:1px solid #D4B896;border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.audio-title{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.audio-script{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:12px;display:none;}
+.audio-script.show{display:block;}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.play-btn{width:44px;height:44px;background:var(--accent);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;flex-shrink:0;transition:background .15s;}
+.play-btn:hover{background:#4A2500;}.play-btn.playing{background:var(--post);}
+.speed-btns{display:flex;gap:4px;margin-left:auto;}
+.speed-btn{background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text2);transition:all .15s;}
+.speed-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.lq-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.lq-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.lq-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.lq-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;}
+.lq-opt:hover{border-color:var(--accent);color:var(--accent);}
+.lq-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.lq-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+
+/* DIALOGUE */
+.dialogue-box{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
+.msg{display:flex;gap:12px;align-items:flex-start;}
+.msg.right{flex-direction:row-reverse;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg);border:1px solid var(--border);}
+.msg-name{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:3px;}
+.msg.right .msg-name{text-align:right;color:rgba(255,255,255,.7);}
+.msg-bubble{max-width:78%;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;}
+.msg .msg-bubble{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px 12px 12px 12px;}
+.msg.right .msg-bubble{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-play-btn{background:none;border:none;cursor:pointer;font-size:15px;margin-left:6px;color:var(--accent);transition:transform .1s;}
+.msg.right .msg-play-btn{color:rgba(255,255,255,.8);}
+.msg-play-btn:hover{transform:scale(1.2);}
+
+/* MINI GAME */
+.sortgame{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;}
+.sg-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;}
+.sg-buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.sg-bucket{border-radius:10px;padding:12px;min-height:80px;border:2px dashed var(--border);}
+.sg-bucket-title{font-size:12px;font-weight:700;text-align:center;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;}
+.sg-bucket-items{display:flex;flex-wrap:wrap;gap:5px;}
+.sg-dropped{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;color:#fff;}
+.sg-words{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.sg-word{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;user-select:none;}
+.sg-word:hover{border-color:var(--accent);}
+.sg-word.used{opacity:.4;pointer-events:none;}
+.sg-fb{font-size:13px;font-weight:700;min-height:18px;}
+.sg-fb.ok{color:#27AE60;}.sg-fb.bad{color:#E74C3C;}
+
+/* QUIZ */
+.quiz-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.quiz-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;gap:10px;}
+.quiz-num{font-size:12px;font-weight:700;color:var(--text3);min-width:20px;}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.quiz-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;}
+.quiz-opt:hover{border-color:var(--accent);}
+.quiz-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.quiz-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.quiz-feedback{font-size:13px;margin-top:8px;font-weight:700;}
+.quiz-feedback.ok{color:#27AE60;}.quiz-feedback.bad{color:#E74C3C;}
+.score-box{display:none;text-align:center;padding:24px;background:#F5EDE0;border-radius:12px;margin-top:16px;border:2px solid #D4B896;}
+.score-box.show{display:block;}
+.score-num{font-family:'Libre Baskerville',serif;font-size:48px;color:var(--accent);}
+.score-label{font-size:15px;color:var(--text2);margin-top:4px;}
+.score-msg{font-size:14px;color:var(--text3);margin-top:8px;}
+.btn-primary{background:var(--accent);border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:#fff;transition:background .15s;}
+.btn-primary:hover{background:#4A2500;}
+.btn-secondary{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text2);transition:all .15s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:12px;transition:background .15s;}
+.check-btn:hover{background:#4A2500;}
+@media(max-width:600px){.course-header{padding:20px;}.course-title{font-size:20px;}.timer-bar{padding:10px 14px;}.main{padding:18px 12px 50px;}.section-head,.section-body{padding:14px 16px;}.sg-buckets{grid-template-columns:1fr;}.pf-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="course-header">
+  <div>
+    <div class="course-label">English for Immigrants · Lesson 08 of 16</div>
+    <h1 class="course-title">Post Office, Pharmacy &amp; Dry Cleaner 📮</h1>
+  </div>
+  <div class="header-badges">
+    <span class="badge">⏱ 60 minutes</span>
+    <span class="badge">📗 Level A1</span>
+    <span class="badge">📮 Post · 💊 Pharmacy · 👔 Dry Cleaner</span>
+  </div>
+</header>
+
+<div class="timer-bar">
+  <div class="timer-steps">
+    <div class="tstep active" onclick="goTo('warmup')">🌅 Warm-up <span style="opacity:.7">5'</span></div>
+    <div class="tstep" onclick="goTo('vocab')">📖 Vocab <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('grammar')">📐 Grammar <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('listening')">🎧 Listening <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('dialogue')">💬 Dialogue <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('activity')">✍️ Practice <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('check')">✅ Check <span style="opacity:.7">5'</span></div>
+  </div>
+  <div class="timer-clock" id="clock" onclick="toggleTimer()">60:00</div>
+  <button class="timer-btn" onclick="toggleTimer()" id="tbtn">▶ Start</button>
+</div>
+
+<main class="main">
+  <div class="lesson-progress">
+    <span class="prog-label">Lesson progress</span>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="progbar"></div></div>
+    <span class="prog-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- WARM-UP -->
+  <section class="section" id="warmup">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5EDE0;">🌅</div>
+      <div class="section-meta"><div class="section-name">Warm-up — Разминка</div><div class="section-sub">Финальный урок Блока 2!</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="info-box">
+        <strong>Урок 08 — Почта, аптека и химчистка.</strong><br>
+        🎉 Это последний урок Блока 2! Сегодня охватим три места, в которые эмигранты попадают уже в первый месяц. После этого урока вы сможете отправить посылку, купить лекарство и сдать одежду в химчистку — всё по-английски!
+      </div>
+      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;">Из урока 07 — как вежливо попросить в банке?</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="warmup-opts">
+        <button class="lq-opt" onclick="warmupAns(this,false)">I want help now!</button>
+        <button class="lq-opt" onclick="warmupAns(this,true)">Could you help me, please?</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Help me!</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">I need help today.</button>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-top:10px;min-height:20px;" id="warmup-fb"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5EDE0;">📖</div>
+      <div class="section-meta"><div class="section-name">Vocabulary — Три места, три словаря</div><div class="section-sub">Выберите место · 🔊 для слов</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="service-tabs">
+        <button class="stab post active-post" onclick="switchTab('post')">📮 Post Office</button>
+        <button class="stab pharma" onclick="switchTab('pharma')">💊 Pharmacy</button>
+        <button class="stab dry" onclick="switchTab('dry')">👔 Dry Cleaner</button>
+      </div>
+
+      <!-- POST -->
+      <div class="service-panel active" id="panel-post">
+        <div class="vocab-grid" id="vocab-post"></div>
+        <div style="background:#FEF0F0;border-left:3px solid var(--post);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:8px;font-size:14px;color:var(--text2);">
+          💡 <strong>Tip:</strong> "First class" = быстрая доставка · "Second class" = обычная · "Recorded" = с подтверждением получения
+        </div>
+      </div>
+
+      <!-- PHARMA -->
+      <div class="service-panel" id="panel-pharma">
+        <div class="vocab-grid" id="vocab-pharma"></div>
+        <div style="margin-top:14px;">
+          <p style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">💊 Sample Medicine Label — Читаем этикетку</p>
+          <div class="med-label">
+            <div class="med-name">Ibuprofen 400mg Tablets</div>
+            <div class="med-dosage">Dosage: 1–2 tablets every 6–8 hours</div>
+            <div class="med-instructions">
+              Take with food or milk. Do not take more than 6 tablets in 24 hours. Not suitable for children under 12.
+            </div>
+            <div class="med-warning">⚠️ Warning: Do not take if allergic to ibuprofen. Consult your doctor if symptoms persist for more than 3 days.</div>
+            <div class="med-vocab">
+              <span class="med-pill" onclick="speak('dosage')">dosage = доза</span>
+              <span class="med-pill" onclick="speak('take with food')">take with food = принять с едой</span>
+              <span class="med-pill" onclick="speak('symptoms persist')">symptoms persist = симптомы не проходят</span>
+              <span class="med-pill" onclick="speak('consult your doctor')">consult doctor = посетить врача</span>
+              <span class="med-pill" onclick="speak('allergic')">allergic = аллергия</span>
+            </div>
+            <button class="btn-primary" style="margin-top:12px;" onclick="speak('Ibuprofen 400mg. Take 1 to 2 tablets every 6 to 8 hours with food. Do not take more than 6 tablets in 24 hours.')">🔊 Read label aloud</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRY -->
+      <div class="service-panel" id="panel-dry">
+        <div class="vocab-grid" id="vocab-dry"></div>
+        <div style="background:#F5EDE0;border-left:3px solid var(--dry);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:8px;font-size:14px;color:var(--text2);">
+          💡 <strong>Tip:</strong> Always ask for a receipt (квитанция) when dropping off clothes. Keep it — you need it to pick up!
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="playCurrentTab()">🔊 Play all words</button>
+        <button class="btn-secondary" onclick="playAllThree()">🔊 All three places</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="section" id="grammar">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FFF5E0;">📐</div>
+      <div class="section-meta"><div class="section-name">Grammar — Present Simple: расписание и привычки</div><div class="section-sub">The pharmacy opens at 9. I pick up my order on Fridays.</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="gram-box">
+        <div class="gram-rule">Present Simple — факты, расписание, привычки</div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:12px;">💡 Present Simple используем для расписания работы, регулярных действий и фактов: <em>The post office closes at 6. It opens on Saturdays.</em></p>
+        <div id="gram-examples"></div>
+      </div>
+      <div class="gram-box" style="background:#E8F5EE;border-color:var(--pharma);margin-top:0;">
+        <div class="gram-rule" style="color:var(--pharma);">Вопросы о расписании и услугах</div>
+        <div id="gram-questions"></div>
+      </div>
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin:16px 0 10px;text-transform:uppercase;letter-spacing:.05em;">Упражнение — вставьте глагол в правильной форме</p>
+      <div id="gram-ex" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <button class="check-btn" onclick="checkGrammar()">Проверить ✓</button>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="section" id="listening">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5EDE0;">🎧</div>
+      <div class="section-meta"><div class="section-name">Listening — Аудирование</div><div class="section-sub">На почте · В аптеке</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="audio-player">
+        <div class="audio-title">🎙 Track 1 — At the post office</div>
+        <div class="audio-script" id="script1">
+          <strong>Clerk:</strong> Next please! How can I help you?<br>
+          <strong>Customer:</strong> Hi! I'd like to send this parcel to Germany, please.<br>
+          <strong>Clerk:</strong> Of course. Is it documents or goods inside?<br>
+          <strong>Customer:</strong> It's a small gift. Some clothes and a book.<br>
+          <strong>Clerk:</strong> I'll need you to fill in a customs declaration form. Would you like standard or express delivery?<br>
+          <strong>Customer:</strong> How long does standard take?<br>
+          <strong>Clerk:</strong> Standard delivery takes around seven to ten working days. Express is three to five days but costs more.<br>
+          <strong>Customer:</strong> I'll go with standard please. And can I track the parcel?<br>
+          <strong>Clerk:</strong> Yes, with tracked post you get a tracking number. That's an extra two dollars. Your total today is twelve fifty.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playTrack('t1')">▶</button>
+          <span id="lbl1" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script1')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs1"></div>
+
+      <div class="audio-player" style="margin-top:14px;">
+        <div class="audio-title">🎙 Track 2 — At the pharmacy</div>
+        <div class="audio-script" id="script2">
+          <strong>Pharmacist:</strong> Hello! How can I help you today?<br>
+          <strong>Customer:</strong> Hello. I have a prescription from my doctor. Can I get this filled, please?<br>
+          <strong>Pharmacist:</strong> Of course. Let me check the stock. Yes, we have it. Do you take any other medications?<br>
+          <strong>Customer:</strong> Just vitamins, nothing else.<br>
+          <strong>Pharmacist:</strong> Good. Take one tablet twice a day — morning and evening — with a full glass of water. Avoid alcohol while taking this medication.<br>
+          <strong>Customer:</strong> How long should I take it for?<br>
+          <strong>Pharmacist:</strong> For ten days — finish the full course even if you feel better. Do you have any questions?<br>
+          <strong>Customer:</strong> No, that's very clear. Thank you!
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play2" onclick="playTrack('t2')">▶</button>
+          <span id="lbl2" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script2')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs2"></div>
+    </div>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section class="section" id="dialogue">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDF0F8;">💬</div>
+      <div class="section-meta"><div class="section-name">Dialogue — Три сцены · Three Scenes</div><div class="section-sub">Выберите место · читайте вслух · нажмите 🔊</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="scene-tabs">
+        <button class="scene-tab active" onclick="switchScene('post')">📮 Post Office</button>
+        <button class="scene-tab" onclick="switchScene('pharma')">💊 Pharmacy</button>
+        <button class="scene-tab" onclick="switchScene('dry')">👔 Dry Cleaner</button>
+      </div>
+      <div class="scene-panel active" id="scene-post"><div class="dialogue-box" id="dlg-post"></div></div>
+      <div class="scene-panel" id="scene-pharma"><div class="dialogue-box" id="dlg-pharma"></div></div>
+      <div class="scene-panel" id="scene-dry"><div class="dialogue-box" id="dlg-dry"></div></div>
+      <div style="background:#F5EDE0;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:4px;">
+        <div style="font-size:13px;font-weight:700;color:#4A2500;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;">🎭 Ролевая игра</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;">Разыграйте все три сцены подряд — по 3–4 минуты каждая. Поменяйтесь ролями!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="section" id="activity">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5F5F0;">✍️</div>
+      <div class="section-meta"><div class="section-name">Practice — Практика</div><div class="section-sub">Почтовый бланк · Сортировка слов · Сборка фраз</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Parcel form -->
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">📬 Fill in the Parcel Form — Заполните бланк посылки</p>
+      <div class="parcel-form">
+        <div class="pf-title">📮 Postal Declaration Form</div>
+        <div class="pf-row">
+          <div class="pf-field"><label class="pf-label">Sender's Name</label><input class="pf-input" placeholder="Your full name" id="pf-from-name"></div>
+          <div class="pf-field"><label class="pf-label">Sender's Address</label><input class="pf-input" placeholder="Your address" id="pf-from-addr"></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-field"><label class="pf-label">Recipient's Name</label><input class="pf-input" placeholder="Recipient's full name" id="pf-to-name"></div>
+          <div class="pf-field"><label class="pf-label">Destination Country</label><input class="pf-input" placeholder="e.g. Germany" id="pf-to-country"></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-field">
+            <label class="pf-label">Contents</label>
+            <select class="pf-select" id="pf-contents">
+              <option>Documents</option><option>Gift</option><option>Clothes</option><option>Electronics</option><option>Books</option>
+            </select>
+          </div>
+          <div class="pf-field">
+            <label class="pf-label">Delivery Type</label>
+            <select class="pf-select" id="pf-delivery">
+              <option>Standard (7-10 days)</option><option>Express (3-5 days)</option><option>Tracked</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:8px;" onclick="submitParcel()">Submit Form 📨</button>
+        <div id="parcel-result" style="margin-top:10px;font-size:14px;font-weight:600;min-height:18px;"></div>
+      </div>
+
+      <!-- Sort game -->
+      <div class="sortgame">
+        <div class="sg-title">🔀 Sort the words — Разложи слова по местам</div>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:12px;">Нажмите слово, затем нажмите нужную корзину!</p>
+        <div class="sg-words" id="sg-words"></div>
+        <div class="sg-buckets">
+          <div class="sg-bucket" style="border-color:var(--post);background:#FEF5F5;" onclick="dropWord('post')">
+            <div class="sg-bucket-title" style="color:var(--post);">📮 Post Office</div>
+            <div class="sg-bucket-items" id="bucket-post"></div>
+          </div>
+          <div class="sg-bucket" style="border-color:var(--pharma);background:#F0FAF5;" onclick="dropWord('pharma')">
+            <div class="sg-bucket-title" style="color:var(--pharma);">💊 Pharmacy</div>
+            <div class="sg-bucket-items" id="bucket-pharma"></div>
+          </div>
+          <div class="sg-bucket" style="border-color:var(--dry);background:#FAF0E8;" onclick="dropWord('dry')">
+            <div class="sg-bucket-title" style="color:var(--dry);">👔 Dry Cleaner</div>
+            <div class="sg-bucket-items" id="bucket-dry"></div>
+          </div>
+        </div>
+        <div class="sg-fb" id="sg-fb"></div>
+        <button class="btn-secondary" style="margin-top:8px;" onclick="resetSort()">Reset →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="section" id="check">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5EDE0;">✅</div>
+      <div class="section-meta"><div class="section-name">Check — Проверка понимания</div><div class="section-sub">5 вопросов · Финал Блока 2!</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:15px;color:var(--text2);margin-bottom:18px;line-height:1.7;">Последний тест Блока 2! Ответьте без подсказок — вы уже многое знаете! 💪</p>
+      <div id="quiz-items"></div>
+      <div class="score-box" id="score-box">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-label" id="score-label">Block 2 Complete! 🎉</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="check-btn" onclick="showScore()">Завершить урок ✓</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Попробовать снова</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// v2.0 fixed
+let speechRate=0.75;
+function speak(text,btn){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=speechRate;
+  if(btn){btn.style.opacity='.5';u.onend=()=>btn.style.opacity='1';}
+  window.speechSynthesis.speak(u);
+}
+function setSpeed(s,btn){speechRate=s;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+
+// DATA
+const vocabPost=[
+  {en:'Parcel / Package',ru:'Посылка'},{en:'Envelope',ru:'Конверт'},
+  {en:'Stamp',ru:'Марка'},{en:'Postcode / ZIP code',ru:'Почтовый индекс'},
+  {en:'Customs form',ru:'Таможенная декларация'},{en:'Tracking number',ru:'Номер отслеживания'},
+  {en:'Registered mail',ru:'Заказное письмо'},{en:'Delivery',ru:'Доставка'},
+  {en:'Drop off',ru:'Сдать / оставить'},{en:'Pick up',ru:'Забрать'},
+];
+const vocabPharma=[
+  {en:'Prescription',ru:'Рецепт'},{en:'Refill',ru:'Повторный рецепт'},
+  {en:'Dosage',ru:'Доза'},{en:'Side effects',ru:'Побочные эффекты'},
+  {en:'Over-the-counter',ru:'Без рецепта'},{en:'Tablet / Pill',ru:'Таблетка'},
+  {en:'Syrup',ru:'Сироп'},{en:'Ointment',ru:'Мазь'},
+  {en:'Allergy',ru:'Аллергия'},{en:'Pharmacist',ru:'Фармацевт'},
+];
+const vocabDry=[
+  {en:'Dry cleaning',ru:'Химчистка'},{en:'Laundry',ru:'Стирка'},
+  {en:'Stain',ru:'Пятно'},{en:'Pressing / Ironing',ru:'Глажка'},
+  {en:'Drop off',ru:'Сдать одежду'},{en:'Pick up',ru:'Забрать'},
+  {en:'Receipt / Ticket',ru:'Квитанция'},{en:'Ready in',ru:'Будет готово через'},
+  {en:'Delicate',ru:'Деликатная (ткань)'},{en:'Same-day service',ru:'Срочная услуга (в день)'},
+];
+const gramExamples=[
+  {en:'The post office opens at 8 AM.',ru:'Почта открывается в 8 утра.',note:'он/она/оно + s'},
+  {en:'The pharmacy closes at 9 PM.',ru:'Аптека закрывается в 9 вечера.',note:'close→closes'},
+  {en:'I pick up my prescription every month.',ru:'Я забираю рецепт каждый месяц.',note:'I/you/we/they → без s'},
+  {en:'The dry cleaner does not open on Sundays.',ru:'Химчистка не работает в воскресенье.',note:"does not = doesn't"},
+  {en:'Does the post office accept parcels on Saturday?',ru:'Почта принимает посылки в субботу?',note:'Does + he/she/it + verb?'},
+];
+const gramQuestions=[
+  {en:'What time does it open / close?',ru:'Когда открывается / закрывается?'},
+  {en:'How long does delivery take?',ru:'Сколько времени занимает доставка?'},
+  {en:'Does this medication require a prescription?',ru:'Это лекарство требует рецепта?'},
+  {en:'How much does dry cleaning cost?',ru:'Сколько стоит химчистка?'},
+  {en:'When will my order be ready?',ru:'Когда будет готов мой заказ?'},
+];
+const gramExercises=[
+  {prompt:'The pharmacy ___ at 9 AM. (open)',answer:'opens',hint:'open+s'},
+  {prompt:'It ___ not open on Sundays. (do)',answer:'does',hint:'do/does'},
+  {prompt:'How long ___ delivery take? (do)',answer:'does',hint:'do/does'},
+  {prompt:'I ___ up my parcel tomorrow. (pick)',answer:'pick',hint:'pick/picks'},
+  {prompt:'She ___ her prescription every month. (refill)',answer:'refills',hint:'refill+s'},
+];
+const listenQs1=[
+  {q:'What is inside the parcel? (Track 1)',opts:['Documents','Electronics','Clothes and a book','Food'],correct:2},
+  {q:'How much does tracked post cost extra? (Track 1)',opts:['$1','$2','$3','$5'],correct:1},
+];
+const listenQs2=[
+  {q:'How often should the patient take the tablet? (Track 2)',opts:['Once a day','Twice a day','Three times a day','Four times a day'],correct:1},
+  {q:'How many days should the patient take the medication? (Track 2)',opts:['5 days','7 days','10 days','14 days'],correct:2},
+];
+const dialoguesData={
+  post:[
+    {side:'left',avatar:'🧳',name:'You',text:"Hello! I'd like to send this parcel to Spain, please."},
+    {side:'right',avatar:'📮',name:'Clerk',text:"Of course! Is it documents or goods?"},
+    {side:'left',avatar:'🧳',name:'You',text:"It's a gift — some books and a scarf."},
+    {side:'right',avatar:'📮',name:'Clerk',text:"You'll need to fill in this customs form. Standard or express delivery?"},
+    {side:'left',avatar:'🧳',name:'You',text:"Standard please. Can I track it?"},
+    {side:'right',avatar:'📮',name:'Clerk',text:"Yes! Tracked post is an extra $2. Your total is $10.50."},
+    {side:'left',avatar:'🧳',name:'You',text:"Perfect. I'll pay by card. Here's my address on the form."},
+    {side:'right',avatar:'📮',name:'Clerk',text:"Thank you! Here's your tracking number. Estimated delivery: 8 days."},
+  ],
+  pharma:[
+    {side:'left',avatar:'🤒',name:'You',text:"Hi! I have a prescription. Could you fill it please?"},
+    {side:'right',avatar:'💊',name:'Pharmacist',text:"Of course. Let me check. Yes, we have it in stock."},
+    {side:'left',avatar:'🤒',name:'You',text:"How should I take it?"},
+    {side:'right',avatar:'💊',name:'Pharmacist',text:"One tablet twice a day — morning and evening — with food."},
+    {side:'left',avatar:'🤒',name:'You',text:"Are there any side effects?"},
+    {side:'right',avatar:'💊',name:'Pharmacist',text:"Some people feel slightly dizzy at first. Take it easy the first few days."},
+    {side:'left',avatar:'🤒',name:'You',text:"Can I get a refill without a new prescription?"},
+    {side:'right',avatar:'💊',name:'Pharmacist',text:"For a refill you'll need a new prescription from your doctor. Come back in 10 days!"},
+  ],
+  dry:[
+    {side:'left',avatar:'👔',name:'You',text:"Hi! I'd like to drop off these clothes for dry cleaning."},
+    {side:'right',avatar:'👗',name:'Staff',text:"No problem! How many items do you have?"},
+    {side:'left',avatar:'👔',name:'You',text:"Three shirts and one suit jacket. This shirt has a stain."},
+    {side:'right',avatar:'👗',name:'Staff',text:"We'll do our best with the stain. Do you need it by any particular day?"},
+    {side:'left',avatar:'👔',name:'You',text:"Is same-day service available?"},
+    {side:'right',avatar:'👗',name:'Staff',text:"Yes, for an extra charge. Otherwise it'll be ready in two days."},
+    {side:'left',avatar:'👔',name:'You',text:"Two days is fine. How much will it be?"},
+    {side:'right',avatar:'👗',name:'Staff',text:"$18 for all four items. Here's your receipt — keep it to collect your clothes!"},
+  ]
+};
+
+// Sort game data
+const sortWords=[
+  {word:'Parcel',place:'post'},{word:'Prescription',place:'pharma'},{word:'Stain',place:'dry'},
+  {word:'Stamp',place:'post'},{word:'Dosage',place:'pharma'},{word:'Pressing',place:'dry'},
+  {word:'Tracking number',place:'post'},{word:'Refill',place:'pharma'},{word:'Receipt',place:'dry'},
+  {word:'Customs form',place:'post'},{word:'Side effects',place:'pharma'},{word:'Drop off',place:'dry'},
+];
+const quizData=[
+  {q:'What do you need to send a parcel internationally?',opts:['Just your address','A customs declaration form','Only a stamp','A receipt'],correct:1},
+  {q:'What does "refill" mean at a pharmacy?',opts:['Вернуть лекарство','Получить новое лекарство по рецепту ещё раз','Купить без рецепта','Спросить о дозировке'],correct:1},
+  {q:'The pharmacy ___ at 9 AM every day.',opts:['open','opens','opening','opened'],correct:1},
+  {q:'What should you always keep from a dry cleaner?',opts:['Your old clothes','The price list','Your receipt/ticket','The stain remover'],correct:2},
+  {q:'What does "over-the-counter" medication mean?',opts:['Дорогое лекарство','Лекарство только по рецепту','Лекарство без рецепта','Иностранное лекарство'],correct:2},
+];
+
+// RENDER VOCAB
+function makeVocabGrid(items,containerId,color){
+  const g=document.getElementById(containerId);
+  items.forEach(w=>{
+    const d=document.createElement('div');d.className='vocab-card';
+    const btn=document.createElement('button');
+    btn.className='vocab-play';
+    btn.style.background=color+'22';
+    btn.style.color=color;
+    btn.textContent='🔊';
+    btn.onclick=function(){speak(w.en,this);};
+    const info=document.createElement('div');
+    info.innerHTML='<div class="vocab-en">'+w.en+'</div><div class="vocab-ru">'+w.ru+'</div>';
+    d.appendChild(btn);d.appendChild(info);
+    g.appendChild(d);
+  });
+}
+makeVocabGrid(vocabPost,'vocab-post','#C0392B');
+makeVocabGrid(vocabPharma,'vocab-pharma','#1A6B4A');
+makeVocabGrid(vocabDry,'vocab-dry','#7B3F00');
+
+// TAB SWITCHING
+let currentTab='post';
+function switchTab(tab){
+  currentTab=tab;
+  document.querySelectorAll('.service-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  document.querySelectorAll('.stab').forEach(s=>{
+    s.classList.remove('active-post','active-pharma','active-dry');
+  });
+  document.querySelectorAll('.stab').forEach(s=>{
+    if((tab==='post'&&s.classList.contains('post'))||(tab==='pharma'&&s.classList.contains('pharma'))||(tab==='dry'&&s.classList.contains('dry')))
+      s.classList.add('active-'+tab);
+  });
+}
+function playCurrentTab(){
+  const data=currentTab==='post'?vocabPost:currentTab==='pharma'?vocabPharma:vocabDry;
+  let i=0;function n(){if(i>=data.length)return;speak(data[i].en);i++;setTimeout(n,1800);}n();
+}
+function playAllThree(){
+  const all=[...vocabPost,...vocabPharma,...vocabDry];
+  let i=0;function n(){if(i>=all.length)return;speak(all[i].en);i++;setTimeout(n,1700);}n();
+}
+
+// GRAMMAR
+const ge=document.getElementById('gram-examples');
+gramExamples.forEach(e=>{
+  const row=document.createElement('div');row.className='gram-row';
+  const btn=document.createElement('button');btn.className='gram-play';btn.textContent='🔊';
+  btn.onclick=()=>speak(e.en);
+  const s1=document.createElement('span');s1.className='gram-en';s1.textContent=e.en;
+  const s2=document.createElement('span');s2.className='gram-ru';s2.textContent=e.ru;
+  const tag=document.createElement('span');
+  tag.style.cssText='font-size:11px;background:#FFF5E0;color:#7B3F00;padding:1px 7px;border-radius:6px;font-weight:700;';
+  tag.textContent=e.note;
+  row.appendChild(btn);row.appendChild(s1);row.appendChild(s2);row.appendChild(tag);
+  ge.appendChild(row);
+});
+const gq=document.getElementById('gram-questions');
+gramQuestions.forEach(q=>{
+  const row=document.createElement('div');row.className='gram-row';
+  const btn=document.createElement('button');btn.className='gram-play';
+  btn.style.color='#1A6B4A';btn.textContent='🔊';btn.onclick=()=>speak(q.en);
+  const s1=document.createElement('span');s1.className='gram-en';s1.textContent=q.en;
+  const s2=document.createElement('span');s2.className='gram-ru';s2.textContent=q.ru;
+  row.appendChild(btn);row.appendChild(s1);row.appendChild(s2);
+  gq.appendChild(row);
+});
+const gex=document.getElementById('gram-ex');
+gramExercises.forEach((ex,i)=>{
+  const parts=ex.prompt.split('___');
+  const wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+  const s1=document.createElement('span');s1.style.fontSize='15px';s1.textContent=parts[0];
+  const inp=document.createElement('input');inp.className='ex-input';inp.id='gi'+i;inp.placeholder=ex.hint;inp.dataset.answer=ex.answer;inp.style.width='110px';
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')checkGrammar();});
+  const s2=document.createElement('span');s2.style.fontSize='15px';s2.textContent=parts[1]||'';
+  const btn=document.createElement('button');btn.style.cssText='background:none;border:none;cursor:pointer;font-size:15px;color:var(--accent);';btn.textContent='🔊';
+  btn.onclick=(function(t){return function(){speak(t);};})(ex.prompt.replace('___',ex.answer));
+  wrap.appendChild(s1);wrap.appendChild(inp);wrap.appendChild(s2);wrap.appendChild(btn);
+  gex.appendChild(wrap);
+});
+function checkGrammar(){
+  gramExercises.forEach((ex,i)=>{
+    const inp=document.getElementById('gi'+i);if(!inp)return;
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===ex.answer.toLowerCase())inp.classList.add('correct');
+    else if(inp.value.trim())inp.classList.add('wrong');
+  });
+}
+
+// AUDIO
+const tracks={
+  t1:`Next please! How can I help you? Hi! I'd like to send this parcel to Germany, please. Of course. Is it documents or goods inside? It's a small gift. Some clothes and a book. I'll need you to fill in a customs declaration form. Would you like standard or express delivery? How long does standard take? Standard delivery takes around seven to ten working days. Express is three to five days but costs more. I'll go with standard please. And can I track the parcel? Yes, with tracked post you get a tracking number. That's an extra two dollars. Your total today is twelve fifty.`,
+  t2:`Hello! How can I help you today? Hello. I have a prescription from my doctor. Can I get this filled, please? Of course. Let me check the stock. Yes, we have it. Do you take any other medications? Just vitamins, nothing else. Good. Take one tablet twice a day, morning and evening, with a full glass of water. Avoid alcohol while taking this medication. How long should I take it for? For ten days. Finish the full course even if you feel better. Do you have any questions? No, that's very clear. Thank you!`
+};
+function playTrack(id){
+  const n=id==='t1'?1:2;const btn=document.getElementById('play'+n),lbl=document.getElementById('lbl'+n);
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.classList.remove('playing');btn.textContent='▶';lbl.textContent='Нажмите ▶ чтобы прослушать';return;}
+  btn.textContent='⏸';btn.classList.add('playing');lbl.textContent='Playing...';
+  const u=new SpeechSynthesisUtterance(tracks[id]);u.lang='en-US';u.rate=speechRate;
+  u.onend=()=>{btn.textContent='▶';btn.classList.remove('playing');lbl.textContent='Прослушано ✓';};
+  window.speechSynthesis.speak(u);
+}
+function toggleScript(id){document.getElementById(id).classList.toggle('show');}
+function renderLQs(data,cid){
+  const c=document.getElementById(cid);
+  data.forEach((lq,qi)=>{
+    const d=document.createElement('div');d.className='lq-item';
+    d.innerHTML=`<div class="lq-text">${qi+1}. ${lq.q}</div>
+      <div class="lq-opts">${lq.opts.map((o,oi)=>`<button class="lq-opt" onclick="answerLQ(this,${oi},${lq.correct})">${o}</button>`).join('')}</div>`;
+    c.appendChild(d);
+  });
+}
+renderLQs(listenQs1,'lqs1');renderLQs(listenQs2,'lqs2');
+function answerLQ(btn,oi,correct){
+  btn.closest('.lq-opts').querySelectorAll('.lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi===correct)speak(btn.textContent);
+}
+
+// DIALOGUES
+function renderDialogue(containerId,data){
+  const db=document.getElementById(containerId);
+  data.forEach(msg=>{
+    const wrap=document.createElement('div');wrap.className='msg'+(msg.side==='right'?' right':'');
+    const av=document.createElement('div');av.className='msg-avatar';av.textContent=msg.avatar;
+    const inner=document.createElement('div');
+    const nm=document.createElement('div');nm.className='msg-name';nm.textContent=msg.name;
+    const bub=document.createElement('div');bub.className='msg-bubble';bub.textContent=msg.text;
+    const pb=document.createElement('button');pb.className='msg-play-btn';pb.textContent='🔊';
+    pb.onclick=function(){speak(msg.text);};
+    bub.appendChild(pb);
+    inner.appendChild(nm);inner.appendChild(bub);
+    wrap.appendChild(av);wrap.appendChild(inner);
+    db.appendChild(wrap);
+  });
+}
+renderDialogue('dlg-post',dialoguesData.post);
+renderDialogue('dlg-pharma',dialoguesData.pharma);
+renderDialogue('dlg-dry',dialoguesData.dry);
+
+function switchScene(scene){
+  document.querySelectorAll('.scene-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('scene-'+scene).classList.add('active');
+  document.querySelectorAll('.scene-tab').forEach((t,i)=>{
+    t.classList.remove('active');
+    if(['post','pharma','dry'][i]===scene)t.classList.add('active');
+  });
+}
+
+// PARCEL FORM
+function submitParcel(){
+  const from=document.getElementById('pf-from-name').value.trim();
+  const to=document.getElementById('pf-to-name').value.trim();
+  const country=document.getElementById('pf-to-country').value.trim();
+  const delivery=document.getElementById('pf-delivery').value;
+  const res=document.getElementById('parcel-result');
+  if(!from||!to||!country){res.style.color='#C0392B';res.textContent='⚠️ Please fill in all required fields!';return;}
+  res.style.color='#1A6B4A';
+  res.textContent=`✓ Parcel from ${from} to ${to} (${country}) — ${delivery}. Tracking number: #PK${Math.floor(Math.random()*9000+1000)}`;
+  speak(`Parcel submitted. From ${from} to ${to} in ${country}. ${delivery}.`);
+}
+
+// SORT GAME
+let selectedWord=null;
+const sortState={};
+function renderSortGame(){
+  const sw=document.getElementById('sg-words');
+  sw.innerHTML='';
+  sortWords.forEach((item,i)=>{
+    if(sortState[i])return;
+    const b=document.createElement('button');b.className='sg-word';b.textContent=item.word;b.dataset.idx=i;
+    b.onclick=()=>{
+      document.querySelectorAll('.sg-word').forEach(w=>w.style.borderColor='var(--border)');
+      b.style.borderColor='var(--accent)';selectedWord=i;
+      document.getElementById('sg-fb').textContent='Now click a bucket!';
+      document.getElementById('sg-fb').className='sg-fb';
+    };
+    sw.appendChild(b);
+  });
+}
+function dropWord(place){
+  if(selectedWord===null){document.getElementById('sg-fb').textContent='Click a word first!';document.getElementById('sg-fb').className='sg-fb';return;}
+  const item=sortWords[selectedWord];
+  const fb=document.getElementById('sg-fb');
+  if(item.place===place){
+    sortState[selectedWord]=true;
+    const el=document.createElement('span');el.className='sg-dropped';
+    
+    el.style.background=place==='post'?'#C0392B':(place==='pharma'?'#1A6B4A':'#7B3F00');
+    el.textContent=item.word;
+    document.getElementById('bucket-'+place).appendChild(el);
+    fb.className='sg-fb ok';fb.textContent='✓ Correct! '+item.word;
+    speak(item.word);
+    renderSortGame();
+    if(Object.keys(sortState).length===sortWords.length){fb.textContent='🎉 All sorted correctly!';}
+  } else {
+    fb.className='sg-fb bad';fb.textContent='✗ Try again!';
+  }
+  selectedWord=null;
+  document.querySelectorAll('.sg-word').forEach(w=>w.style.borderColor='var(--border)');
+}
+function resetSort(){
+  Object.keys(sortState).forEach(k=>delete sortState[k]);
+  selectedWord=null;
+  ['post','pharma','dry'].forEach(b=>document.getElementById('bucket-'+b).innerHTML='');
+  document.getElementById('sg-fb').textContent='';
+  renderSortGame();
+}
+renderSortGame();
+
+// WARMUP
+function warmupAns(btn,correct){
+  document.querySelectorAll('#warmup-opts .lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById('warmup-fb');
+  if(correct){fb.style.color='#27AE60';fb.textContent="✓ Correct! Now let's tackle the post office! 📮";speak('Could you help me please?');}
+  else{fb.style.color='#E74C3C';fb.textContent='✗ Try again!';}
+}
+
+// QUIZ
+const qc=document.getElementById('quiz-items');
+const quizAnswers=new Array(quizData.length).fill(null);
+quizData.forEach((q,qi)=>{
+  const d=document.createElement('div');d.className='quiz-item';
+  d.innerHTML=`<div class="quiz-q"><span class="quiz-num">${qi+1}.</span>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQ(this,${qi},${oi},${q.correct})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qf${qi}"></div>`;
+  qc.appendChild(d);
+});
+function answerQ(btn,qi,oi,correct){
+  const parent=btn.closest('.quiz-item');
+  [...parent.querySelectorAll('.quiz-opt')].forEach(b=>{b.classList.remove('correct','wrong');b.disabled=true;});
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi!==correct)parent.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  quizAnswers[qi]=oi===correct;
+  const fb=document.getElementById('qf'+qi);
+  fb.className='quiz-feedback '+(oi===correct?'ok':'bad');
+  fb.textContent=oi===correct?'✓ Correct!':'✗ Correct: '+quizData[qi].opts[correct];
+  if(oi===correct)speak(quizData[qi].opts[correct]);
+  updateProgress();
+}
+function showScore(){
+  const c=quizAnswers.filter(a=>a===true).length;
+  const box=document.getElementById('score-box');box.classList.add('show');
+  document.getElementById('score-num').textContent=c+'/5';
+  const msgs=['Keep going — Block 2 awaits!','Good start!','Well done!','Almost perfect!','Perfect! Block 2 complete! 🎉 Ready for Block 3 — Work!'];
+  document.getElementById('score-msg').textContent=msgs[c]||msgs[4];
+  box.scrollIntoView({behavior:'smooth',block:'center'});setProgress(100);
+}
+function resetQuiz(){
+  quizAnswers.fill(null);document.getElementById('score-box').classList.remove('show');
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  document.querySelectorAll('.quiz-feedback').forEach(f=>f.textContent='');
+}
+function updateProgress(){const a=quizAnswers.filter(a=>a!==null).length;setProgress(Math.round(a/quizData.length*100));}
+function setProgress(p){document.getElementById('progbar').style.width=p+'%';document.getElementById('progpct').textContent=p+'%';}
+
+// TIMER
+let totalSecs=3600,timerInterval=null,timerRunning=false;
+function toggleTimer(){
+  const btn=document.getElementById('tbtn');
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;btn.textContent='▶ Resume';}
+  else{
+    timerInterval=setInterval(()=>{
+      if(totalSecs<=0){clearInterval(timerInterval);return;}
+      totalSecs--;
+      const m=Math.floor(totalSecs/60),s=totalSecs%60;
+      document.getElementById('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      const steps=document.querySelectorAll('.tstep');
+      const mLeft=Math.floor(totalSecs/60);
+      const thr=[55,45,35,25,15,5,0];let ai=0;
+      for(let i=0;i<thr.length;i++){if(mLeft<=60&&mLeft>thr[i])ai=i;}
+      steps.forEach((s,i)=>{s.classList.remove('active','done');if(i===ai)s.classList.add('active');else if(i<ai)s.classList.add('done');});
+    },1000);
+    timerRunning=true;btn.textContent='⏸ Pause';
+  }
+}
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const ids=['warmup','vocab','grammar','listening','dialogue','activity','check'];
+  document.querySelectorAll('.tstep').forEach((s,i)=>{s.classList.remove('active');if(ids[i]===id)s.classList.add('active');});
+}
+</script>
+</body>
+</html>

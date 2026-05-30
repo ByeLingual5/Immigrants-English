@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 09 — Working with Children</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8F3;--card:#fff;--accent:#E07B39;--accent2:#2D6A9F;--accent3:#2E7D32;
+  --text:#1A1A1A;--text2:#555;--text3:#999;--border:#F0DDD0;
+  --shadow:0 2px 14px rgba(0,0,0,0.07);--radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+.course-header{background:linear-gradient(135deg,#E07B39 0%,#B85A1A 100%);color:#fff;padding:28px 40px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.course-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
+.course-title{font-family:'Lora',serif;font-size:26px;line-height:1.25;margin-top:4px;}
+.badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.timer-bar{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-wrap:wrap;}
+.tstep{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text3);background:var(--bg);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tstep.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tstep.done{background:#FDE8D8;color:#B85A1A;border-color:#F0BDA0;}
+.timer-steps{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
+.timer-clock{font-family:'Lora',serif;font-size:22px;color:var(--accent2);min-width:58px;text-align:right;cursor:pointer;user-select:none;}
+.timer-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:background .15s;}
+.timer-btn:hover{background:#B85A1A;}
+.main{max-width:860px;margin:0 auto;padding:32px 24px 60px;}
+.lesson-progress{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);}
+.prog-bar-wrap{flex:1;min-width:120px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;background:var(--accent);border-radius:4px;width:0%;transition:width .5s ease;}
+.prog-pct{font-size:13px;font-weight:700;color:var(--accent);min-width:36px;}
+.section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;border:1px solid var(--border);}
+.section:nth-child(1){animation:fadeUp .35s ease both;}
+.section:nth-child(2){animation:fadeUp .35s .05s ease both;}
+.section:nth-child(3){animation:fadeUp .35s .10s ease both;}
+.section:nth-child(4){animation:fadeUp .35s .15s ease both;}
+.section:nth-child(5){animation:fadeUp .35s .20s ease both;}
+.section:nth-child(6){animation:fadeUp .35s .25s ease both;}
+.section:nth-child(7){animation:fadeUp .35s .30s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section-head{display:flex;align-items:center;gap:14px;padding:18px 24px 16px;border-bottom:1px solid var(--border);}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-meta{flex:1;}
+.section-name{font-size:17px;font-weight:700;color:var(--text);}
+.section-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.section-time{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.section-body{padding:22px 24px;}
+.info-box{background:#FDE8D8;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:18px;font-size:15px;color:var(--text2);line-height:1.75;}
+
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:16px;}
+.vocab-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:11px;}
+.vocab-play{width:34px;height:34px;background:#FDE8D8;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;color:var(--accent);transition:background .15s;}
+.vocab-play:hover{background:var(--accent);color:#fff;}
+.vocab-en{font-size:15px;font-weight:700;color:var(--text);}
+.vocab-ru{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* ROUTINE CARDS */
+.routine-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:16px;}
+.routine-card{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s;}
+.routine-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+.routine-icon{font-size:28px;margin-bottom:6px;}
+.routine-time{font-size:11px;font-weight:700;color:var(--accent);background:#FDE8D8;border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:4px;}
+.routine-en{font-size:13px;font-weight:700;color:var(--text);}
+.routine-ru{font-size:11px;color:var(--text3);}
+
+/* GRAM */
+.gram-box{background:#FFF3E0;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:14px;}
+.gram-rule{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:10px;}
+.gram-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.gram-en{font-size:15px;font-weight:700;color:var(--text);}
+.gram-ru{font-size:13px;color:var(--text3);}
+.gram-tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:#FDE8D8;color:var(--accent);}
+.gram-play{background:none;border:none;cursor:pointer;font-size:14px;color:var(--accent);padding:0 4px;}
+.ex-input{border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:15px;font-family:'Nunito',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s;}
+.ex-input:focus{border-color:var(--accent);}
+.ex-input.correct{border-color:#27AE60;background:#EAF9EE;}
+.ex-input.wrong{border-color:#E74C3C;background:#FDECEA;}
+
+/* AUDIO */
+.audio-player{background:#FDE8D8;border:1px solid #F0BDA0;border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.audio-title{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.audio-script{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:12px;display:none;}
+.audio-script.show{display:block;}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.play-btn{width:44px;height:44px;background:var(--accent);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;flex-shrink:0;transition:background .15s;}
+.play-btn:hover{background:#B85A1A;}.play-btn.playing{background:var(--accent2);}
+.speed-btns{display:flex;gap:4px;margin-left:auto;}
+.speed-btn{background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text2);transition:all .15s;}
+.speed-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.lq-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.lq-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.lq-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.lq-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;}
+.lq-opt:hover{border-color:var(--accent);color:var(--accent);}
+.lq-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.lq-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+
+/* DIALOGUE */
+.dialogue-box{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.msg{display:flex;gap:12px;align-items:flex-start;}
+.msg.right{flex-direction:row-reverse;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg);border:1px solid var(--border);}
+.msg-name{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:3px;}
+.msg.right .msg-name{text-align:right;color:rgba(255,255,255,.7);}
+.msg-bubble{max-width:78%;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;}
+.msg .msg-bubble{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px 12px 12px 12px;}
+.msg.right .msg-bubble{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-play-btn{background:none;border:none;cursor:pointer;font-size:15px;margin-left:6px;color:var(--accent);transition:transform .1s;}
+.msg.right .msg-play-btn{color:rgba(255,255,255,.8);}
+.msg-play-btn:hover{transform:scale(1.2);}
+
+/* DAILY LOG */
+.daily-log{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;}
+.log-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;}
+.log-entries{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.log-entry{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:center;}
+.log-time{font-size:13px;font-weight:700;color:var(--accent);}
+.log-input{border:2px solid var(--border);border-radius:8px;padding:7px 12px;font-size:14px;font-family:'Nunito',sans-serif;background:#fff;outline:none;transition:border-color .15s;width:100%;}
+.log-input:focus{border-color:var(--accent);}
+
+/* EMERGENCY CARD */
+.emergency-card{background:#FFF0F0;border:2px solid #E74C3C;border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.ec-title{font-size:14px;font-weight:700;color:#C0392B;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.ec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ec-field{display:flex;flex-direction:column;gap:4px;}
+.ec-label{font-size:11px;font-weight:700;color:#E74C3C;text-transform:uppercase;letter-spacing:.05em;}
+.ec-input{border:2px solid #F1948A;border-radius:8px;padding:7px 12px;font-size:14px;font-family:'Nunito',sans-serif;background:#fff;outline:none;}
+.ec-input:focus{border-color:#C0392B;}
+
+/* SCENARIO */
+.scenario-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.scenario-q{font-size:16px;font-weight:700;color:var(--text);margin-bottom:14px;}
+.scenario-opts{display:flex;flex-direction:column;gap:8px;}
+.scenario-opt{background:#fff;border:2px solid var(--border);border-radius:10px;padding:10px 16px;font-size:14px;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;text-align:left;}
+.scenario-opt:hover{border-color:var(--accent);}
+.scenario-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.scenario-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.scenario-fb{font-size:13px;font-weight:700;margin-top:10px;min-height:18px;}
+.scenario-fb.ok{color:#27AE60;}.scenario-fb.bad{color:#E74C3C;}
+
+/* QUIZ */
+.quiz-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.quiz-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;gap:10px;}
+.quiz-num{font-size:12px;font-weight:700;color:var(--text3);min-width:20px;}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.quiz-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;}
+.quiz-opt:hover{border-color:var(--accent);}
+.quiz-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.quiz-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.quiz-feedback{font-size:13px;margin-top:8px;font-weight:700;}
+.quiz-feedback.ok{color:#27AE60;}.quiz-feedback.bad{color:#E74C3C;}
+.score-box{display:none;text-align:center;padding:24px;background:#FDE8D8;border-radius:12px;margin-top:16px;border:2px solid #F0BDA0;}
+.score-box.show{display:block;}
+.score-num{font-family:'Lora',serif;font-size:48px;color:var(--accent);}
+.score-label{font-size:15px;color:var(--text2);margin-top:4px;}
+.score-msg{font-size:14px;color:var(--text3);margin-top:8px;}
+.btn-primary{background:var(--accent);border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:#fff;transition:background .15s;}
+.btn-primary:hover{background:#B85A1A;}
+.btn-secondary{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text2);transition:all .15s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:12px;transition:background .15s;}
+.check-btn:hover{background:#B85A1A;}
+@media(max-width:600px){.course-header{padding:20px;}.course-title{font-size:20px;}.timer-bar{padding:10px 14px;}.main{padding:18px 12px 50px;}.section-head,.section-body{padding:14px 16px;}.routine-grid{grid-template-columns:repeat(2,1fr);}.ec-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="course-header">
+  <div>
+    <div class="course-label">English for Immigrants · Lesson 09 of 16</div>
+    <h1 class="course-title">Working with Children: Babysitter / Nanny 👶</h1>
+  </div>
+  <div class="header-badges">
+    <span class="badge">⏱ 60 minutes</span>
+    <span class="badge">📙 Level A1–A2</span>
+    <span class="badge">👶 Childcare · 🏡 Routine · 🚨 Emergency</span>
+  </div>
+</header>
+
+<div class="timer-bar">
+  <div class="timer-steps">
+    <div class="tstep active" onclick="goTo('warmup')">🌅 Warm-up <span style="opacity:.7">5'</span></div>
+    <div class="tstep" onclick="goTo('vocab')">📖 Vocab <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('grammar')">📐 Grammar <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('listening')">🎧 Listening <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('dialogue')">💬 Dialogue <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('activity')">✍️ Practice <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('check')">✅ Check <span style="opacity:.7">5'</span></div>
+  </div>
+  <div class="timer-clock" id="clock" onclick="toggleTimer()">60:00</div>
+  <button class="timer-btn" onclick="toggleTimer()" id="tbtn">▶ Start</button>
+</div>
+
+<main class="main">
+  <div class="lesson-progress">
+    <span class="prog-label">Lesson progress</span>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="progbar"></div></div>
+    <span class="prog-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- WARM-UP -->
+  <section class="section" id="warmup">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDE8D8;">🌅</div>
+      <div class="section-meta"><div class="section-name">Warm-up — Разминка</div><div class="section-sub">Блок 3 начинается! English at Work 💼</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="info-box">
+        <strong>Урок 09 — Работа с детьми: нянь / Babysitter.</strong><br>
+        Добро пожаловать в Блок 3 — Работа! 🎉 Уход за детьми — одна из самых распространённых первых работ для эмигрантов. Сегодня научимся понимать инструкции родителей, общаться с детьми и справляться с нештатными ситуациями — всё по-английски!
+      </div>
+      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;">Из Блока 2 — как по-английски "срок годности"?</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="warmup-opts">
+        <button class="lq-opt" onclick="warmupAns(this,false)">Delivery date</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Best before</button>
+        <button class="lq-opt" onclick="warmupAns(this,true)">Expiry date</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Use by label</button>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-top:10px;min-height:20px;" id="warmup-fb"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDE8D8;">📖</div>
+      <div class="section-meta"><div class="section-name">Vocabulary — Работа с детьми</div><div class="section-sub">Нажмите 🔊 · Учите наизусть — это ваша работа!</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">🕐 Режим дня — Daily Routine · нажмите чтобы услышать</p>
+      <div class="routine-grid" id="routine-grid"></div>
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 10px;">📖 Ключевые слова нянь</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="playAllVocab()">🔊 Play all words</button>
+        <button class="btn-secondary" onclick="playRoutine()">🔊 Play daily routine</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="section" id="grammar">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FFF3E0;">📐</div>
+      <div class="section-meta"><div class="section-name">Grammar — Present Continuous</div><div class="section-sub">What is the child doing right now? · He is sleeping · She is eating</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="gram-box">
+        <div class="gram-rule">Present Continuous — что происходит СЕЙЧАС</div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:12px;">💡 Образование: <strong>to be + verb + -ing</strong> · Используем когда действие происходит прямо сейчас: <em>The child IS SLEEPING. I AM watching him.</em></p>
+        <div id="gram-examples"></div>
+      </div>
+      <div class="gram-box" style="background:#E8F5EE;border-color:var(--accent3);margin-top:0;">
+        <div class="gram-rule" style="color:var(--accent3);">Как сообщать родителям — отчёт о ребёнке</div>
+        <div id="gram-report"></div>
+      </div>
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin:16px 0 10px;text-transform:uppercase;letter-spacing:.05em;">Упражнение — поставьте глагол в Present Continuous</p>
+      <div id="gram-ex"></div>
+      <button class="check-btn" onclick="checkGrammar()">Проверить ✓</button>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="section" id="listening">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDE8D8;">🎧</div>
+      <div class="section-meta"><div class="section-name">Listening — Аудирование</div><div class="section-sub">Инструкции родителей · Разговор с ребёнком</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="audio-player">
+        <div class="audio-title">🎙 Track 1 — Parent instructions before leaving</div>
+        <div class="audio-script" id="script1">
+          <strong>Mother:</strong> Hi! Thank you so much for coming. Let me go through everything quickly.<br>
+          <strong>Nanny:</strong> Of course, take your time!<br>
+          <strong>Mother:</strong> So, Lily is four years old. She has already had lunch, so she just needs a snack around three o'clock. There are apple slices and crackers in the fridge.<br>
+          <strong>Nanny:</strong> Got it. What does she usually drink?<br>
+          <strong>Mother:</strong> Just water or milk, please. No juice — she has a slight allergy to citrus. Bedtime is at seven thirty. She needs a bath first, then a story. Her favourite book is on the shelf next to her bed.<br>
+          <strong>Nanny:</strong> Does she take any medication?<br>
+          <strong>Mother:</strong> No, nothing right now. My number is on the fridge. Please call if anything seems wrong. We'll be back by ten.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playTrack('t1')">▶</button>
+          <span id="lbl1" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script1')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs1"></div>
+
+      <div class="audio-player" style="margin-top:14px;">
+        <div class="audio-title">🎙 Track 2 — Talking with the child</div>
+        <div class="audio-script" id="script2">
+          <strong>Nanny:</strong> Hi Lily! My name is Maria. We're going to have so much fun today!<br>
+          <strong>Lily:</strong> Are you my new babysitter?<br>
+          <strong>Nanny:</strong> Yes! Are you hungry? Your mum said you can have a snack.<br>
+          <strong>Lily:</strong> Yes please! Can I have crackers?<br>
+          <strong>Nanny:</strong> Of course! Let's wash our hands first, okay?<br>
+          <strong>Lily:</strong> Okay. Can we play after?<br>
+          <strong>Nanny:</strong> Absolutely! What would you like to play?<br>
+          <strong>Lily:</strong> I want to draw! I have lots of colours.<br>
+          <strong>Nanny:</strong> That sounds wonderful! Let's eat first, then we'll draw together.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play2" onclick="playTrack('t2')">▶</button>
+          <span id="lbl2" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script2')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs2"></div>
+    </div>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section class="section" id="dialogue">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDF0F8;">💬</div>
+      <div class="section-meta"><div class="section-name">Dialogue — Нянь принимает инструкции</div><div class="section-sub">Читайте вслух · нажмите 🔊 для озвучки</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="dialogue-box" id="dialogue-box"></div>
+      <div style="background:#FDE8D8;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;">
+        <div style="font-size:13px;font-weight:700;color:#B85A1A;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;">🎭 Ролевая игра</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;">Разыграйте две роли: <strong>родитель даёт инструкции</strong> / <strong>нянь задаёт вопросы</strong>. Потом поменяйтесь! Используйте реальные имена детей и время.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="section" id="activity">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5F5F0;">✍️</div>
+      <div class="section-meta"><div class="section-name">Practice — Практика</div><div class="section-sub">Дневник дня · Карточка контактов · Сценарии</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Daily log -->
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">📋 Daily Log — Дневник дня</p>
+      <div class="daily-log">
+        <div class="log-title">What did the child do today? — Что делал ребёнок?</div>
+        <div class="log-entries" id="log-entries"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="readLog()">🔊 Read log aloud</button>
+          <button class="btn-secondary" onclick="clearLog()">Clear</button>
+        </div>
+        <div id="log-result" style="font-size:13px;color:var(--accent3);margin-top:8px;font-weight:600;min-height:18px;"></div>
+      </div>
+
+      <!-- Emergency contact card -->
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">🚨 Emergency Contact Card — Карточка экстренных контактов</p>
+      <div class="emergency-card">
+        <div class="ec-title">🚨 Emergency Information</div>
+        <div class="ec-grid">
+          <div class="ec-field"><label class="ec-label">Child's Name</label><input class="ec-input" placeholder="e.g. Lily" id="ec-name"></div>
+          <div class="ec-field"><label class="ec-label">Age</label><input class="ec-input" placeholder="e.g. 4 years old" id="ec-age"></div>
+          <div class="ec-field"><label class="ec-label">Parent's Phone</label><input class="ec-input" placeholder="e.g. +1 555 0123" id="ec-phone"></div>
+          <div class="ec-field"><label class="ec-label">Allergies</label><input class="ec-input" placeholder="e.g. citrus, peanuts" id="ec-allergy"></div>
+          <div class="ec-field"><label class="ec-label">Doctor's Name</label><input class="ec-input" placeholder="e.g. Dr. Smith" id="ec-doctor"></div>
+          <div class="ec-field"><label class="ec-label">Bedtime</label><input class="ec-input" placeholder="e.g. 7:30 PM" id="ec-bedtime"></div>
+        </div>
+        <button class="btn-primary" style="margin-top:12px;" onclick="readCard()">🔊 Read card aloud</button>
+      </div>
+
+      <!-- Scenario quiz -->
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">🎬 What would you do? — Что бы вы сделали?</p>
+      <div id="scenarios"></div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="section" id="check">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDE8D8;">✅</div>
+      <div class="section-meta"><div class="section-name">Check — Проверка понимания</div><div class="section-sub">5 вопросов · Без подсказок!</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:15px;color:var(--text2);margin-bottom:18px;line-height:1.7;">Проверьте себя без подсказок!</p>
+      <div id="quiz-items"></div>
+      <div class="score-box" id="score-box">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-label">Lesson 09 complete! 👶</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="check-btn" onclick="showScore()">Завершить урок ✓</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Попробовать снова</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ── SPEECH ──
+let speechRate = 0.75;
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = speechRate;
+  window.speechSynthesis.speak(u);
+}
+function setSpeed(s, btn) {
+  speechRate = s;
+  document.querySelectorAll('.speed-btn').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+}
+
+// ── DATA ──
+var routineData = [
+  {icon:'🌅', time:'7:00 AM', en:'Wake up', ru:'Просыпаемся'},
+  {icon:'🥣', time:'8:00 AM', en:'Breakfast', ru:'Завтрак'},
+  {icon:'🧸', time:'9:00 AM', en:'Playtime', ru:'Играем'},
+  {icon:'📚', time:'10:00 AM', en:'Story time', ru:'Читаем книжку'},
+  {icon:'🍱', time:'12:00 PM', en:'Lunch', ru:'Обед'},
+  {icon:'😴', time:'1:00 PM', en:'Nap time', ru:'Дневной сон'},
+  {icon:'🍎', time:'3:00 PM', en:'Snack time', ru:'Полдник'},
+  {icon:'🛝', time:'4:00 PM', en:'Outdoor play', ru:'Прогулка'},
+  {icon:'🛁', time:'6:30 PM', en:'Bath time', ru:'Купание'},
+  {icon:'🌙', time:'7:30 PM', en:'Bedtime', ru:'Отбой'},
+];
+
+var vocabData = [
+  {en:'Babysitter / Nanny', ru:'Нянь / Гувернантка'},
+  {en:'Allergy', ru:'Аллергия'},
+  {en:'Emergency contact', ru:'Экстренный контакт'},
+  {en:'Bedtime routine', ru:'Вечерний ритуал'},
+  {en:'Snack', ru:'Перекус'},
+  {en:'Nap time', ru:'Дневной сон'},
+  {en:'Time-out', ru:'Тайм-аут (наказание)'},
+  {en:'Permission', ru:'Разрешение'},
+  {en:'First aid kit', ru:'Аптечка'},
+  {en:'Medication', ru:'Лекарство'},
+  {en:'Playground', ru:'Игровая площадка'},
+  {en:'Pick up / Drop off', ru:'Забрать / Привезти'},
+  {en:'Screen time', ru:'Время за экраном'},
+  {en:'Reward chart', ru:'Таблица наград'},
+  {en:'Tantrum', ru:'Истерика / капризы'},
+  {en:'Fever', ru:'Температура / жар'},
+];
+
+var gramExamples = [
+  {en:'The child is sleeping.', ru:'Ребёнок спит (сейчас).', note:'is + sleeping'},
+  {en:'She is eating her snack.', ru:'Она кушает полдник.', note:'is + eating'},
+  {en:'They are playing in the garden.', ru:'Они играют в саду.', note:'are + playing'},
+  {en:'I am watching the children.', ru:'Я слежу за детьми.', note:'am + watching'},
+  {en:'He is not crying anymore.', ru:'Он больше не плачет.', note:'is not + crying'},
+];
+
+var gramReport = [
+  {en:'Everything is going well!', ru:'Всё идёт хорошо!'},
+  {en:'Lily just fell asleep.', ru:'Лили только что заснула.'},
+  {en:'He had a small tantrum but is calm now.', ru:'Была небольшая истерика, но сейчас спокоен.'},
+  {en:'She ate all her dinner!', ru:'Она съела весь ужин!'},
+  {en:'We are having a great time.', ru:'Мы отлично проводим время.'},
+];
+
+var gramExercises = [
+  {prompt:'The baby ___ (sleep) right now.', answer:'is sleeping', hint:'is + sleep+ing'},
+  {prompt:'The children ___ (play) in the garden.', answer:'are playing', hint:'are + play+ing'},
+  {prompt:'I ___ (watch) them carefully.', answer:'am watching', hint:'am + watch+ing'},
+  {prompt:'She ___ (eat) her snack.', answer:'is eating', hint:'is + eat+ing'},
+  {prompt:'He ___ not ___ (cry) anymore.', answer:'is / crying', hint:'is / cry+ing'},
+];
+
+var listenQs1 = [
+  {q:'What time is Lily\'s snack? (Track 1)', opts:['2:00 PM','3:00 PM','4:00 PM','5:00 PM'], correct:1},
+  {q:'What is Lily allergic to? (Track 1)', opts:['Milk','Crackers','Citrus','Apples'], correct:2},
+  {q:'What time is bedtime? (Track 1)', opts:['7:00 PM','7:30 PM','8:00 PM','8:30 PM'], correct:1},
+];
+
+var listenQs2 = [
+  {q:'What does Lily want to eat? (Track 2)', opts:['Apple slices','Crackers','Cookies','Sandwich'], correct:1},
+  {q:'What does Lily want to do after eating? (Track 2)', opts:['Sleep','Watch TV','Draw','Play outside'], correct:2},
+];
+
+var dialogueData = [
+  {side:'right', avatar:'👩', name:'Parent (mother)', text:"Hi Maria! So glad you're here. Let me show you around quickly."},
+  {side:'left', avatar:'🧑', name:'Nanny (you)', text:"Thank you! Please take your time. I want to make sure I have all the information."},
+  {side:'right', avatar:'👩', name:'Parent', text:"Tom is three years old. He had lunch already. His snack is at three — there are grapes and cheese in the fridge."},
+  {side:'left', avatar:'🧑', name:'Nanny', text:"Got it. Does he have any allergies I should know about?"},
+  {side:'right', avatar:'👩', name:'Parent', text:"No allergies, thankfully. But please no sweets — we're trying to limit sugar. Nap time is usually around one thirty."},
+  {side:'left', avatar:'🧑', name:'Nanny', text:"Okay. What time is bedtime, and does he have a routine?"},
+  {side:'right', avatar:'👩', name:'Parent', text:"Bedtime is seven o'clock. Bath first, then we read two stories. His favourites are on the bottom shelf."},
+  {side:'left', avatar:'🧑', name:'Nanny', text:"Perfect. And what's the best number to reach you if anything comes up?"},
+  {side:'right', avatar:'👩', name:'Parent', text:"My mobile is on the fridge. Don't hesitate to call! We'll be back by nine thirty."},
+  {side:'left', avatar:'🧑', name:'Nanny', text:"Wonderful. We'll have a great evening. Don't worry!"},
+];
+
+var logSlots = [
+  {time:'3:00 PM', placeholder:'e.g. Had a snack — grapes and crackers'},
+  {time:'4:00 PM', placeholder:'e.g. Played in the garden for 45 minutes'},
+  {time:'5:00 PM', placeholder:'e.g. Drew pictures and watched one cartoon'},
+  {time:'6:30 PM', placeholder:'e.g. Had dinner — ate everything!'},
+  {time:'7:00 PM', placeholder:'e.g. Bath time — no problems'},
+  {time:'7:30 PM', placeholder:'e.g. Read two stories, fell asleep quickly'},
+];
+
+var scenarios = [
+  {
+    q:'The child falls and starts crying. He has a small cut on his knee. What do you do?',
+    opts:[
+      'Call 911 immediately',
+      'Clean the cut with water, apply a bandage and comfort the child. Call parents to inform them.',
+      'Ignore it and continue playing',
+      'Give the child medicine without asking parents'
+    ],
+    correct: 1,
+    explain: 'For minor injuries: clean, bandage, comfort, and inform parents. Only call 911 for serious emergencies.'
+  },
+  {
+    q:'The child says she is hungry but it is not snack time yet. What do you do?',
+    opts:[
+      'Give her whatever she wants',
+      'Say no and ignore her',
+      'Check with parents\' instructions. If no guidance, offer a small healthy snack.',
+      'Give her sweets to keep her happy'
+    ],
+    correct: 2,
+    explain: 'Always follow parents\' instructions. When in doubt, choose a small healthy option and inform parents later.'
+  },
+  {
+    q:'The child has a fever of 38.5°C / 101°F. What do you do?',
+    opts:[
+      'Give medicine immediately',
+      'Call the parents immediately and follow their instructions',
+      'Put the child to bed and wait',
+      'Give the child cold water to drink and continue your day'
+    ],
+    correct: 1,
+    explain: 'A fever always requires parent notification. Never give medication without parent authorisation.'
+  },
+];
+
+// ── RENDER ROUTINE ──
+var rg = document.getElementById('routine-grid');
+routineData.forEach(function(r) {
+  var d = document.createElement('div');
+  d.className = 'routine-card';
+  d.onclick = (function(en, time) {
+    return function() { speak(time + '. ' + en); };
+  })(r.en, r.time);
+  d.innerHTML = '<div class="routine-icon">' + r.icon + '</div>' +
+    '<div class="routine-time">' + r.time + '</div>' +
+    '<div class="routine-en">' + r.en + '</div>' +
+    '<div class="routine-ru">' + r.ru + '</div>';
+  rg.appendChild(d);
+});
+function playRoutine() {
+  var i = 0;
+  function next() {
+    if (i >= routineData.length) return;
+    speak(routineData[i].time + '. ' + routineData[i].en);
+    i++;
+    setTimeout(next, 2000);
+  }
+  next();
+}
+
+// ── RENDER VOCAB ──
+var vg = document.getElementById('vocab-grid');
+vocabData.forEach(function(w) {
+  var d = document.createElement('div');
+  d.className = 'vocab-card';
+  var btn = document.createElement('button');
+  btn.className = 'vocab-play';
+  btn.textContent = '🔊';
+  btn.onclick = (function(en) { return function() { speak(en); }; })(w.en);
+  var info = document.createElement('div');
+  info.innerHTML = '<div class="vocab-en">' + w.en + '</div><div class="vocab-ru">' + w.ru + '</div>';
+  d.appendChild(btn);
+  d.appendChild(info);
+  vg.appendChild(d);
+});
+function playAllVocab() {
+  var i = 0;
+  function next() {
+    if (i >= vocabData.length) return;
+    speak(vocabData[i].en);
+    i++;
+    setTimeout(next, 1800);
+  }
+  next();
+}
+
+// ── GRAMMAR ──
+var ge = document.getElementById('gram-examples');
+gramExamples.forEach(function(e) {
+  var row = document.createElement('div');
+  row.className = 'gram-row';
+  var btn = document.createElement('button');
+  btn.className = 'gram-play';
+  btn.textContent = '🔊';
+  btn.onclick = (function(t) { return function() { speak(t); }; })(e.en);
+  var en = document.createElement('span');
+  en.className = 'gram-en';
+  en.textContent = e.en;
+  var ru = document.createElement('span');
+  ru.className = 'gram-ru';
+  ru.textContent = e.ru;
+  var tag = document.createElement('span');
+  tag.className = 'gram-tag';
+  tag.textContent = e.note;
+  row.appendChild(btn); row.appendChild(en); row.appendChild(ru); row.appendChild(tag);
+  ge.appendChild(row);
+});
+
+var gr = document.getElementById('gram-report');
+gramReport.forEach(function(e) {
+  var row = document.createElement('div');
+  row.className = 'gram-row';
+  var btn = document.createElement('button');
+  btn.className = 'gram-play';
+  btn.style.color = '#2E7D32';
+  btn.textContent = '🔊';
+  btn.onclick = (function(t) { return function() { speak(t); }; })(e.en);
+  var en = document.createElement('span');
+  en.className = 'gram-en';
+  en.textContent = e.en;
+  var ru = document.createElement('span');
+  ru.className = 'gram-ru';
+  ru.textContent = e.ru;
+  row.appendChild(btn); row.appendChild(en); row.appendChild(ru);
+  gr.appendChild(row);
+});
+
+var gex = document.getElementById('gram-ex');
+gex.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
+gramExercises.forEach(function(ex, i) {
+  var wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+  var parts = ex.prompt.split('___');
+  var s1 = document.createElement('span');
+  s1.style.fontSize = '15px';
+  s1.textContent = parts[0];
+  var inp = document.createElement('input');
+  inp.className = 'ex-input';
+  inp.id = 'gi' + i;
+  inp.placeholder = ex.hint;
+  inp.dataset.answer = ex.answer;
+  inp.style.width = '180px';
+  inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') checkGrammar(); });
+  var s2 = document.createElement('span');
+  s2.style.fontSize = '15px';
+  s2.textContent = parts[1] || '';
+  var speakBtn = document.createElement('button');
+  speakBtn.style.cssText = 'background:none;border:none;cursor:pointer;font-size:15px;color:var(--accent);';
+  speakBtn.textContent = '🔊';
+  speakBtn.onclick = (function(full) { return function() { speak(full); }; })(ex.prompt.replace('___', ex.answer));
+  wrap.appendChild(s1); wrap.appendChild(inp); wrap.appendChild(s2); wrap.appendChild(speakBtn);
+  gex.appendChild(wrap);
+});
+
+function checkGrammar() {
+  gramExercises.forEach(function(ex, i) {
+    var inp = document.getElementById('gi' + i);
+    if (!inp) return;
+    inp.classList.remove('correct', 'wrong');
+    var val = inp.value.trim().toLowerCase();
+    var ans = ex.answer.toLowerCase();
+    if (val === ans || val === ans.replace(' / ', ' ')) inp.classList.add('correct');
+    else if (val) inp.classList.add('wrong');
+  });
+}
+
+// ── AUDIO ──
+var tracks = {
+  t1: "Hi! Thank you so much for coming. Let me go through everything quickly. Of course, take your time! So, Lily is four years old. She has already had lunch, so she just needs a snack around three o'clock. There are apple slices and crackers in the fridge. Got it. What does she usually drink? Just water or milk, please. No juice — she has a slight allergy to citrus. Bedtime is at seven thirty. She needs a bath first, then a story. Her favourite book is on the shelf next to her bed. Does she take any medication? No, nothing right now. My number is on the fridge. Please call if anything seems wrong. We'll be back by ten.",
+  t2: "Hi Lily! My name is Maria. We're going to have so much fun today! Are you my new babysitter? Yes! Are you hungry? Your mum said you can have a snack. Yes please! Can I have crackers? Of course! Let's wash our hands first, okay? Okay. Can we play after? Absolutely! What would you like to play? I want to draw! I have lots of colours. That sounds wonderful! Let's eat first, then we'll draw together."
+};
+
+function playTrack(id) {
+  var num = id === 't1' ? 1 : 2;
+  var btn = document.getElementById('play' + num);
+  var lbl = document.getElementById('lbl' + num);
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    btn.textContent = '▶';
+    lbl.textContent = 'Нажмите ▶ чтобы прослушать';
+    return;
+  }
+  btn.textContent = '⏸';
+  btn.classList.add('playing');
+  lbl.textContent = 'Playing...';
+  var u = new SpeechSynthesisUtterance(tracks[id]);
+  u.lang = 'en-US';
+  u.rate = speechRate;
+  u.onend = function() { btn.textContent = '▶'; btn.classList.remove('playing'); lbl.textContent = 'Прослушано ✓'; };
+  window.speechSynthesis.speak(u);
+}
+
+function toggleScript(id) { document.getElementById(id).classList.toggle('show'); }
+
+function renderLQs(data, cid) {
+  var c = document.getElementById(cid);
+  data.forEach(function(lq, qi) {
+    var d = document.createElement('div');
+    d.className = 'lq-item';
+    var qDiv = document.createElement('div');
+    qDiv.className = 'lq-text';
+    qDiv.textContent = (qi + 1) + '. ' + lq.q;
+    var optsDiv = document.createElement('div');
+    optsDiv.className = 'lq-opts';
+    lq.opts.forEach(function(o, oi) {
+      var btn = document.createElement('button');
+      btn.className = 'lq-opt';
+      btn.textContent = o;
+      btn.onclick = (function(b, idx, corr) {
+        return function() {
+          optsDiv.querySelectorAll('.lq-opt').forEach(function(x) { x.classList.remove('correct', 'wrong'); });
+          b.classList.add(idx === corr ? 'correct' : 'wrong');
+          if (idx === corr) speak(o);
+        };
+      })(btn, oi, lq.correct);
+      optsDiv.appendChild(btn);
+    });
+    d.appendChild(qDiv);
+    d.appendChild(optsDiv);
+    c.appendChild(d);
+  });
+}
+renderLQs(listenQs1, 'lqs1');
+renderLQs(listenQs2, 'lqs2');
+
+// ── DIALOGUE ──
+var db = document.getElementById('dialogue-box');
+dialogueData.forEach(function(msg) {
+  var wrap = document.createElement('div');
+  wrap.className = 'msg' + (msg.side === 'right' ? ' right' : '');
+  var av = document.createElement('div');
+  av.className = 'msg-avatar';
+  av.textContent = msg.avatar;
+  var inner = document.createElement('div');
+  var nm = document.createElement('div');
+  nm.className = 'msg-name';
+  nm.textContent = msg.name;
+  var bub = document.createElement('div');
+  bub.className = 'msg-bubble';
+  bub.textContent = msg.text;
+  var pb = document.createElement('button');
+  pb.className = 'msg-play-btn';
+  pb.textContent = '🔊';
+  pb.onclick = (function(t) { return function() { speak(t); }; })(msg.text);
+  bub.appendChild(pb);
+  inner.appendChild(nm);
+  inner.appendChild(bub);
+  wrap.appendChild(av);
+  wrap.appendChild(inner);
+  db.appendChild(wrap);
+});
+
+// ── DAILY LOG ──
+var logContainer = document.getElementById('log-entries');
+logSlots.forEach(function(slot) {
+  var row = document.createElement('div');
+  row.className = 'log-entry';
+  var timeEl = document.createElement('div');
+  timeEl.className = 'log-time';
+  timeEl.textContent = slot.time;
+  var inp = document.createElement('input');
+  inp.className = 'log-input';
+  inp.placeholder = slot.placeholder;
+  inp.dataset.time = slot.time;
+  row.appendChild(timeEl);
+  row.appendChild(inp);
+  logContainer.appendChild(row);
+});
+
+function readLog() {
+  var text = 'Daily log report. ';
+  document.querySelectorAll('.log-input').forEach(function(inp) {
+    if (inp.value.trim()) {
+      text += 'At ' + inp.dataset.time + ': ' + inp.value.trim() + '. ';
+    }
+  });
+  if (text === 'Daily log report. ') {
+    text = 'Please fill in the log entries first!';
+  }
+  speak(text);
+  document.getElementById('log-result').textContent = '✓ Reading log aloud!';
+}
+
+function clearLog() {
+  document.querySelectorAll('.log-input').forEach(function(inp) { inp.value = ''; });
+  document.getElementById('log-result').textContent = '';
+}
+
+// ── EMERGENCY CARD ──
+function readCard() {
+  var name = document.getElementById('ec-name').value || 'the child';
+  var age = document.getElementById('ec-age').value || 'unknown age';
+  var phone = document.getElementById('ec-phone').value || 'no phone listed';
+  var allergy = document.getElementById('ec-allergy').value || 'no known allergies';
+  var doctor = document.getElementById('ec-doctor').value || 'no doctor listed';
+  var bedtime = document.getElementById('ec-bedtime').value || 'unknown';
+  speak('Emergency card for ' + name + ', ' + age + '. Parent phone: ' + phone + '. Allergies: ' + allergy + '. Doctor: ' + doctor + '. Bedtime: ' + bedtime + '.');
+}
+
+// ── SCENARIOS ──
+var sc = document.getElementById('scenarios');
+scenarios.forEach(function(s, si) {
+  var box = document.createElement('div');
+  box.className = 'scenario-box';
+  var q = document.createElement('div');
+  q.className = 'scenario-q';
+  q.textContent = (si + 1) + '. ' + s.q;
+  var opts = document.createElement('div');
+  opts.className = 'scenario-opts';
+  var fb = document.createElement('div');
+  fb.className = 'scenario-fb';
+  s.opts.forEach(function(o, oi) {
+    var btn = document.createElement('button');
+    btn.className = 'scenario-opt';
+    btn.textContent = o;
+    btn.onclick = (function(b, idx, correct, explain) {
+      return function() {
+        opts.querySelectorAll('.scenario-opt').forEach(function(x) {
+          x.classList.remove('correct', 'wrong');
+          x.disabled = true;
+        });
+        b.classList.add(idx === correct ? 'correct' : 'wrong');
+        if (idx !== correct) opts.querySelectorAll('.scenario-opt')[correct].classList.add('correct');
+        fb.className = 'scenario-fb ' + (idx === correct ? 'ok' : 'bad');
+        fb.textContent = (idx === correct ? '✓ Correct! ' : '✗ ') + explain;
+        if (idx === correct) speak(explain);
+        updateProgress();
+      };
+    })(btn, oi, s.correct, s.explain);
+    opts.appendChild(btn);
+  });
+  box.appendChild(q);
+  box.appendChild(opts);
+  box.appendChild(fb);
+  sc.appendChild(box);
+});
+
+// ── WARMUP ──
+function warmupAns(btn, correct) {
+  document.querySelectorAll('#warmup-opts .lq-opt').forEach(function(b) { b.classList.remove('correct', 'wrong'); });
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  var fb = document.getElementById('warmup-fb');
+  if (correct) { fb.style.color = '#27AE60'; fb.textContent = "✓ Correct! Now let's learn babysitter English! 👶"; speak('expiry date'); }
+  else { fb.style.color = '#E74C3C'; fb.textContent = '✗ Try again!'; }
+}
+
+// ── QUIZ ──
+var quizData = [
+  {q:'How do you say "ребёнок спит сейчас" in English?', opts:['The child sleep','The child is sleeping','The child sleeps now','The child sleeping'], correct:1},
+  {q:'What is a "tantrum"?', opts:['Тихая игра','Истерика / капризы','Утренняя рутина','Аллергическая реакция'], correct:1},
+  {q:'A child has a fever. What should you do first?', opts:['Give medicine','Call 911','Call the parents','Ignore it'], correct:2},
+  {q:'Complete: "She ___ eating her lunch."', opts:['is','are','am','be'], correct:0},
+  {q:'What does "emergency contact" mean?', opts:['Скорая помощь','Экстренный контакт (телефон родителей)','Педиатр','Контактные линзы'], correct:1},
+];
+
+var qc = document.getElementById('quiz-items');
+var quizAnswers = new Array(quizData.length).fill(null);
+quizData.forEach(function(q, qi) {
+  var d = document.createElement('div');
+  d.className = 'quiz-item';
+  var qDiv = document.createElement('div');
+  qDiv.className = 'quiz-q';
+  var num = document.createElement('span');
+  num.className = 'quiz-num';
+  num.textContent = (qi + 1) + '.';
+  qDiv.appendChild(num);
+  qDiv.appendChild(document.createTextNode(q.q));
+  var optsDiv = document.createElement('div');
+  optsDiv.className = 'quiz-opts';
+  var fb = document.createElement('div');
+  fb.className = 'quiz-feedback';
+  fb.id = 'qf' + qi;
+  q.opts.forEach(function(o, oi) {
+    var btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = o;
+    btn.onclick = (function(b, idx, correct) {
+      return function() {
+        optsDiv.querySelectorAll('.quiz-opt').forEach(function(x) { x.classList.remove('correct', 'wrong'); x.disabled = true; });
+        b.classList.add(idx === correct ? 'correct' : 'wrong');
+        if (idx !== correct) optsDiv.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+        quizAnswers[qi] = idx === correct;
+        fb.className = 'quiz-feedback ' + (idx === correct ? 'ok' : 'bad');
+        fb.textContent = idx === correct ? '✓ Correct!' : '✗ Correct: ' + q.opts[correct];
+        if (idx === correct) speak(o);
+        updateProgress();
+      };
+    })(btn, oi, q.correct);
+    optsDiv.appendChild(btn);
+  });
+  d.appendChild(qDiv);
+  d.appendChild(optsDiv);
+  d.appendChild(fb);
+  qc.appendChild(d);
+});
+
+function showScore() {
+  var c = quizAnswers.filter(function(a) { return a === true; }).length;
+  var box = document.getElementById('score-box');
+  box.classList.add('show');
+  document.getElementById('score-num').textContent = c + '/5';
+  var msgs = ['Keep practising!', 'Good effort!', 'Well done!', 'Almost perfect!', 'Perfect! Ready to babysit! 👶'];
+  document.getElementById('score-msg').textContent = msgs[c] || msgs[4];
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+  setProgress(100);
+}
+function resetQuiz() {
+  quizAnswers.fill(null);
+  document.getElementById('score-box').classList.remove('show');
+  document.querySelectorAll('.quiz-opt').forEach(function(b) { b.classList.remove('correct','wrong'); b.disabled = false; });
+  document.querySelectorAll('.quiz-feedback').forEach(function(f) { f.textContent = ''; });
+}
+function updateProgress() {
+  var a = quizAnswers.filter(function(x) { return x !== null; }).length;
+  setProgress(Math.round(a / quizData.length * 100));
+}
+function setProgress(p) {
+  document.getElementById('progbar').style.width = p + '%';
+  document.getElementById('progpct').textContent = p + '%';
+}
+
+// ── TIMER ──
+var totalSecs = 3600, timerInterval = null, timerRunning = false;
+function toggleTimer() {
+  var btn = document.getElementById('tbtn');
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.textContent = '▶ Resume';
+  } else {
+    timerInterval = setInterval(function() {
+      if (totalSecs <= 0) { clearInterval(timerInterval); return; }
+      totalSecs--;
+      var m = Math.floor(totalSecs / 60), s = totalSecs % 60;
+      document.getElementById('clock').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      var steps = document.querySelectorAll('.tstep');
+      var mLeft = Math.floor(totalSecs / 60);
+      var thr = [55, 45, 35, 25, 15, 5, 0];
+      var ai = 0;
+      for (var i = 0; i < thr.length; i++) { if (mLeft <= 60 && mLeft > thr[i]) ai = i; }
+      steps.forEach(function(st, i) {
+        st.classList.remove('active', 'done');
+        if (i === ai) st.classList.add('active');
+        else if (i < ai) st.classList.add('done');
+      });
+    }, 1000);
+    timerRunning = true;
+    btn.textContent = '⏸ Pause';
+  }
+}
+
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  var ids = ['warmup','vocab','grammar','listening','dialogue','activity','check'];
+  document.querySelectorAll('.tstep').forEach(function(s, i) {
+    s.classList.remove('active');
+    if (ids[i] === id) s.classList.add('active');
+  });
+}
+</script>
+</body>
+</html>

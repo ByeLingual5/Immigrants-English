@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 05 — Transport: Bus, Train & Taxi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F9;--card:#fff;--accent:#1A6B8A;--accent2:#E67E22;--accent3:#1E8449;
+  --text:#1A1A1A;--text2:#555;--text3:#999;--border:#DDE3EC;
+  --shadow:0 2px 14px rgba(0,0,0,0.07);--radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+
+.course-header{background:linear-gradient(135deg,#1A6B8A 0%,#0F4A62 100%);color:#fff;padding:28px 40px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.course-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
+.course-title{font-family:'Fraunces',serif;font-size:26px;line-height:1.25;margin-top:4px;}
+.badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap;}
+
+.timer-bar{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-wrap:wrap;}
+.tstep{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text3);background:var(--bg);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tstep.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tstep.done{background:#E3F2F8;color:#1A6B8A;border-color:#A8D4E6;}
+.timer-steps{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
+.timer-clock{font-family:'Fraunces',serif;font-size:22px;color:var(--accent2);min-width:58px;text-align:right;cursor:pointer;user-select:none;}
+.timer-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background .15s;}
+.timer-btn:hover{background:#0F4A62;}
+
+.main{max-width:860px;margin:0 auto;padding:32px 24px 60px;}
+.lesson-progress{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.prog-label{font-size:13px;font-weight:600;color:var(--text2);}
+.prog-bar-wrap{flex:1;min-width:120px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;background:var(--accent);border-radius:4px;width:0%;transition:width .5s ease;}
+.prog-pct{font-size:13px;font-weight:700;color:var(--accent);min-width:36px;}
+
+.section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;border:1px solid var(--border);}
+.section:nth-child(1){animation:fadeUp .35s ease both;}
+.section:nth-child(2){animation:fadeUp .35s .05s ease both;}
+.section:nth-child(3){animation:fadeUp .35s .1s ease both;}
+.section:nth-child(4){animation:fadeUp .35s .15s ease both;}
+.section:nth-child(5){animation:fadeUp .35s .2s ease both;}
+.section:nth-child(6){animation:fadeUp .35s .25s ease both;}
+.section:nth-child(7){animation:fadeUp .35s .3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section-head{display:flex;align-items:center;gap:14px;padding:18px 24px 16px;border-bottom:1px solid var(--border);}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-meta{flex:1;}
+.section-name{font-size:17px;font-weight:700;color:var(--text);}
+.section-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.section-time{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.section-body{padding:22px 24px;}
+
+.info-box{background:#E3F2F8;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:18px;font-size:15px;color:var(--text2);line-height:1.75;}
+
+/* TRANSPORT CARDS */
+.transport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
+.transport-card{border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.transport-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.1);}
+.t-icon{font-size:36px;margin-bottom:8px;}
+.t-en{font-size:15px;font-weight:700;}
+.t-ru{font-size:12px;opacity:.8;margin-top:2px;}
+
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:16px;}
+.vocab-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:11px;transition:box-shadow .15s;}
+.vocab-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.09);}
+.vocab-play{width:34px;height:34px;background:#E3F2F8;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;color:var(--accent);transition:background .15s;}
+.vocab-play:hover{background:var(--accent);color:#fff;}
+.vocab-en{font-size:15px;font-weight:600;color:var(--text);}
+.vocab-ru{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* SIGN CARDS */
+.signs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:16px;}
+.sign-card{background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:all .15s;}
+.sign-card:hover{border-color:var(--accent);background:#E3F2F8;}
+.sign-icon{font-size:28px;margin-bottom:6px;}
+.sign-en{font-size:13px;font-weight:700;color:var(--text);}
+.sign-ru{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* GRAMMAR */
+.gram-box{background:#FFF3E0;border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:14px;}
+.gram-rule{font-size:15px;font-weight:700;color:var(--accent2);margin-bottom:10px;}
+.gram-table{width:100%;border-collapse:collapse;}
+.gram-table th{background:#FDEBD0;font-size:12px;font-weight:700;color:#A04000;padding:7px 12px;text-align:left;border-bottom:1px solid #FAD7A0;}
+.gram-table td{font-size:14px;padding:7px 12px;border-bottom:1px solid #FEF0DC;color:var(--text);}
+.gram-table tr:last-child td{border-bottom:none;}
+.gram-en{font-weight:600;}.gram-ru{color:var(--text3);font-size:13px;}
+.gram-play{background:none;border:none;cursor:pointer;font-size:14px;color:var(--accent2);padding:0 4px;}
+
+.ex-input{border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s;}
+.ex-input:focus{border-color:var(--accent);}
+.ex-input.correct{border-color:#27AE60;background:#EAF9EE;}
+.ex-input.wrong{border-color:#E74C3C;background:#FDECEA;}
+
+/* ROUTE BUILDER */
+.route-builder{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;}
+.route-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;}
+.route-stops{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.route-stop{display:flex;align-items:center;gap:10px;}
+.stop-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+.stop-line{width:2px;height:20px;background:var(--border);margin-left:6px;align-self:center;}
+.stop-label{font-size:14px;color:var(--text2);}
+.stop-highlight{font-weight:700;color:var(--accent);}
+.route-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;}
+.route-opts{display:flex;flex-wrap:wrap;gap:8px;}
+.route-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);transition:all .15s;}
+.route-opt:hover{border-color:var(--accent);color:var(--accent);}
+.route-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.route-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.route-fb{font-size:13px;font-weight:600;margin-top:10px;min-height:18px;}
+.route-fb.ok{color:#27AE60;}.route-fb.bad{color:#E74C3C;}
+
+/* TICKET MACHINE */
+.ticket-machine{background:#1A1A2E;border-radius:14px;padding:20px;margin-bottom:16px;color:#fff;}
+.tm-screen{background:#0D1B2A;border-radius:10px;padding:16px;margin-bottom:14px;font-family:'Courier New',monospace;font-size:13px;line-height:2;min-height:100px;}
+.tm-line{color:#7FD4A1;}
+.tm-line.highlight{color:#FFD700;font-weight:700;}
+.tm-line.dim{color:#4A7A60;}
+.tm-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.tm-btn{background:#2C3E6B;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:#A8C8F0;transition:all .15s;}
+.tm-btn:hover{background:#3A5298;color:#fff;}
+.tm-btn.active{background:var(--accent);color:#fff;}
+
+/* AUDIO */
+.audio-player{background:#E3F2F8;border:1px solid #A8D4E6;border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.audio-title{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.audio-script{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:12px;display:none;}
+.audio-script.show{display:block;}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.play-btn{width:44px;height:44px;background:var(--accent);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;flex-shrink:0;transition:background .15s;}
+.play-btn:hover{background:#0F4A62;}.play-btn.playing{background:var(--accent2);}
+.speed-btns{display:flex;gap:4px;margin-left:auto;}
+.speed-btn{background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text2);transition:all .15s;}
+.speed-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+.lq-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.lq-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.lq-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.lq-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);transition:all .15s;}
+.lq-opt:hover{border-color:var(--accent);color:var(--accent);}
+.lq-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.lq-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+
+/* DIALOGUE */
+.dialogue-box{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.msg{display:flex;gap:12px;align-items:flex-start;}
+.msg.right{flex-direction:row-reverse;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg);border:1px solid var(--border);}
+.msg-name{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:3px;}
+.msg.right .msg-name{text-align:right;color:rgba(255,255,255,.7);}
+.msg-bubble{max-width:78%;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;}
+.msg .msg-bubble{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px 12px 12px 12px;}
+.msg.right .msg-bubble{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-play-btn{background:none;border:none;cursor:pointer;font-size:15px;margin-left:6px;color:var(--accent);transition:transform .1s;}
+.msg.right .msg-play-btn{color:rgba(255,255,255,.8);}
+.msg-play-btn:hover{transform:scale(1.2);}
+
+/* QUIZ */
+.quiz-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.quiz-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;gap:10px;}
+.quiz-num{font-size:12px;font-weight:700;color:var(--text3);min-width:20px;}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.quiz-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);transition:all .15s;}
+.quiz-opt:hover{border-color:var(--accent);}
+.quiz-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.quiz-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.quiz-feedback{font-size:13px;margin-top:8px;font-weight:600;}
+.quiz-feedback.ok{color:#27AE60;}.quiz-feedback.bad{color:#E74C3C;}
+.score-box{display:none;text-align:center;padding:24px;background:#E3F2F8;border-radius:12px;margin-top:16px;border:2px solid #A8D4E6;}
+.score-box.show{display:block;}
+.score-num{font-family:'Fraunces',serif;font-size:48px;color:var(--accent);}
+.score-label{font-size:15px;color:var(--text2);margin-top:4px;}
+.score-msg{font-size:14px;color:var(--text3);margin-top:8px;}
+.btn-primary{background:var(--accent);border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;transition:background .15s;}
+.btn-primary:hover{background:#0F4A62;}
+.btn-secondary{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text2);transition:all .15s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:12px;transition:background .15s;}
+.check-btn:hover{background:#0F4A62;}
+@media(max-width:600px){.course-header{padding:20px;}.course-title{font-size:20px;}.timer-bar{padding:10px 14px;}.main{padding:18px 12px 50px;}.section-head,.section-body{padding:14px 16px;}.transport-grid{grid-template-columns:repeat(3,1fr);}.signs-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<header class="course-header">
+  <div>
+    <div class="course-label">English for Immigrants · Lesson 05 of 16</div>
+    <h1 class="course-title">Transport: Bus, Train &amp; Taxi 🚌</h1>
+  </div>
+  <div class="header-badges">
+    <span class="badge">⏱ 60 minutes</span>
+    <span class="badge">📗 Level A1</span>
+    <span class="badge">🚌 Bus · 🚆 Train · 🚕 Taxi</span>
+  </div>
+</header>
+
+<div class="timer-bar">
+  <div class="timer-steps">
+    <div class="tstep active" onclick="goTo('warmup')">🌅 Warm-up <span style="opacity:.7">5'</span></div>
+    <div class="tstep" onclick="goTo('vocab')">📖 Vocab <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('grammar')">📐 Grammar <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('listening')">🎧 Listening <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('dialogue')">💬 Dialogue <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('activity')">✍️ Practice <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('check')">✅ Check <span style="opacity:.7">5'</span></div>
+  </div>
+  <div class="timer-clock" id="clock" onclick="toggleTimer()">60:00</div>
+  <button class="timer-btn" onclick="toggleTimer()" id="tbtn">▶ Start</button>
+</div>
+
+<main class="main">
+  <div class="lesson-progress">
+    <span class="prog-label">Lesson progress</span>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="progbar"></div></div>
+    <span class="prog-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- WARM-UP -->
+  <section class="section" id="warmup">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E3F2F8;">🌅</div>
+      <div class="section-meta">
+        <div class="section-name">Warm-up — Разминка</div>
+        <div class="section-sub">Блок 2 начинается! Город и повседневная жизнь</div>
+      </div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="info-box">
+        <strong>Урок 05 — Транспорт.</strong> Добро пожаловать в Блок 2! 🎉<br>
+        Первые недели в новой стране — это автобусы, метро, такси. Без этого никуда. Сегодня научимся покупать билет, спрашивать маршрут и понимать объявления на остановке!
+      </div>
+      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;">Вопрос из Блока 1 — как сказать "I need an ambulance" по-русски?</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="warmup-opts">
+        <button class="lq-opt" onclick="warmupAns(this,false)">Мне нужна полиция</button>
+        <button class="lq-opt" onclick="warmupAns(this,true)">Мне нужна скорая помощь</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Позвоните пожарным</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Помогите мне!</button>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-top:10px;min-height:20px;" id="warmup-fb"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E3F2F8;">📖</div>
+      <div class="section-meta">
+        <div class="section-name">Vocabulary — Транспорт и дорога</div>
+        <div class="section-sub">Нажмите на карточку транспорта · 🔊 для слов</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">🚌 Виды транспорта — нажмите чтобы услышать</p>
+      <div class="transport-grid" id="transport-grid"></div>
+
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 10px;">📖 Ключевые слова</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 10px;">🪧 Указатели и знаки</p>
+      <div class="signs-grid" id="signs-grid"></div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="playAllVocab()">🔊 Play all words</button>
+        <button class="btn-secondary" onclick="playAllSlow()">🐢 Slow playback</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="section" id="grammar">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FFF3E0;">📐</div>
+      <div class="section-meta">
+        <div class="section-name">Grammar — Предлоги движения</div>
+        <div class="section-sub">to · from · at · by · get on / get off</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="gram-box">
+        <div class="gram-rule">Предлоги направления и транспорта</div>
+        <table class="gram-table" id="gram-table1"></table>
+      </div>
+      <div class="gram-box" style="background:#E8F8F0;border-color:#1E8449;margin-top:0;">
+        <div class="gram-rule" style="color:#1E8449;">Полезные фразы — как спросить о транспорте</div>
+        <table class="gram-table" id="gram-table2"></table>
+      </div>
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin:16px 0 10px;text-transform:uppercase;letter-spacing:.05em;">Упражнение — вставьте нужное слово</p>
+      <div id="gram-ex" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <button class="check-btn" onclick="checkGrammar()">Проверить ✓</button>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="section" id="listening">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E3F2F8;">🎧</div>
+      <div class="section-meta">
+        <div class="section-name">Listening — Аудирование</div>
+        <div class="section-sub">Объявления на вокзале · Разговор в такси</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="audio-player">
+        <div class="audio-title">🎙 Track 1 — Train station announcement</div>
+        <div class="audio-script" id="script1">
+          <strong>Announcement:</strong> Attention please. The train to Central Station departing at fourteen thirty from platform three is now boarding. Passengers are reminded to have their tickets ready for inspection. The journey time is approximately forty minutes. There will be stops at Oak Avenue, Riverside, and Central Station. We apologise for the five-minute delay. Thank you for travelling with us.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playTrack('t1')">▶</button>
+          <span id="lbl1" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script1')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs1"></div>
+
+      <div class="audio-player" style="margin-top:14px;">
+        <div class="audio-title">🎙 Track 2 — Taxi conversation</div>
+        <div class="audio-script" id="script2">
+          <strong>Passenger:</strong> Hello! Can you take me to the city hospital, please?<br>
+          <strong>Driver:</strong> Of course! Do you know the address?<br>
+          <strong>Passenger:</strong> It's on Green Street, number fifty-two.<br>
+          <strong>Driver:</strong> Got it. It'll take about twenty minutes. Is that okay?<br>
+          <strong>Passenger:</strong> That's fine. How much will it cost?<br>
+          <strong>Driver:</strong> Around fifteen dollars. Do you want the quickest route or avoid the highway?<br>
+          <strong>Passenger:</strong> The quickest route, please. I'm in a hurry.<br>
+          <strong>Driver:</strong> No problem. We'll be there by three o'clock.
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play2" onclick="playTrack('t2')">▶</button>
+          <span id="lbl2" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script2')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs2"></div>
+    </div>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section class="section" id="dialogue">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDF0F8;">💬</div>
+      <div class="section-meta">
+        <div class="section-name">Dialogue — На автобусной остановке</div>
+        <div class="section-sub">Читайте вслух · нажмите 🔊 для озвучки</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="dialogue-box" id="dialogue-box"></div>
+      <div style="background:#E3F2F8;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;">
+        <div style="font-size:13px;font-weight:700;color:#0F4A62;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;">🎭 Ролевая игра</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;">Попрактикуйте 3 сценария: <strong>спросить маршрут автобуса</strong>, <strong>купить билет на поезд</strong>, <strong>вызвать такси</strong>. Используйте реальные места из вашего города!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="section" id="activity">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5F5F0;">✍️</div>
+      <div class="section-meta">
+        <div class="section-name">Practice — Практика</div>
+        <div class="section-sub">Маршрут · Билетный автомат · Дорожные знаки</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Route game -->
+      <div class="route-builder">
+        <div class="route-title">🗺️ Route Quiz — Как добраться?</div>
+        <div id="route-display"></div>
+        <div class="route-q" id="route-q">Выберите правильный ответ:</div>
+        <div class="route-opts" id="route-opts"></div>
+        <div class="route-fb" id="route-fb"></div>
+        <button class="btn-secondary" style="margin-top:12px;" onclick="nextRoute()">Следующий маршрут →</button>
+      </div>
+
+      <!-- Ticket machine sim -->
+      <div class="ticket-machine">
+        <div style="font-size:13px;font-weight:700;color:#A8C8F0;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;">🎫 Ticket Machine Simulator — Купи билет</div>
+        <div class="tm-screen" id="tm-screen"></div>
+        <div class="tm-btns" id="tm-btns"></div>
+      </div>
+
+      <!-- Signs quiz -->
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;">🪧 Signs Quiz — Угадай знак</div>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:12px;">Нажмите на знак — выберите его значение!</p>
+        <div id="signs-quiz"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="section" id="check">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E3F2F8;">✅</div>
+      <div class="section-meta">
+        <div class="section-name">Check — Проверка понимания</div>
+        <div class="section-sub">5 вопросов · Без подсказок!</div>
+      </div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:15px;color:var(--text2);margin-bottom:18px;line-height:1.7;">Проверьте себя — ответьте без подсказки!</p>
+      <div id="quiz-items"></div>
+      <div class="score-box" id="score-box">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-label">Lesson 05 complete! 🚌</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="check-btn" onclick="showScore()">Завершить урок ✓</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Попробовать снова</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ── SPEECH ──
+let speechRate=0.75;
+function speak(text,btn){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=speechRate;
+  if(btn){btn.style.opacity='.5';u.onend=()=>btn.style.opacity='1';}
+  window.speechSynthesis.speak(u);
+}
+function setSpeed(s,btn){speechRate=s;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+
+// ── DATA ──
+const transports=[
+  {icon:'🚌',en:'Bus',ru:'Автобус',bg:'#FFF3E0',color:'#E67E22'},
+  {icon:'🚆',en:'Train',ru:'Поезд',bg:'#E3F2F8',color:'#1A6B8A'},
+  {icon:'🚇',en:'Metro / Subway',ru:'Метро',bg:'#F3E8FA',color:'#7B2FBE'},
+  {icon:'🚕',en:'Taxi',ru:'Такси',bg:'#FFF8E1',color:'#F9A825'},
+  {icon:'✈️',en:'Airplane',ru:'Самолёт',bg:'#E8F5E9',color:'#2E7D32'},
+  {icon:'🚲',en:'Bicycle',ru:'Велосипед',bg:'#FCE4EC',color:'#C62828'},
+  {icon:'🚶',en:'On foot',ru:'Пешком',bg:'#F5F5F5',color:'#555'},
+  {icon:'🚗',en:'Car',ru:'Машина',bg:'#E0F7FA',color:'#00838F'},
+];
+const vocabData=[
+  {en:'Ticket',ru:'Билет'},{en:'Single / One-way',ru:'В одну сторону'},
+  {en:'Return / Round trip',ru:'Туда и обратно'},{en:'Platform',ru:'Платформа / перрон'},
+  {en:'Departure',ru:'Отправление'},{en:'Arrival',ru:'Прибытие'},
+  {en:'Schedule / Timetable',ru:'Расписание'},{en:'Transfer',ru:'Пересадка'},
+  {en:'Bus stop',ru:'Автобусная остановка'},{en:'Get on / Board',ru:'Сесть / войти'},
+  {en:'Get off',ru:'Выйти / сойти'},{en:'Fare',ru:'Стоимость проезда'},
+  {en:'Delay',ru:'Задержка'},{en:'Terminal',ru:'Терминал / конечная'},
+  {en:'Seat',ru:'Место / сиденье'},{en:'Route',ru:'Маршрут'},
+];
+const signs=[
+  {icon:'🚏',en:'Bus Stop',ru:'Остановка'},{icon:'🚪',en:'Exit',ru:'Выход'},
+  {icon:'ℹ️',en:'Information',ru:'Информация'},{icon:'🎫',en:'Tickets',ru:'Билеты'},
+  {icon:'🚻',en:'Toilets',ru:'Туалет'},{icon:'♿',en:'Accessible',ru:'Доступно для инвалидов'},
+  {icon:'🚭',en:'No smoking',ru:'Не курить'},{icon:'📵',en:'No phones',ru:'Телефоны запрещены'},
+];
+const gramRows1=[
+  {en:'I travel by bus.',ru:'Я езжу на автобусе.',note:'by + транспорт (без артикля)'},
+  {en:'I go to the station.',ru:'Я иду на станцию.',note:'to + место назначения'},
+  {en:'I come from the airport.',ru:'Я с аэропорта.',note:'from + место откуда'},
+  {en:'The bus stops at Oak Street.',ru:'Автобус останавливается на Оак Стрит.',note:'at + остановка'},
+  {en:'Get on the bus at stop 5.',ru:'Садитесь на автобус на остановке 5.',note:'get on → сесть'},
+  {en:'Get off at Central Station.',ru:'Выходите на Центральной станции.',note:'get off → выйти'},
+];
+const gramRows2=[
+  {en:'Which bus goes to the hospital?',ru:'Какой автобус идёт до больницы?'},
+  {en:'Does this train stop at...?',ru:'Этот поезд останавливается в...?'},
+  {en:'How many stops to the centre?',ru:'Сколько остановок до центра?'},
+  {en:'Where do I transfer?',ru:'Где мне делать пересадку?'},
+  {en:'Is this seat taken?',ru:'Это место занято?'},
+  {en:'What time is the last bus?',ru:'Когда последний автобус?'},
+];
+const gramExercises=[
+  {prompt:'I travel ___ train.',answer:'by',hint:'by / to / at'},
+  {prompt:'Get ___ at the next stop.',answer:'off',hint:'on / off'},
+  {prompt:'Which bus goes ___ the hospital?',answer:'to',hint:'to / from / at'},
+  {prompt:'The train departs ___ platform 3.',answer:'from',hint:'from / to / by'},
+  {prompt:'Is this ___ taken?',answer:'seat',hint:'seat / stop / route'},
+];
+const listenQs1=[
+  {q:'What platform does the train depart from? (Track 1)',opts:['Platform 1','Platform 2','Platform 3','Platform 4'],correct:2},
+  {q:'How long is the journey? (Track 1)',opts:['30 minutes','40 minutes','50 minutes','1 hour'],correct:1},
+];
+const listenQs2=[
+  {q:'Where does the passenger want to go? (Track 2)',opts:['Train station','City hospital','Airport','Hotel'],correct:1},
+  {q:'How much will the taxi cost? (Track 2)',opts:['$10','$12','$15','$20'],correct:2},
+];
+const dialogueData=[
+  {side:'left',avatar:'🧳',name:'You (traveller)',text:"Excuse me, does bus number 12 go to the Central Market?"},
+  {side:'right',avatar:'👩',name:'Local person',text:"Yes, it does! You need to get on at this stop and ride for about six stops."},
+  {side:'left',avatar:'🧳',name:'You',text:"How long will it take?"},
+  {side:'right',avatar:'👩',name:'Local person',text:"About fifteen minutes. The bus comes every ten minutes."},
+  {side:'left',avatar:'🧳',name:'You',text:"Thank you! How much is the fare?"},
+  {side:'right',avatar:'👩',name:'Local person',text:"It's two dollars. You can pay by card or cash."},
+  {side:'left',avatar:'🧳',name:'You',text:"Perfect! And where exactly do I get off?"},
+  {side:'right',avatar:'👩',name:'Local person',text:"Get off at Market Square — you'll see a big fountain. You can't miss it!"},
+  {side:'left',avatar:'🧳',name:'You',text:"Wonderful, thank you so much!"},
+];
+const routeQuestions=[
+  {scenario:'You are at the Train Station. You want to go to City Hospital.',
+   stops:['🚉 Train Station','→ Bus Stop 3','→ 4 stops','→ 🏥 City Hospital'],
+   q:'What should you do first?',
+   opts:['Take a taxi directly','Walk to Bus Stop 3 and take the bus','Take the train','Call for help'],correct:1},
+  {scenario:'You are on Bus 7. The driver announces "Next stop: Central Park".',
+   stops:['Current: Bus 7','Announced: Central Park','Your stop: Main Square (next)'],
+   q:'When should you get off?',
+   opts:['Get off now at Central Park','Stay on — get off at Main Square','Get off two stops later','Ask the driver'],correct:1},
+  {scenario:'You need to get from Airport to Downtown. There is no direct bus.',
+   stops:['✈️ Airport','→ Metro Line A (3 stops)','→ Transfer to Bus 5','→ 🏙️ Downtown'],
+   q:'What do you need to do at the metro?',
+   opts:['Stay on the metro','Transfer to Bus 5','Buy a new ticket','Ask for help'],correct:1},
+];
+
+// ticket machine steps
+const tmSteps=[
+  {lines:['> WELCOME','> Please select ticket type:'],btns:['Single ticket','Return ticket','Day pass']},
+  {lines:['> Single ticket selected','> Please select destination:'],btns:['City Centre','Airport','Hospital','Museum']},
+  {lines:['> Destination: City Centre','> Price: $2.50','> Select payment:'],btns:['Pay by card','Pay by cash','Cancel']},
+  {lines:['> Processing payment...','> ✓ TICKET ISSUED','> City Centre — Valid today','> Keep your ticket!'],btns:['Print receipt','Finish']},
+];
+const signsQuizData=[
+  {icon:'🚪',en:'Exit',opts:['Entrance','Exit','Toilets','Information'],correct:1},
+  {icon:'🎫',en:'Tickets',opts:['Exit','Platform','Tickets','Waiting room'],correct:2},
+  {icon:'♿',en:'Accessible',opts:['No entry','Accessible','First aid','Information'],correct:1},
+  {icon:'🚏',en:'Bus Stop',opts:['Taxi rank','Parking','Bus Stop','Train station'],correct:2},
+];
+const quizData=[
+  {q:'How do you say "Мне нужен билет в одну сторону"?',opts:['I need a return ticket','I need a single ticket','I need a day pass','I need a timetable'],correct:1},
+  {q:'Fill in: "I travel ___ bus every day."',opts:['on','in','by','with'],correct:2},
+  {q:'What does "Get off at the next stop" mean?',opts:['Сядьте на следующей остановке','Выйдите на следующей остановке','Пересядьте на следующей остановке','Ждите на следующей остановке'],correct:1},
+  {q:'"Platform" in Russian is:',opts:['Билет','Расписание','Маршрут','Платформа'],correct:3},
+  {q:'How do you ask "Does this train stop at Central Station?"',opts:['Is this train Central?','Does this train stop at Central Station?','Where is Central Station?','The train is Central.'],correct:1},
+];
+
+// ── RENDER TRANSPORTS ──
+const tg=document.getElementById('transport-grid');
+transports.forEach(t=>{
+  const d=document.createElement('div');d.className='transport-card';
+  d.style.background=t.bg;d.style.borderColor=t.color;
+  d.onclick=()=>speak(t.en);
+  d.innerHTML=`<div class="t-icon">${t.icon}</div><div class="t-en" style="color:${t.color}">${t.en}</div><div class="t-ru" style="color:${t.color}">${t.ru}</div>`;
+  tg.appendChild(d);
+});
+
+// ── RENDER VOCAB ──
+const vg=document.getElementById('vocab-grid');
+vocabData.forEach(w=>{
+  const d=document.createElement('div');d.className='vocab-card';
+  d.innerHTML=`<button class="vocab-play" onclick="speak('${w.en}',this)">🔊</button>
+    <div><div class="vocab-en">${w.en}</div><div class="vocab-ru">${w.ru}</div></div>`;
+  vg.appendChild(d);
+});
+function playAllVocab(){let i=0;function n(){if(i>=vocabData.length)return;speak(vocabData[i].en);i++;setTimeout(n,1800);}n();}
+function playAllSlow(){let i=0;const p=speechRate;speechRate=0.6;function n(){if(i>=vocabData.length){speechRate=p;return;}speak(vocabData[i].en);i++;setTimeout(n,2300);}n();}
+
+// ── RENDER SIGNS ──
+const sg2=document.getElementById('signs-grid');
+signs.forEach(s=>{
+  const d=document.createElement('div');d.className='sign-card';
+  d.onclick=()=>speak(s.en);
+  d.innerHTML=`<div class="sign-icon">${s.icon}</div><div class="sign-en">${s.en}</div><div class="sign-ru">${s.ru}</div>`;
+  sg2.appendChild(d);
+});
+
+// ── GRAMMAR ──
+const gt1=document.getElementById('gram-table1');
+gt1.innerHTML='<tr><th>English</th><th>По-русски</th><th>Правило</th></tr>';
+gramRows1.forEach(r=>{
+  gt1.innerHTML+=`<tr><td class="gram-en"><button class="gram-play" onclick="speak('${r.en.replace(/'/g,"\\'")}')">🔊</button> ${r.en}</td><td class="gram-ru">${r.ru}</td><td style="font-size:12px;color:var(--accent2);">${r.note}</td></tr>`;
+});
+const gt2=document.getElementById('gram-table2');
+gt2.innerHTML='<tr><th>English</th><th>По-русски</th></tr>';
+gramRows2.forEach(r=>{
+  gt2.innerHTML+=`<tr><td class="gram-en"><button class="gram-play" style="color:#1E8449;" onclick="speak('${r.en.replace(/'/g,"\\'")}')">🔊</button> ${r.en}</td><td class="gram-ru">${r.ru}</td></tr>`;
+});
+const gex=document.getElementById('gram-ex');
+gramExercises.forEach((ex,i)=>{
+  const parts=ex.prompt.split('___');
+  gex.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="font-size:15px;">${parts[0]}</span>
+    <input class="ex-input" id="gi${i}" placeholder="${ex.hint}" data-answer="${ex.answer}" style="width:130px;" onkeydown="if(event.key==='Enter')checkGrammar()">
+    <span style="font-size:15px;">${parts[1]||''}</span>
+    <button style="background:none;border:none;cursor:pointer;font-size:15px;color:var(--accent);" onclick="speak('${ex.prompt.replace('___',ex.answer).replace(/'/g,"\\'")}')">🔊</button>
+  </div>`;
+});
+function checkGrammar(){
+  gramExercises.forEach((ex,i)=>{
+    const inp=document.getElementById('gi'+i);if(!inp)return;
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===ex.answer.toLowerCase())inp.classList.add('correct');
+    else if(inp.value.trim())inp.classList.add('wrong');
+  });
+}
+
+// ── AUDIO ──
+const tracks={
+  t1:`Attention please. The train to Central Station departing at fourteen thirty from platform three is now boarding. Passengers are reminded to have their tickets ready for inspection. The journey time is approximately forty minutes. There will be stops at Oak Avenue, Riverside, and Central Station. We apologise for the five minute delay. Thank you for travelling with us.`,
+  t2:`Hello! Can you take me to the city hospital, please? Of course! Do you know the address? It's on Green Street, number fifty-two. Got it. It'll take about twenty minutes. Is that okay? That's fine. How much will it cost? Around fifteen dollars. Do you want the quickest route or avoid the highway? The quickest route, please. I'm in a hurry. No problem. We'll be there by three o'clock.`
+};
+function playTrack(id){
+  const n=id==='t1'?1:2;
+  const btn=document.getElementById('play'+n),lbl=document.getElementById('lbl'+n);
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.classList.remove('playing');btn.textContent='▶';lbl.textContent='Нажмите ▶ чтобы прослушать';return;}
+  btn.textContent='⏸';btn.classList.add('playing');lbl.textContent='Playing...';
+  const u=new SpeechSynthesisUtterance(tracks[id]);u.lang='en-US';u.rate=speechRate;
+  u.onend=()=>{btn.textContent='▶';btn.classList.remove('playing');lbl.textContent='Прослушано ✓';};
+  window.speechSynthesis.speak(u);
+}
+function toggleScript(id){document.getElementById(id).classList.toggle('show');}
+function renderLQs(data,cid){
+  const c=document.getElementById(cid);
+  data.forEach((lq,qi)=>{
+    const d=document.createElement('div');d.className='lq-item';
+    d.innerHTML=`<div class="lq-text">${qi+1}. ${lq.q}</div>
+      <div class="lq-opts">${lq.opts.map((o,oi)=>`<button class="lq-opt" onclick="answerLQ(this,${oi},${lq.correct})">${o}</button>`).join('')}</div>`;
+    c.appendChild(d);
+  });
+}
+renderLQs(listenQs1,'lqs1');renderLQs(listenQs2,'lqs2');
+function answerLQ(btn,oi,correct){
+  btn.closest('.lq-opts').querySelectorAll('.lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi===correct)speak(btn.textContent);
+}
+
+// ── DIALOGUE ──
+const db=document.getElementById('dialogue-box');
+dialogueData.forEach(msg=>{
+  db.innerHTML+=`<div class="msg ${msg.side==='right'?'right':''}">
+    <div class="msg-avatar">${msg.avatar}</div>
+    <div><div class="msg-name">${msg.name}</div>
+    <div class="msg-bubble">${msg.text}<button class="msg-play-btn" onclick="speak('${msg.text.replace(/'/g,"\\'")}')">🔊</button></div></div></div>`;
+});
+
+// ── ROUTE GAME ──
+let routeIdx=0;
+function renderRoute(){
+  const rq=routeQuestions[routeIdx%routeQuestions.length];
+  const rd=document.getElementById('route-display');
+  rd.innerHTML=`<div style="background:#E3F2F8;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:14px;color:var(--text2);">
+    <strong style="color:var(--accent);">Scenario:</strong> ${rq.scenario}<br>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${rq.stops.map(s=>`<span style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:3px 10px;font-size:13px;">${s}</span>`).join('')}</div>
+  </div>`;
+  document.getElementById('route-q').textContent=rq.q;
+  document.getElementById('route-fb').textContent='';
+  document.getElementById('route-opts').innerHTML=rq.opts.map((o,i)=>
+    `<button class="route-opt" onclick="checkRoute(this,${i},${rq.correct},'${o.replace(/'/g,"\\'")}')">  ${o}</button>`).join('');
+}
+function checkRoute(btn,oi,correct,text){
+  document.querySelectorAll('.route-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  const fb=document.getElementById('route-fb');
+  if(oi===correct){fb.className='route-fb ok';fb.textContent='✓ Correct! '+text;speak(text);}
+  else{fb.className='route-fb bad';fb.textContent='✗ Try again!';}
+}
+function nextRoute(){routeIdx++;renderRoute();}
+renderRoute();
+
+// ── TICKET MACHINE ──
+let tmStep=0;
+function renderTM(){
+  const step=tmSteps[Math.min(tmStep,tmSteps.length-1)];
+  const screen=document.getElementById('tm-screen');
+  screen.innerHTML=step.lines.map((l,i)=>`<div class="tm-line ${i===step.lines.length-1?'highlight':'dim'}">${l}</div>`).join('');
+  document.getElementById('tm-btns').innerHTML=step.btns.map(b=>
+    `<button class="tm-btn" onclick="tmSelect('${b.replace(/'/g,"\\'")}')">  ${b}</button>`).join('');
+}
+function tmSelect(text){
+  speak(text);
+  tmStep++;
+  if(tmStep>=tmSteps.length){
+    tmStep=0;
+    setTimeout(()=>{document.getElementById('tm-screen').innerHTML='<div class="tm-line highlight">> Thank you! Have a good journey! 🎫</div>';
+    document.getElementById('tm-btns').innerHTML=`<button class="tm-btn" onclick="tmStep=0;renderTM()">🔄 Start over</button>`;},1000);
+    return;
+  }
+  renderTM();
+}
+renderTM();
+
+// ── SIGNS QUIZ ──
+let sqIdx=0;
+function renderSignsQuiz(){
+  const sq=document.getElementById('signs-quiz');
+  const current=signsQuizData[sqIdx%signsQuizData.length];
+  sq.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+    <div style="font-size:56px;">${current.icon}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+      ${current.opts.map((o,i)=>`<button class="route-opt" onclick="checkSign(this,${i},${current.correct},'${current.en}')">${o}</button>`).join('')}
+    </div>
+    <div class="route-fb" id="sq-fb"></div>
+    <button class="btn-secondary" onclick="sqIdx++;renderSignsQuiz()">Next sign →</button>
+  </div>`;
+}
+function checkSign(btn,oi,correct,en){
+  document.querySelectorAll('#signs-quiz .route-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  const fb=document.getElementById('sq-fb');
+  if(oi===correct){fb.className='route-fb ok';fb.textContent='✓ Correct! '+en;speak(en);}
+  else{fb.className='route-fb bad';fb.textContent='✗ It means: '+en;}
+}
+renderSignsQuiz();
+
+// ── WARMUP ──
+function warmupAns(btn,correct){
+  document.querySelectorAll('#warmup-opts .lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById('warmup-fb');
+  if(correct){fb.style.color='#27AE60';fb.textContent="✓ Correct! Now let's conquer transport!";speak('I need an ambulance');}
+  else{fb.style.color='#E74C3C';fb.textContent='✗ Try again!';}
+}
+
+// ── QUIZ ──
+const qc=document.getElementById('quiz-items');
+const quizAnswers=new Array(quizData.length).fill(null);
+quizData.forEach((q,qi)=>{
+  const d=document.createElement('div');d.className='quiz-item';
+  d.innerHTML=`<div class="quiz-q"><span class="quiz-num">${qi+1}.</span>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQ(this,${qi},${oi},${q.correct})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qf${qi}"></div>`;
+  qc.appendChild(d);
+});
+function answerQ(btn,qi,oi,correct){
+  const parent=btn.closest('.quiz-item');
+  [...parent.querySelectorAll('.quiz-opt')].forEach(b=>{b.classList.remove('correct','wrong');b.disabled=true;});
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi!==correct)parent.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  quizAnswers[qi]=oi===correct;
+  const fb=document.getElementById('qf'+qi);
+  fb.className='quiz-feedback '+(oi===correct?'ok':'bad');
+  fb.textContent=oi===correct?'✓ Correct!':'✗ Correct: '+quizData[qi].opts[correct];
+  if(oi===correct)speak(quizData[qi].opts[correct]);
+  updateProgress();
+}
+function showScore(){
+  const c=quizAnswers.filter(a=>a===true).length;
+  const box=document.getElementById('score-box');box.classList.add('show');
+  document.getElementById('score-num').textContent=c+'/5';
+  const msgs=['Keep practising!','Good start!','Well done!','Almost perfect!','Perfect! Ready to ride any bus! 🚌'];
+  document.getElementById('score-msg').textContent=msgs[c]||msgs[4];
+  box.scrollIntoView({behavior:'smooth',block:'center'});setProgress(100);
+}
+function resetQuiz(){
+  quizAnswers.fill(null);document.getElementById('score-box').classList.remove('show');
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  document.querySelectorAll('.quiz-feedback').forEach(f=>f.textContent='');
+}
+function updateProgress(){const a=quizAnswers.filter(a=>a!==null).length;setProgress(Math.round(a/quizData.length*100));}
+function setProgress(p){document.getElementById('progbar').style.width=p+'%';document.getElementById('progpct').textContent=p+'%';}
+
+// ── TIMER ──
+let totalSecs=3600,timerInterval=null,timerRunning=false;
+function toggleTimer(){
+  const btn=document.getElementById('tbtn');
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;btn.textContent='▶ Resume';}
+  else{
+    timerInterval=setInterval(()=>{
+      if(totalSecs<=0){clearInterval(timerInterval);return;}
+      totalSecs--;
+      const m=Math.floor(totalSecs/60),s=totalSecs%60;
+      document.getElementById('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      const steps=document.querySelectorAll('.tstep');
+      const mLeft=Math.floor(totalSecs/60);
+      const thr=[55,45,35,25,15,5,0];let ai=0;
+      for(let i=0;i<thr.length;i++){if(mLeft<=60&&mLeft>thr[i])ai=i;}
+      steps.forEach((s,i)=>{s.classList.remove('active','done');if(i===ai)s.classList.add('active');else if(i<ai)s.classList.add('done');});
+    },1000);
+    timerRunning=true;btn.textContent='⏸ Pause';
+  }
+}
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const ids=['warmup','vocab','grammar','listening','dialogue','activity','check'];
+  document.querySelectorAll('.tstep').forEach((s,i)=>{s.classList.remove('active');if(ids[i]===id)s.classList.add('active');});
+}
+</script>
+</body>
+</html>

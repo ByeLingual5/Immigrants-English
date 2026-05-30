@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 04 — Emergency Situations</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4F0;--card:#fff;--accent:#C0392B;--accent2:#1A5276;--accent3:#1E8449;
+  --text:#1A1A1A;--text2:#555;--text3:#999;--border:#E0DDD8;
+  --shadow:0 2px 14px rgba(0,0,0,0.07);--radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+
+.course-header{background:linear-gradient(135deg,#922B21 0%,#C0392B 100%);color:#fff;padding:28px 40px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.course-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
+.course-title{font-family:'Merriweather',serif;font-size:24px;line-height:1.25;margin-top:4px;}
+.badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap;}
+
+.timer-bar{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-wrap:wrap;}
+.tstep{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text3);background:var(--bg);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tstep.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tstep.done{background:#FDECEA;color:#922B21;border-color:#F1948A;}
+.timer-steps{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
+.timer-clock{font-family:'Merriweather',serif;font-size:22px;color:var(--accent);min-width:58px;text-align:right;cursor:pointer;user-select:none;}
+.timer-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .15s;}
+.timer-btn:hover{background:#922B21;}
+
+.main{max-width:860px;margin:0 auto;padding:32px 24px 60px;}
+.lesson-progress{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.prog-label{font-size:13px;font-weight:600;color:var(--text2);}
+.prog-bar-wrap{flex:1;min-width:120px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;background:var(--accent);border-radius:4px;width:0%;transition:width .5s ease;}
+.prog-pct{font-size:13px;font-weight:700;color:var(--accent);min-width:36px;}
+
+.section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;border:1px solid var(--border);}
+.section:nth-child(1){animation:fadeUp .35s ease both;}
+.section:nth-child(2){animation:fadeUp .35s .05s ease both;}
+.section:nth-child(3){animation:fadeUp .35s .10s ease both;}
+.section:nth-child(4){animation:fadeUp .35s .15s ease both;}
+.section:nth-child(5){animation:fadeUp .35s .20s ease both;}
+.section:nth-child(6){animation:fadeUp .35s .25s ease both;}
+.section:nth-child(7){animation:fadeUp .35s .30s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section-head{display:flex;align-items:center;gap:14px;padding:18px 24px 16px;border-bottom:1px solid var(--border);}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-meta{flex:1;}
+.section-name{font-size:17px;font-weight:700;color:var(--text);}
+.section-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.section-time{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.section-body{padding:22px 24px;}
+
+/* ALERT BOX */
+.alert-box{background:#FDECEA;border:2px solid #F1948A;border-radius:12px;padding:16px 20px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-start;}
+.alert-icon{font-size:28px;flex-shrink:0;}
+.alert-text{font-size:15px;color:#7B241C;line-height:1.7;}
+.alert-text strong{color:#C0392B;}
+
+/* SERVICE CARDS */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:20px;}
+.service-card{border-radius:12px;padding:18px 16px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12);}
+.service-icon{font-size:36px;margin-bottom:8px;}
+.service-num{font-family:'Merriweather',serif;font-size:22px;font-weight:700;margin-bottom:4px;}
+.service-en{font-size:15px;font-weight:700;}
+.service-ru{font-size:12px;opacity:.8;margin-top:2px;}
+.service-say{font-size:12px;font-style:italic;margin-top:6px;opacity:.75;}
+
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px;}
+.vocab-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:11px;transition:box-shadow .15s;}
+.vocab-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.09);}
+.vocab-play{width:34px;height:34px;background:#FDECEA;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;color:var(--accent);transition:background .15s;}
+.vocab-play:hover{background:var(--accent);color:#fff;}
+.vocab-en{font-size:15px;font-weight:600;color:var(--text);}
+.vocab-ru{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* GRAMMAR */
+.gram-box{background:#FDECEA;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:14px;}
+.gram-rule{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:10px;}
+.gram-examples{display:flex;flex-direction:column;gap:8px;}
+.gram-ex{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.gram-en{font-size:15px;font-weight:600;color:var(--text);}
+.gram-ru{font-size:13px;color:var(--text3);}
+.gram-play{background:none;border:none;cursor:pointer;font-size:14px;color:var(--accent);padding:0 4px;}
+
+.ex-input{border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s;}
+.ex-input:focus{border-color:var(--accent);}
+.ex-input.correct{border-color:#27AE60;background:#EAF9EE;}
+.ex-input.wrong{border-color:#E74C3C;background:#FDECEA;}
+
+/* CALL SIMULATOR */
+.call-sim{background:var(--bg);border:2px solid var(--accent);border-radius:14px;overflow:hidden;margin-bottom:16px;}
+.call-header{background:var(--accent);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px;}
+.call-header-icon{font-size:20px;}
+.call-header-text{font-size:14px;font-weight:700;}
+.call-screen{background:#1A1A1A;padding:20px;min-height:120px;}
+.call-bubble{background:#2C2C2C;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px;color:#E8E8E8;line-height:1.6;}
+.call-bubble.dispatcher{background:#1A3A5C;border-left:3px solid #5DADE2;}
+.call-bubble.caller{background:#3A1A1A;border-left:3px solid #E74C3C;}
+.call-bubble .label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin-bottom:4px;}
+.call-controls{padding:14px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.call-btn{padding:8px 16px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;}
+.call-btn.primary{background:var(--accent);color:#fff;}
+.call-btn.primary:hover{background:#922B21;}
+.call-btn.secondary{background:#fff;color:var(--text2);border:1px solid var(--border);}
+.call-btn.secondary:hover{border-color:var(--accent);color:var(--accent);}
+.call-btn.green{background:#1E8449;color:#fff;}
+.call-btn.green:hover{background:#155D38;}
+.call-step{font-size:13px;color:var(--text3);margin-left:auto;}
+
+/* SCENARIO CARDS */
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px;}
+.scenario-card{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;text-align:center;}
+.scenario-card:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.1);}
+.scenario-card.selected{border-color:var(--accent);background:#FDECEA;}
+.scenario-emoji{font-size:30px;margin-bottom:6px;}
+.scenario-title{font-size:13px;font-weight:700;color:var(--text);}
+.scenario-desc{font-size:12px;color:var(--text3);margin-top:3px;line-height:1.5;}
+
+/* AUDIO */
+.audio-player{background:#EAF0FB;border:1px solid #C5D9F2;border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.audio-title{font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.audio-script{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:12px;display:none;}
+.audio-script.show{display:block;}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.play-btn{width:44px;height:44px;background:var(--accent2);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;flex-shrink:0;transition:background .15s;}
+.play-btn:hover{background:#154360;}.play-btn.playing{background:var(--accent);}
+.speed-btns{display:flex;gap:4px;margin-left:auto;}
+.speed-btn{background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text2);transition:all .15s;}
+.speed-btn.active{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+
+.lq-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.lq-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.lq-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.lq-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s;}
+.lq-opt:hover{border-color:var(--accent);color:var(--accent);}
+.lq-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.lq-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+
+/* DIALOGUE */
+.dialogue-box{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.msg{display:flex;gap:12px;align-items:flex-start;}
+.msg.right{flex-direction:row-reverse;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg);border:1px solid var(--border);}
+.msg-name{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:3px;}
+.msg.right .msg-name{text-align:right;color:rgba(255,255,255,.7);}
+.msg-bubble{max-width:78%;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;}
+.msg .msg-bubble{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px 12px 12px 12px;}
+.msg.right .msg-bubble{background:var(--accent2);color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-play-btn{background:none;border:none;cursor:pointer;font-size:15px;margin-left:6px;color:var(--accent);transition:transform .1s;}
+.msg.right .msg-play-btn{color:rgba(255,255,255,.8);}
+.msg-play-btn:hover{transform:scale(1.2);}
+
+/* MATCH GAME */
+.match-game{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;}
+.match-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-item{background:#fff;border:2px solid var(--border);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;transition:all .15s;text-align:center;}
+.match-item:hover{border-color:var(--accent);}
+.match-item.selected{border-color:var(--accent);background:#FDECEA;}
+.match-item.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.match-item.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+
+/* QUIZ */
+.quiz-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.quiz-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;gap:10px;}
+.quiz-num{font-size:12px;font-weight:700;color:var(--text3);min-width:20px;}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.quiz-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s;}
+.quiz-opt:hover{border-color:var(--accent);}
+.quiz-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.quiz-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.quiz-feedback{font-size:13px;margin-top:8px;font-weight:600;}
+.quiz-feedback.ok{color:#27AE60;}.quiz-feedback.bad{color:#E74C3C;}
+.score-box{display:none;text-align:center;padding:24px;background:#FDECEA;border-radius:12px;margin-top:16px;border:2px solid #F1948A;}
+.score-box.show{display:block;}
+.score-num{font-family:'Merriweather',serif;font-size:48px;color:var(--accent);}
+.score-label{font-size:15px;color:var(--text2);margin-top:4px;}
+.score-msg{font-size:14px;color:var(--text3);margin-top:8px;}
+.btn-primary{background:var(--accent);border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;color:#fff;transition:background .15s;}
+.btn-primary:hover{background:#922B21;}
+.btn-secondary{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text2);transition:all .15s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:12px;transition:background .15s;}
+.check-btn:hover{background:#922B21;}
+@media(max-width:600px){.course-header{padding:20px;}.course-title{font-size:20px;}.timer-bar{padding:10px 14px;}.main{padding:18px 12px 50px;}.section-head,.section-body{padding:14px 16px;}.services-grid{grid-template-columns:repeat(2,1fr);}.match-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="course-header">
+  <div>
+    <div class="course-label">English for Immigrants · Lesson 04 of 16</div>
+    <h1 class="course-title">Emergency Situations 🚨</h1>
+  </div>
+  <div class="header-badges">
+    <span class="badge">⏱ 60 minutes</span>
+    <span class="badge">📘 Level A0</span>
+    <span class="badge">🚒 911 · 112 · First Aid English</span>
+  </div>
+</header>
+
+<div class="timer-bar">
+  <div class="timer-steps">
+    <div class="tstep active" onclick="goTo('warmup')">🌅 Warm-up <span style="opacity:.7">5'</span></div>
+    <div class="tstep" onclick="goTo('vocab')">📖 Vocab <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('grammar')">📐 Grammar <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('listening')">🎧 Listening <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('dialogue')">💬 Dialogue <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('activity')">✍️ Practice <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('check')">✅ Check <span style="opacity:.7">5'</span></div>
+  </div>
+  <div class="timer-clock" id="clock" onclick="toggleTimer()">60:00</div>
+  <button class="timer-btn" onclick="toggleTimer()" id="tbtn">▶ Start</button>
+</div>
+
+<main class="main">
+  <div class="lesson-progress">
+    <span class="prog-label">Lesson progress</span>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="progbar"></div></div>
+    <span class="prog-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- WARM-UP -->
+  <section class="section" id="warmup">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDECEA;">🌅</div>
+      <div class="section-meta">
+        <div class="section-name">Warm-up — Разминка</div>
+        <div class="section-sub">Почему этот урок — самый важный</div>
+      </div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="alert-box">
+        <div class="alert-icon">🚨</div>
+        <div class="alert-text">
+          <strong>Урок 04 — Экстренные ситуации.</strong><br>
+          Это, возможно, самый важный урок всего курса. В критический момент у вас не будет времени думать — слова должны выходить автоматически. Мы будем отрабатывать их до автоматизма. 
+          <br><br>Важно: <strong>112</strong> — международный номер экстренной службы, работает в большинстве стран. <strong>911</strong> — США и Канада.
+        </div>
+      </div>
+      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;">Быстрый вопрос из прошлого урока — что такое "half past three"?</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="warmup-opts">
+        <button class="lq-opt" onclick="warmupAns(this,false)">3:15</button>
+        <button class="lq-opt" onclick="warmupAns(this,true)">3:30</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">3:45</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">4:30</button>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-top:10px;min-height:20px;" id="warmup-fb"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDECEA;">📖</div>
+      <div class="section-meta">
+        <div class="section-name">Vocabulary — Экстренные службы и слова</div>
+        <div class="section-sub">Нажмите 🔊 чтобы услышать · Учите наизусть!</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">🚒 Экстренные службы</p>
+      <div class="services-grid" id="services-grid"></div>
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 12px;">📖 Ключевые слова — нажмите чтобы услышать</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="playAllVocab()">🔊 Play all words</button>
+        <button class="btn-secondary" onclick="playAllSlow()">🐢 Slow playback</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="section" id="grammar">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDECEA;">📐</div>
+      <div class="section-meta">
+        <div class="section-name">Grammar — Повелительное наклонение</div>
+        <div class="section-sub">Команды и срочные просьбы · Call! Help! Stop!</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="gram-box">
+        <div class="gram-rule">Imperative — Повелительное наклонение</div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:12px;">💡 В английском команды очень просты: просто используйте глагол без подлежащего. <em>Call 911! / Help me! / Stop!</em></p>
+        <div class="gram-examples" id="gram-examples"></div>
+      </div>
+      <div class="gram-box" style="background:#EAF0FB;border-color:#1A5276;margin-top:0;">
+        <div class="gram-rule" style="color:#1A5276;">Как описать ситуацию диспетчеру</div>
+        <div class="gram-examples" id="gram-desc"></div>
+      </div>
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin:16px 0 10px;text-transform:uppercase;letter-spacing:.05em;">Упражнение — составьте фразу</p>
+      <div id="gram-ex" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <button class="check-btn" onclick="checkGrammar()">Проверить ✓</button>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="section" id="listening">
+    <div class="section-head">
+      <div class="section-icon" style="background:#EAF0FB;">🎧</div>
+      <div class="section-meta">
+        <div class="section-name">Listening — Аудирование</div>
+        <div class="section-sub">Звонок в экстренную службу · Инструкции диспетчера</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="audio-player">
+        <div class="audio-title">🎙 Track 1 — Fire emergency call</div>
+        <div class="audio-script" id="script1">
+          <strong>Dispatcher:</strong> Emergency services, what's your emergency?<br>
+          <strong>Caller:</strong> There's a fire in my building! Please send help!<br>
+          <strong>Dispatcher:</strong> What is your address?<br>
+          <strong>Caller:</strong> 45 Oak Street, apartment 3B.<br>
+          <strong>Dispatcher:</strong> Is everyone out of the building?<br>
+          <strong>Caller:</strong> No! There's an elderly woman on the second floor!<br>
+          <strong>Dispatcher:</strong> Stay calm. We are sending the fire brigade now. Do not go back inside. Wait outside and guide the firefighters.<br>
+          <strong>Caller:</strong> Okay, thank you!
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playTrack('t1')">▶</button>
+          <span id="lbl1" style="font-size:13px;color:var(--accent2);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script1')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs1"></div>
+
+      <div class="audio-player" style="margin-top:14px;">
+        <div class="audio-title">🎙 Track 2 — Medical emergency</div>
+        <div class="audio-script" id="script2">
+          <strong>Dispatcher:</strong> Emergency, which service do you need?<br>
+          <strong>Caller:</strong> Ambulance please! My husband has chest pain and he can't breathe!<br>
+          <strong>Dispatcher:</strong> I'm sending an ambulance right away. What is your address?<br>
+          <strong>Caller:</strong> 12 River Road, second floor.<br>
+          <strong>Dispatcher:</strong> Is he conscious? Can he speak?<br>
+          <strong>Caller:</strong> Yes, but he's very pale and sweating.<br>
+          <strong>Dispatcher:</strong> Keep him still and calm. Unlock the front door. The ambulance will arrive in five minutes.<br>
+          <strong>Caller:</strong> Please hurry!
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play2" onclick="playTrack('t2')">▶</button>
+          <span id="lbl2" style="font-size:13px;color:var(--accent2);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script2')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs2"></div>
+    </div>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section class="section" id="dialogue">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDF0F8;">💬</div>
+      <div class="section-meta">
+        <div class="section-name">Dialogue — Звонок в экстренную службу</div>
+        <div class="section-sub">Читайте вслух · Учите роль наизусть</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="dialogue-box" id="dialogue-box"></div>
+      <div style="background:#FDECEA;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;">
+        <div style="font-size:13px;font-weight:700;color:#922B21;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;">🎭 Ролевая игра — Потренируйтесь!</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;">
+          Сыграйте роль звонящего. Учитель — диспетчер. Попробуйте три сценария: <strong>пожар</strong>, <strong>медицинская помощь</strong>, <strong>ограбление</strong>. Используйте разные адреса!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="section" id="activity">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5F5F0;">✍️</div>
+      <div class="section-meta">
+        <div class="section-name">Practice — Практика</div>
+        <div class="section-sub">Симулятор звонка · Сопоставление · Сценарии</div>
+      </div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Call Simulator -->
+      <div class="call-sim">
+        <div class="call-header">
+          <div class="call-header-icon">📱</div>
+          <div class="call-header-text">Emergency Call Simulator — Симулятор экстренного звонка</div>
+        </div>
+        <div class="call-screen" id="call-screen">
+          <div class="call-bubble dispatcher">
+            <div class="label">📞 Dispatcher</div>
+            Emergency services, what is your emergency?
+          </div>
+        </div>
+        <div class="call-controls">
+          <div id="call-options" style="display:flex;flex-wrap:wrap;gap:8px;flex:1;"></div>
+          <div class="call-step" id="call-step">Step 1 of 5</div>
+        </div>
+      </div>
+
+      <!-- Match game -->
+      <div class="match-game">
+        <div class="match-title">🔗 Match the situation to the service</div>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:12px;">Нажмите ситуацию слева, затем службу справа.</p>
+        <div class="match-grid">
+          <div class="match-col" id="match-left"></div>
+          <div class="match-col" id="match-right"></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin-top:12px;min-height:20px;" id="match-fb"></div>
+        <button class="btn-secondary" style="margin-top:8px;" onclick="resetMatch()">Reset →</button>
+      </div>
+
+      <!-- Scenario selection & practice -->
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;">🎬 Choose a scenario — practice your call</div>
+        <div class="scenario-grid" id="scenario-grid"></div>
+        <div id="scenario-script" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="section" id="check">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDECEA;">✅</div>
+      <div class="section-meta">
+        <div class="section-name">Check — Проверка понимания</div>
+        <div class="section-sub">5 вопросов · Без подсказок!</div>
+      </div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:15px;color:var(--text2);margin-bottom:18px;line-height:1.7;">Ответьте на вопросы. В реальной ситуации не будет времени думать — нужно знать сразу!</p>
+      <div id="quiz-items"></div>
+      <div class="score-box" id="score-box">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-label">Lesson 04 complete! 🚨</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="check-btn" onclick="showScore()">Завершить урок ✓</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Попробовать снова</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ── SPEECH ──
+let speechRate=0.75;
+function speak(text,btn){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=speechRate;
+  if(btn){btn.style.opacity='.5';u.onend=()=>btn.style.opacity='1';}
+  window.speechSynthesis.speak(u);
+}
+function setSpeed(s,btn){speechRate=s;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+
+// ── DATA ──
+const services=[
+  {icon:'🚒',num:'112 / 911',en:'Fire Brigade',ru:'Пожарные',color:'#E74C3C',bg:'#FDECEA',say:'Fire! Call the fire brigade!'},
+  {icon:'🚑',num:'112 / 911',en:'Ambulance',ru:'Скорая помощь',color:'#1E8449',bg:'#EAF7F1',say:'I need an ambulance!'},
+  {icon:'👮',num:'112 / 911',en:'Police',ru:'Полиция',color:'#1A5276',bg:'#EAF0FB',say:'I need the police!'},
+  {icon:'🆘',num:'112',en:'Emergency',ru:'Экстренная служба',color:'#8E44AD',bg:'#F5EFF8',say:'This is an emergency!'},
+];
+const vocabData=[
+  {en:'Help!',ru:'Помогите!'},
+  {en:'Fire!',ru:'Пожар!'},
+  {en:'Thief!',ru:'Вор!'},
+  {en:'Accident',ru:'Авария / несчастный случай'},
+  {en:'Injured',ru:'Пострадавший / раненый'},
+  {en:'Unconscious',ru:'Без сознания'},
+  {en:'Pain',ru:'Боль'},
+  {en:'Bleeding',ru:'Кровотечение'},
+  {en:'Address',ru:'Адрес'},
+  {en:'Floor / apartment',ru:'Этаж / квартира'},
+  {en:'Building',ru:'Здание'},
+  {en:'Chest pain',ru:'Боль в груди'},
+  {en:'Can\'t breathe',ru:'Не могу дышать'},
+  {en:'Stay calm',ru:'Сохраняйте спокойствие'},
+  {en:'Send help',ru:'Пришлите помощь'},
+  {en:'Hurry!',ru:'Поторопитесь!'},
+];
+const gramImperative=[
+  {en:'Call 911!',ru:'Позвоните в 911!',note:'Call + number'},
+  {en:'Help me, please!',ru:'Помогите мне, пожалуйста!',note:'Help + pronoun'},
+  {en:'Send an ambulance!',ru:'Пришлите скорую!',note:'Send + noun'},
+  {en:'Don\'t panic!',ru:'Не паникуйте!',note:'Don\'t + verb'},
+  {en:'Come quickly!',ru:'Приходите быстро!',note:'Come + adverb'},
+];
+const gramDesc=[
+  {en:'There is a fire in my building.',ru:'В моём здании пожар.',note:'There is + noun'},
+  {en:'My address is 45 Oak Street.',ru:'Мой адрес — улица Оук, 45.',note:'My address is...'},
+  {en:'He is unconscious.',ru:'Он без сознания.',note:'He/She is + adjective'},
+  {en:'I need an ambulance.',ru:'Мне нужна скорая.',note:'I need + noun'},
+  {en:'There are two people injured.',ru:'Двое пострадавших.',note:'There are + number + noun'},
+];
+const gramExercises=[
+  {prompt:'___ an ambulance! (Send)',answer:'Send',hint:'Start with capital S'},
+  {prompt:'My ___ is 12 River Road. (address)',answer:'address',hint:'My ____ is...'},
+  {prompt:'There ___ a fire! (is)',answer:'is',hint:'There ___'},
+  {prompt:'He is ___. (unconscious)',answer:'unconscious',hint:'Un-con-scious'},
+  {prompt:'___ panic! (Don\'t)',answer:"Don't",hint:"Don't / do not"},
+];
+const listenQs1=[
+  {q:"What is the emergency? (Track 1)",opts:['Medical','Fire','Robbery','Flood'],correct:1},
+  {q:"What is the address? (Track 1)",opts:['54 Oak St','45 Oak St apt 3A','45 Oak St apt 3B','Oak Road 45'],correct:2},
+];
+const listenQs2=[
+  {q:"What are the symptoms? (Track 2)",opts:['Bleeding','Chest pain, can\'t breathe','Broken leg','Fever'],correct:1},
+  {q:"What should the caller do with the door? (Track 2)",opts:['Lock it','Leave it open','Unlock it','Don\'t touch it'],correct:2},
+];
+const dialogueData=[
+  {side:'right',avatar:'📞',name:'Dispatcher',text:'Emergency services, what is your emergency?'},
+  {side:'left',avatar:'😨',name:'You (caller)',text:'Help! There was a car accident on Main Street!'},
+  {side:'right',avatar:'📞',name:'Dispatcher',text:'How many people are injured?'},
+  {side:'left',avatar:'😨',name:'You',text:'Two people. One is unconscious and bleeding.'},
+  {side:'right',avatar:'📞',name:'Dispatcher',text:'What is the exact address?'},
+  {side:'left',avatar:'😨',name:'You',text:'Main Street, near the supermarket, number 78.'},
+  {side:'right',avatar:'📞',name:'Dispatcher',text:'We are sending police and ambulance now. Stay on the line and don\'t move the injured persons.'},
+  {side:'left',avatar:'😨',name:'You',text:'Okay, I\'ll stay. Please hurry!'},
+];
+
+// call simulator steps
+const callSteps=[
+  {dispatcher:'Emergency services, what is your emergency?',
+   options:['There\'s a fire!','I need an ambulance!','There was an accident!'],
+   next:1},
+  {dispatcher:'What is your address?',
+   options:['45 Oak Street, apartment 2A','12 Main Road, third floor','78 River Lane'],
+   next:2},
+  {dispatcher:'How many people need help?',
+   options:['One person — unconscious','Two people — injured','My child is sick'],
+   next:3},
+  {dispatcher:'We are sending help now. Stay calm and stay on the line.',
+   options:['Thank you, please hurry!','How long will it take?','Should I go outside?'],
+   next:4},
+  {dispatcher:'Help is on the way. The ambulance will arrive in 5 minutes. Keep the person calm and do not move them.',
+   options:['Okay, I understand. Thank you!'],
+   next:-1},
+];
+const matchPairs=[
+  {situation:'🔥 Smoke and flames in the kitchen',service:'Fire Brigade'},
+  {situation:'💔 Chest pain, difficulty breathing',service:'Ambulance'},
+  {situation:'🔫 Someone broke into my house',service:'Police'},
+  {situation:'🚗 Car accident, people injured',service:'Police & Ambulance'},
+];
+const scenarios=[
+  {emoji:'🔥',title:'House Fire',desc:'Fire in kitchen, 3rd floor',
+   script:'You: Help! There\'s a fire on the third floor!\nDispatcher: What is your address?\nYou: [your address], third floor.\nDispatcher: Is everyone out?\nYou: No, there are children inside!\nDispatcher: Stay outside. We are coming now.'},
+  {emoji:'🤕',title:'Medical Emergency',desc:'Someone fainted at home',
+   script:'You: I need an ambulance! My neighbour fainted!\nDispatcher: What is the address?\nYou: [your address].\nDispatcher: Is she conscious?\nYou: No, she is unconscious.\nDispatcher: We are on our way. Lay her on her back.'},
+  {emoji:'🚗',title:'Car Accident',desc:'Accident on the street',
+   script:'You: There was a car accident!\nDispatcher: Where exactly?\nYou: On [street name], near the park.\nDispatcher: Are there injuries?\nYou: Yes, two people are injured.\nDispatcher: Don\'t move them. Help is coming.'},
+  {emoji:'🔒',title:'Robbery',desc:'Someone is breaking in',
+   script:'You: Help! Someone is trying to break into my apartment!\nDispatcher: What is your address?\nYou: [your address].\nDispatcher: Lock yourself in a room and stay quiet.\nYou: Okay, hurry please!\nDispatcher: Police are on their way.'},
+];
+
+// ── RENDER SERVICES ──
+const sg=document.getElementById('services-grid');
+services.forEach(s=>{
+  const d=document.createElement('div');
+  d.className='service-card';
+  d.style.background=s.bg;d.style.borderColor=s.color;
+  d.onclick=()=>speak(s.say);
+  d.innerHTML=`<div class="service-icon">${s.icon}</div>
+    <div class="service-num" style="color:${s.color}">${s.num}</div>
+    <div class="service-en" style="color:${s.color}">${s.en}</div>
+    <div class="service-ru" style="color:${s.color}">${s.ru}</div>
+    <div class="service-say">"${s.say}"</div>`;
+  sg.appendChild(d);
+});
+
+// ── RENDER VOCAB ──
+const vg=document.getElementById('vocab-grid');
+vocabData.forEach(w=>{
+  const d=document.createElement('div');d.className='vocab-card';
+  d.innerHTML=`<button class="vocab-play" onclick="speak('${w.en.replace(/'/g,"\\'")}',this)">🔊</button>
+    <div><div class="vocab-en">${w.en}</div><div class="vocab-ru">${w.ru}</div></div>`;
+  vg.appendChild(d);
+});
+function playAllVocab(){let i=0;function n(){if(i>=vocabData.length)return;speak(vocabData[i].en);i++;setTimeout(n,1800);}n();}
+function playAllSlow(){let i=0;const prev=speechRate;speechRate=0.6;function n(){if(i>=vocabData.length){speechRate=prev;return;}speak(vocabData[i].en);i++;setTimeout(n,2200);}n();}
+
+// ── GRAMMAR ──
+const ge=document.getElementById('gram-examples');
+gramImperative.forEach(e=>{
+  ge.innerHTML+=`<div class="gram-ex"><button class="gram-play" onclick="speak('${e.en.replace(/'/g,"\\'")}')">🔊</button>
+    <span class="gram-en">${e.en}</span><span class="gram-ru">${e.ru}</span>
+    <span style="font-size:11px;background:#FDECEA;color:var(--accent);padding:1px 7px;border-radius:6px;font-weight:700;">${e.note}</span></div>`;
+});
+const gd=document.getElementById('gram-desc');
+gramDesc.forEach(e=>{
+  gd.innerHTML+=`<div class="gram-ex"><button class="gram-play" onclick="speak('${e.en.replace(/'/g,"\\'")}')">🔊</button>
+    <span class="gram-en">${e.en}</span><span class="gram-ru">${e.ru}</span>
+    <span style="font-size:11px;background:#EAF0FB;color:#1A5276;padding:1px 7px;border-radius:6px;font-weight:700;">${e.note}</span></div>`;
+});
+const gex=document.getElementById('gram-ex');
+gramExercises.forEach((ex,i)=>{
+  const parts=ex.prompt.split('___');
+  gex.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="font-size:15px;color:var(--text);">${parts[0]}</span>
+    <input class="ex-input" id="gi${i}" placeholder="${ex.hint}" data-answer="${ex.answer}" style="width:160px;" onkeydown="if(event.key==='Enter')checkGrammar()">
+    <span style="font-size:15px;color:var(--text);">${parts[1]||''}</span>
+    <button style="background:none;border:none;cursor:pointer;font-size:15px;color:var(--accent);" onclick="speak('${ex.prompt.replace('___',ex.answer).replace(/'/g,"\\'")}')">🔊</button>
+  </div>`;
+});
+function checkGrammar(){
+  gramExercises.forEach((ex,i)=>{
+    const inp=document.getElementById('gi'+i);if(!inp)return;
+    inp.classList.remove('correct','wrong');
+    const val=inp.value.trim();
+    if(val.toLowerCase()===ex.answer.toLowerCase())inp.classList.add('correct');
+    else if(val)inp.classList.add('wrong');
+  });
+}
+
+// ── AUDIO ──
+const tracks={
+  t1:`Emergency services, what's your emergency? There's a fire in my building! Please send help! What is your address? 45 Oak Street, apartment 3B. Is everyone out of the building? No! There's an elderly woman on the second floor! Stay calm. We are sending the fire brigade now. Do not go back inside. Wait outside and guide the firefighters. Okay, thank you!`,
+  t2:`Emergency, which service do you need? Ambulance please! My husband has chest pain and he can't breathe! I'm sending an ambulance right away. What is your address? 12 River Road, second floor. Is he conscious? Can he speak? Yes, but he's very pale and sweating. Keep him still and calm. Unlock the front door. The ambulance will arrive in five minutes. Please hurry!`
+};
+function playTrack(id){
+  const n=id==='t1'?1:2;
+  const btn=document.getElementById('play'+n),lbl=document.getElementById('lbl'+n);
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.classList.remove('playing');btn.textContent='▶';lbl.textContent='Нажмите ▶ чтобы прослушать';return;}
+  btn.textContent='⏸';btn.classList.add('playing');lbl.textContent='Playing...';
+  const u=new SpeechSynthesisUtterance(tracks[id]);u.lang='en-US';u.rate=speechRate;
+  u.onend=()=>{btn.textContent='▶';btn.classList.remove('playing');lbl.textContent='Прослушано ✓';};
+  window.speechSynthesis.speak(u);
+}
+function toggleScript(id){document.getElementById(id).classList.toggle('show');}
+function renderLQs(data,cid){
+  const c=document.getElementById(cid);
+  data.forEach((lq,qi)=>{
+    const d=document.createElement('div');d.className='lq-item';
+    d.innerHTML=`<div class="lq-text">${qi+1}. ${lq.q}</div>
+      <div class="lq-opts">${lq.opts.map((o,oi)=>`<button class="lq-opt" onclick="answerLQ(this,${oi},${lq.correct})">${o}</button>`).join('')}</div>`;
+    c.appendChild(d);
+  });
+}
+renderLQs(listenQs1,'lqs1');renderLQs(listenQs2,'lqs2');
+function answerLQ(btn,oi,correct){
+  btn.closest('.lq-opts').querySelectorAll('.lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi===correct)speak(btn.textContent);
+}
+
+// ── DIALOGUE ──
+const db=document.getElementById('dialogue-box');
+dialogueData.forEach(msg=>{
+  db.innerHTML+=`<div class="msg ${msg.side==='right'?'right':''}">
+    <div class="msg-avatar">${msg.avatar}</div>
+    <div><div class="msg-name">${msg.name}</div>
+    <div class="msg-bubble">${msg.text}<button class="msg-play-btn" onclick="speak('${msg.text.replace(/'/g,"\\'")}')">🔊</button></div></div></div>`;
+});
+
+// ── CALL SIMULATOR ──
+let callIdx=0;
+function renderCallOptions(){
+  const step=callSteps[callIdx];
+  const opts=document.getElementById('call-options');
+  document.getElementById('call-step').textContent=`Step ${callIdx+1} of ${callSteps.length}`;
+  opts.innerHTML=step.options.map((o,i)=>
+    `<button class="call-btn primary" onclick="selectCallOption('${o.replace(/'/g,"\\'")}',${step.next})">${o}</button>`
+  ).join('');
+}
+function selectCallOption(text,next){
+  const screen=document.getElementById('call-screen');
+  screen.innerHTML+=`<div class="call-bubble caller"><div class="label">👤 You</div>${text}</div>`;
+  speak(text);
+  if(next>=0&&next<callSteps.length){
+    callIdx=next;
+    setTimeout(()=>{
+      const d=callSteps[callIdx];
+      screen.innerHTML+=`<div class="call-bubble dispatcher"><div class="label">📞 Dispatcher</div>${d.dispatcher}</div>`;
+      speak(d.dispatcher);
+      screen.scrollTop=screen.scrollHeight;
+      renderCallOptions();
+    },1200);
+  } else {
+    document.getElementById('call-options').innerHTML=`<button class="call-btn green" onclick="resetCall()">🔄 Try again</button>
+      <span style="font-size:13px;color:#1E8449;font-weight:600;margin-left:8px;">✓ Great job! You completed the call!</span>`;
+    document.getElementById('call-step').textContent='Complete! ✓';
+    speak('Great job. You completed the emergency call.');
+  }
+  screen.scrollTop=screen.scrollHeight;
+}
+function resetCall(){
+  callIdx=0;
+  document.getElementById('call-screen').innerHTML=`<div class="call-bubble dispatcher"><div class="label">📞 Dispatcher</div>Emergency services, what is your emergency?</div>`;
+  renderCallOptions();
+}
+renderCallOptions();
+
+// ── MATCH GAME ──
+const matchLeft=document.getElementById('match-left');
+const matchRight=document.getElementById('match-right');
+let selectedLeft=null;
+const rightItems=[...matchPairs].sort(()=>Math.random()-.5);
+matchPairs.forEach((p,i)=>{
+  const l=document.createElement('div');l.className='match-item';l.textContent=p.situation;l.dataset.idx=i;
+  l.onclick=()=>{
+    document.querySelectorAll('#match-left .match-item').forEach(x=>x.classList.remove('selected'));
+    l.classList.add('selected');selectedLeft=i;
+  };
+  matchLeft.appendChild(l);
+});
+rightItems.forEach(p=>{
+  const r=document.createElement('div');r.className='match-item';r.textContent=p.service;
+  r.onclick=()=>{
+    if(selectedLeft===null)return;
+    const correctService=matchPairs[selectedLeft].service;
+    const fb=document.getElementById('match-fb');
+    if(p.textContent===correctService){
+      r.classList.add('correct');
+      document.querySelectorAll('#match-left .match-item.selected').forEach(x=>x.classList.add('correct'));
+      fb.style.color='#27AE60';fb.textContent='✓ Correct! '+correctService;
+      speak('Correct! '+correctService);
+    } else {
+      r.classList.add('wrong');fb.style.color='#E74C3C';fb.textContent='✗ Try again!';
+      setTimeout(()=>r.classList.remove('wrong'),800);
+    }
+    document.querySelectorAll('#match-left .match-item').forEach(x=>x.classList.remove('selected'));
+    selectedLeft=null;
+  };
+  matchRight.appendChild(r);
+});
+function resetMatch(){
+  document.querySelectorAll('.match-item').forEach(x=>{x.classList.remove('correct','wrong','selected');});
+  document.getElementById('match-fb').textContent='';selectedLeft=null;
+}
+
+// ── SCENARIOS ──
+const scGrid=document.getElementById('scenario-grid');
+scenarios.forEach((sc,i)=>{
+  const d=document.createElement('div');d.className='scenario-card';
+  d.innerHTML=`<div class="scenario-emoji">${sc.emoji}</div><div class="scenario-title">${sc.title}</div><div class="scenario-desc">${sc.desc}</div>`;
+  d.onclick=()=>{
+    document.querySelectorAll('.scenario-card').forEach(x=>x.classList.remove('selected'));
+    d.classList.add('selected');
+    const ss=document.getElementById('scenario-script');
+    ss.style.display='block';
+    ss.innerHTML=`<div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">${sc.emoji} ${sc.title} — Practice Script</div>
+      <pre style="font-size:14px;line-height:2;white-space:pre-wrap;color:var(--text);font-family:'Inter',sans-serif;">${sc.script}</pre>
+      <button class="btn-primary" style="margin-top:12px;" onclick="speak('${sc.script.replace(/\n/g,' ').replace(/\[your address\]/g,'my address').replace(/'/g,"\\'")}')">🔊 Hear the full script</button>`;
+  };
+  scGrid.appendChild(d);
+});
+
+// ── WARMUP ──
+function warmupAns(btn,correct){
+  document.querySelectorAll('#warmup-opts .lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById('warmup-fb');
+  if(correct){fb.style.color='#27AE60';fb.textContent="✓ Correct! 3:30 = half past three. Now let's learn emergencies!";speak('Half past three');}
+  else{fb.style.color='#E74C3C';fb.textContent='✗ Try again! Half past = 30 minutes';}
+}
+
+// ── QUIZ ──
+const quizData=[
+  {q:'What number do you call for emergencies in most countries?',opts:['999','112','000','119'],correct:1},
+  {q:'How do you say "Мне нужна скорая"?',opts:['I need the police','I need an ambulance','Call the fire brigade','Help me please'],correct:1},
+  {q:'"Stay calm" means:',opts:['Позвоните нам','Оставайтесь снаружи','Сохраняйте спокойствие','Уходите'],correct:2},
+  {q:'Which is correct to report a fire?',opts:["There's fire","There is a fire","Fire is here","A fire has"],correct:1},
+  {q:'"Unconscious" means:',opts:['Испуганный','Раненый','Без сознания','Больной'],correct:2},
+];
+const qc=document.getElementById('quiz-items');
+const quizAnswers=new Array(quizData.length).fill(null);
+quizData.forEach((q,qi)=>{
+  const d=document.createElement('div');d.className='quiz-item';
+  d.innerHTML=`<div class="quiz-q"><span class="quiz-num">${qi+1}.</span>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQ(this,${qi},${oi},${q.correct})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qf${qi}"></div>`;
+  qc.appendChild(d);
+});
+function answerQ(btn,qi,oi,correct){
+  const parent=btn.closest('.quiz-item');
+  [...parent.querySelectorAll('.quiz-opt')].forEach(b=>{b.classList.remove('correct','wrong');b.disabled=true;});
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi!==correct)parent.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  quizAnswers[qi]=oi===correct;
+  const fb=document.getElementById('qf'+qi);
+  fb.className='quiz-feedback '+(oi===correct?'ok':'bad');
+  fb.textContent=oi===correct?'✓ Correct!':'✗ Correct: '+quizData[qi].opts[correct];
+  if(oi===correct)speak(quizData[qi].opts[correct]);
+  updateProgress();
+}
+function showScore(){
+  const c=quizAnswers.filter(a=>a===true).length;
+  const box=document.getElementById('score-box');box.classList.add('show');
+  document.getElementById('score-num').textContent=c+'/5';
+  const msgs=['Study more — this lesson could save a life!','Keep going!','Well done!','Almost perfect!','Perfect! You are ready for any emergency! 🚨'];
+  document.getElementById('score-msg').textContent=msgs[c]||msgs[4];
+  box.scrollIntoView({behavior:'smooth',block:'center'});setProgress(100);
+}
+function resetQuiz(){
+  quizAnswers.fill(null);document.getElementById('score-box').classList.remove('show');
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  document.querySelectorAll('.quiz-feedback').forEach(f=>f.textContent='');
+}
+function updateProgress(){const a=quizAnswers.filter(a=>a!==null).length;setProgress(Math.round(a/quizData.length*100));}
+function setProgress(p){document.getElementById('progbar').style.width=p+'%';document.getElementById('progpct').textContent=p+'%';}
+
+// ── TIMER ──
+let totalSecs=3600,timerInterval=null,timerRunning=false;
+function toggleTimer(){
+  const btn=document.getElementById('tbtn');
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;btn.textContent='▶ Resume';}
+  else{
+    timerInterval=setInterval(()=>{
+      if(totalSecs<=0){clearInterval(timerInterval);return;}
+      totalSecs--;
+      const m=Math.floor(totalSecs/60),s=totalSecs%60;
+      document.getElementById('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      const steps=document.querySelectorAll('.tstep');
+      const mLeft=Math.floor(totalSecs/60);
+      const thr=[55,45,35,25,15,5,0];let ai=0;
+      for(let i=0;i<thr.length;i++){if(mLeft<=60&&mLeft>thr[i])ai=i;}
+      steps.forEach((s,i)=>{s.classList.remove('active','done');if(i===ai)s.classList.add('active');else if(i<ai)s.classList.add('done');});
+    },1000);
+    timerRunning=true;btn.textContent='⏸ Pause';
+  }
+}
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const ids=['warmup','vocab','grammar','listening','dialogue','activity','check'];
+  document.querySelectorAll('.tstep').forEach((s,i)=>{s.classList.remove('active');if(ids[i]===id)s.classList.add('active');});
+}
+</script>
+</body>
+</html>

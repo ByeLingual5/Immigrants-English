@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 06 — At the Supermarket</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F7F3;--card:#fff;--accent:#2E7D32;--accent2:#E65100;--accent3:#1565C0;
+  --text:#1A1A1A;--text2:#555;--text3:#999;--border:#D8E8D8;
+  --shadow:0 2px 14px rgba(0,0,0,0.07);--radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+
+.course-header{background:linear-gradient(135deg,#2E7D32 0%,#1B5E20 100%);color:#fff;padding:28px 40px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.course-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
+.course-title{font-family:'Bitter',serif;font-size:26px;line-height:1.25;margin-top:4px;}
+.badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap;}
+
+.timer-bar{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-wrap:wrap;}
+.tstep{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text3);background:var(--bg);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tstep.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tstep.done{background:#E8F5E9;color:#2E7D32;border-color:#A5D6A7;}
+.timer-steps{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
+.timer-clock{font-family:'Bitter',serif;font-size:22px;color:var(--accent2);min-width:58px;text-align:right;cursor:pointer;user-select:none;}
+.timer-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:background .15s;}
+.timer-btn:hover{background:#1B5E20;}
+
+.main{max-width:860px;margin:0 auto;padding:32px 24px 60px;}
+.lesson-progress{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.prog-label{font-size:13px;font-weight:600;color:var(--text2);}
+.prog-bar-wrap{flex:1;min-width:120px;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;background:var(--accent);border-radius:4px;width:0%;transition:width .5s ease;}
+.prog-pct{font-size:13px;font-weight:700;color:var(--accent);min-width:36px;}
+
+.section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;border:1px solid var(--border);}
+.section:nth-child(1){animation:fadeUp .35s ease both;}
+.section:nth-child(2){animation:fadeUp .35s .05s ease both;}
+.section:nth-child(3){animation:fadeUp .35s .10s ease both;}
+.section:nth-child(4){animation:fadeUp .35s .15s ease both;}
+.section:nth-child(5){animation:fadeUp .35s .20s ease both;}
+.section:nth-child(6){animation:fadeUp .35s .25s ease both;}
+.section:nth-child(7){animation:fadeUp .35s .30s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section-head{display:flex;align-items:center;gap:14px;padding:18px 24px 16px;border-bottom:1px solid var(--border);}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-meta{flex:1;}
+.section-name{font-size:17px;font-weight:700;color:var(--text);}
+.section-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.section-time{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.section-body{padding:22px 24px;}
+
+.info-box{background:#E8F5E9;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:18px;font-size:15px;color:var(--text2);line-height:1.75;}
+
+/* AISLE MAP */
+.store-map{background:var(--bg);border:2px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.store-header{background:var(--accent);color:#fff;padding:10px 16px;font-size:13px;font-weight:700;text-align:center;letter-spacing:.05em;}
+.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
+.aisle{border:1px solid var(--border);padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;}
+.aisle:hover{background:#E8F5E9;}
+.aisle.selected{background:#E8F5E9;border-color:var(--accent);}
+.aisle-icon{font-size:24px;margin-bottom:4px;}
+.aisle-name{font-size:12px;font-weight:700;color:var(--accent);}
+.aisle-num{font-size:11px;color:var(--text3);}
+
+/* FOOD CARDS */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:16px;}
+.food-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .15s;}
+.food-card:hover{border-color:var(--accent);background:#E8F5E9;}
+.food-emoji{font-size:26px;margin-bottom:4px;}
+.food-en{font-size:12px;font-weight:700;color:var(--text);}
+.food-ru{font-size:11px;color:var(--text3);}
+
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:16px;}
+.vocab-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:11px;}
+.vocab-play{width:34px;height:34px;background:#E8F5E9;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;color:var(--accent);transition:background .15s;}
+.vocab-play:hover{background:var(--accent);color:#fff;}
+.vocab-en{font-size:15px;font-weight:600;color:var(--text);}
+.vocab-ru{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* PRICE TAG */
+.price-tag{background:#FFF9E6;border:2px solid #F9A825;border-radius:12px;padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.price-tag-main{font-family:'Bitter',serif;font-size:28px;font-weight:700;color:#2E7D32;}
+.price-tag-info{flex:1;}
+.price-tag-name{font-size:16px;font-weight:700;color:var(--text);}
+.price-tag-detail{font-size:13px;color:var(--text2);margin-top:2px;}
+.price-tag-badge{font-size:11px;font-weight:700;background:#E65100;color:#fff;padding:3px 8px;border-radius:6px;display:inline-block;margin-top:4px;}
+
+/* GRAMMAR */
+.gram-box{background:#FFF3E0;border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:14px;}
+.gram-rule{font-size:15px;font-weight:700;color:var(--accent2);margin-bottom:10px;}
+.gram-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.gram-en{font-size:15px;font-weight:600;color:var(--text);}
+.gram-ru{font-size:13px;color:var(--text3);}
+.gram-tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;}
+.gram-play{background:none;border:none;cursor:pointer;font-size:14px;color:var(--accent2);padding:0 4px;}
+.ex-input{border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:15px;font-family:'Outfit',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s;}
+.ex-input:focus{border-color:var(--accent);}
+.ex-input.correct{border-color:#27AE60;background:#EAF9EE;}
+.ex-input.wrong{border-color:#E74C3C;background:#FDECEA;}
+
+/* SHOPPING LIST GAME */
+.shopping-game{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;}
+.game-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;}
+.shopping-list{background:#fff;border:2px dashed var(--border);border-radius:10px;padding:14px;margin-bottom:14px;}
+.list-title{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.list-items{display:flex;flex-direction:column;gap:6px;}
+.list-item{display:flex;align-items:center;gap:8px;font-size:15px;}
+.list-check{width:20px;height:20px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;font-size:12px;}
+.list-check.checked{background:var(--accent);border-color:var(--accent);color:#fff;}
+.shelf-items{display:flex;flex-wrap:wrap;gap:8px;}
+.shelf-item{background:#fff;border:2px solid var(--border);border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s;display:flex;align-items:center;gap:6px;}
+.shelf-item:hover{border-color:var(--accent);}
+.shelf-item.found{border-color:var(--accent);background:#E8F5E9;color:var(--accent);font-weight:600;}
+
+/* AUDIO */
+.audio-player{background:#E8F5E9;border:1px solid #A5D6A7;border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.audio-title{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.audio-script{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:12px;display:none;}
+.audio-script.show{display:block;}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.play-btn{width:44px;height:44px;background:var(--accent);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;flex-shrink:0;transition:background .15s;}
+.play-btn:hover{background:#1B5E20;}.play-btn.playing{background:var(--accent2);}
+.speed-btns{display:flex;gap:4px;margin-left:auto;}
+.speed-btn{background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--text2);transition:all .15s;}
+.speed-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.lq-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.lq-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.lq-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.lq-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--text);transition:all .15s;}
+.lq-opt:hover{border-color:var(--accent);color:var(--accent);}
+.lq-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.lq-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+
+/* DIALOGUE */
+.dialogue-box{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.msg{display:flex;gap:12px;align-items:flex-start;}
+.msg.right{flex-direction:row-reverse;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg);border:1px solid var(--border);}
+.msg-name{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:3px;}
+.msg.right .msg-name{text-align:right;color:rgba(255,255,255,.7);}
+.msg-bubble{max-width:78%;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;}
+.msg .msg-bubble{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px 12px 12px 12px;}
+.msg.right .msg-bubble{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px;}
+.msg-play-btn{background:none;border:none;cursor:pointer;font-size:15px;margin-left:6px;color:var(--accent);transition:transform .1s;}
+.msg.right .msg-play-btn{color:rgba(255,255,255,.8);}
+.msg-play-btn:hover{transform:scale(1.2);}
+
+/* QUIZ */
+.quiz-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.quiz-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;gap:10px;}
+.quiz-num{font-size:12px;font-weight:700;color:var(--text3);min-width:20px;}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.quiz-opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--text);transition:all .15s;}
+.quiz-opt:hover{border-color:var(--accent);}
+.quiz-opt.correct{border-color:#27AE60;background:#EAF9EE;color:#1A6B38;font-weight:700;}
+.quiz-opt.wrong{border-color:#E74C3C;background:#FDECEA;color:#922B21;}
+.quiz-feedback{font-size:13px;margin-top:8px;font-weight:600;}
+.quiz-feedback.ok{color:#27AE60;}.quiz-feedback.bad{color:#E74C3C;}
+.score-box{display:none;text-align:center;padding:24px;background:#E8F5E9;border-radius:12px;margin-top:16px;border:2px solid #A5D6A7;}
+.score-box.show{display:block;}
+.score-num{font-family:'Bitter',serif;font-size:48px;color:var(--accent);}
+.score-label{font-size:15px;color:var(--text2);margin-top:4px;}
+.score-msg{font-size:14px;color:var(--text3);margin-top:8px;}
+.btn-primary{background:var(--accent);border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;color:#fff;transition:background .15s;}
+.btn-primary:hover{background:#1B5E20;}
+.btn-secondary{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--text2);transition:all .15s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;margin-top:12px;transition:background .15s;}
+.check-btn:hover{background:#1B5E20;}
+@media(max-width:600px){.course-header{padding:20px;}.course-title{font-size:20px;}.timer-bar{padding:10px 14px;}.main{padding:18px 12px 50px;}.section-head,.section-body{padding:14px 16px;}.store-grid{grid-template-columns:repeat(2,1fr);}.food-grid{grid-template-columns:repeat(3,1fr);}}
+</style>
+</head>
+<body>
+
+<header class="course-header">
+  <div>
+    <div class="course-label">English for Immigrants · Lesson 06 of 16</div>
+    <h1 class="course-title">At the Supermarket 🛒</h1>
+  </div>
+  <div class="header-badges">
+    <span class="badge">⏱ 60 minutes</span>
+    <span class="badge">📗 Level A1</span>
+    <span class="badge">🛒 Shopping · 🥦 Food · 💳 Checkout</span>
+  </div>
+</header>
+
+<div class="timer-bar">
+  <div class="timer-steps">
+    <div class="tstep active" onclick="goTo('warmup')">🌅 Warm-up <span style="opacity:.7">5'</span></div>
+    <div class="tstep" onclick="goTo('vocab')">📖 Vocab <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('grammar')">📐 Grammar <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('listening')">🎧 Listening <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('dialogue')">💬 Dialogue <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('activity')">✍️ Practice <span style="opacity:.7">10'</span></div>
+    <div class="tstep" onclick="goTo('check')">✅ Check <span style="opacity:.7">5'</span></div>
+  </div>
+  <div class="timer-clock" id="clock" onclick="toggleTimer()">60:00</div>
+  <button class="timer-btn" onclick="toggleTimer()" id="tbtn">▶ Start</button>
+</div>
+
+<main class="main">
+  <div class="lesson-progress">
+    <span class="prog-label">Lesson progress</span>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="progbar"></div></div>
+    <span class="prog-pct" id="progpct">0%</span>
+  </div>
+
+  <!-- WARM-UP -->
+  <section class="section" id="warmup">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8F5E9;">🌅</div>
+      <div class="section-meta"><div class="section-name">Warm-up — Разминка</div><div class="section-sub">Продукты, магазин, и как не потеряться</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="info-box"><strong>Урок 06 — В супермаркете.</strong><br>
+      Поход в магазин — одна из первых самостоятельных задач в новой стране. Сегодня научимся ориентироваться по отделам, читать ценники, спрашивать где что лежит и общаться на кассе. Без этих навыков — голодно! 😄🥦</div>
+      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;">Из урока 05 — как сказать "Where do I get off?" по-русски?</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="warmup-opts">
+        <button class="lq-opt" onclick="warmupAns(this,false)">Где мне пересесть?</button>
+        <button class="lq-opt" onclick="warmupAns(this,true)">Где мне выйти?</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Когда следующий автобус?</button>
+        <button class="lq-opt" onclick="warmupAns(this,false)">Сколько стоит билет?</button>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-top:10px;min-height:20px;" id="warmup-fb"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8F5E9;">📖</div>
+      <div class="section-meta"><div class="section-name">Vocabulary — Продукты и магазин</div><div class="section-sub">Нажмите на карточку · 🔊 для слов</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Store map -->
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">🏪 Store Map — Нажмите на отдел чтобы услышать</p>
+      <div class="store-map">
+        <div class="store-header">🛒 SUPERMARKET — Click an aisle to hear it</div>
+        <div class="store-grid" id="store-grid"></div>
+      </div>
+
+      <!-- Food items -->
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px;">🍎 Продукты — нажмите чтобы услышать</p>
+      <div class="food-grid" id="food-grid"></div>
+
+      <!-- Supermarket vocab -->
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px;">🏷️ Слова супермаркета</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+
+      <!-- Reading a price tag -->
+      <p style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px;">🏷️ Как читать ценник — Price Tag</p>
+      <div id="price-tags"></div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="playAllFood()">🔊 Play all foods</button>
+        <button class="btn-secondary" onclick="playAllVocab()">🔊 Play all vocab</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="section" id="grammar">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FFF3E0;">📐</div>
+      <div class="section-meta"><div class="section-name">Grammar — Some / Any · Countable & Uncountable</div><div class="section-sub">I need some milk · Do you have any bread?</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="gram-box">
+        <div class="gram-rule">Some / Any — когда использовать?</div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:12px;">💡 <strong>some</strong> — в утверждениях (I need some apples) · <strong>any</strong> — в вопросах и отрицаниях (Do you have any milk?)</p>
+        <div id="gram-some"></div>
+      </div>
+      <div class="gram-box" style="background:#E8F5E9;border-color:#2E7D32;margin-top:0;">
+        <div class="gram-rule" style="color:#2E7D32;">Счётные и несчётные существительные</div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:12px;">💡 Счётные (можно посчитать): <em>an apple, two bananas</em> · Несчётные (нельзя): <em>milk, bread, rice, water</em></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="gram-count"></div>
+      </div>
+      <p style="font-size:14px;font-weight:700;color:var(--text2);margin:16px 0 10px;text-transform:uppercase;letter-spacing:.05em;">Упражнение — some или any?</p>
+      <div id="gram-ex" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <button class="check-btn" onclick="checkGrammar()">Проверить ✓</button>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="section" id="listening">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8F5E9;">🎧</div>
+      <div class="section-meta"><div class="section-name">Listening — Аудирование</div><div class="section-sub">В супермаркете · На кассе</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="audio-player">
+        <div class="audio-title">🎙 Track 1 — Finding a product</div>
+        <div class="audio-script" id="script1">
+          <strong>Customer:</strong> Excuse me, where can I find the pasta?<br>
+          <strong>Staff:</strong> Of course! Pasta is in aisle four, on the right side, next to the sauces.<br>
+          <strong>Customer:</strong> And do you have any gluten-free pasta?<br>
+          <strong>Staff:</strong> Yes, we do. It's on the bottom shelf, in the health food section at the end of aisle four.<br>
+          <strong>Customer:</strong> Is it on sale today?<br>
+          <strong>Staff:</strong> Yes! It's twenty percent off this week.<br>
+          <strong>Customer:</strong> Perfect, thank you so much!<br>
+          <strong>Staff:</strong> You're welcome. Enjoy your shopping!
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play1" onclick="playTrack('t1')">▶</button>
+          <span id="lbl1" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script1')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs1"></div>
+
+      <div class="audio-player" style="margin-top:14px;">
+        <div class="audio-title">🎙 Track 2 — At the checkout</div>
+        <div class="audio-script" id="script2">
+          <strong>Cashier:</strong> Hello! Did you find everything you were looking for today?<br>
+          <strong>Customer:</strong> Yes, mostly. Do you have a loyalty card?<br>
+          <strong>Cashier:</strong> I don't have one. Can I get one today?<br>
+          <strong>Cashier:</strong> Absolutely! Just fill in this form. Your total comes to thirty-two dollars and forty cents.<br>
+          <strong>Customer:</strong> I'll pay by card. Is contactless okay?<br>
+          <strong>Cashier:</strong> Of course. Just tap here. Would you like a bag?<br>
+          <strong>Customer:</strong> Yes please, one bag.<br>
+          <strong>Cashier:</strong> That's an extra ten cents. Here's your receipt. Have a lovely day!
+        </div>
+        <div class="audio-controls">
+          <button class="play-btn" id="play2" onclick="playTrack('t2')">▶</button>
+          <span id="lbl2" style="font-size:13px;color:var(--accent);font-weight:600;">Нажмите ▶ чтобы прослушать</span>
+          <div class="speed-btns">
+            <button class="speed-btn active" onclick="setSpeed(0.75,this)">0.75×</button>
+            <button class="speed-btn" onclick="setSpeed(1.0,this)">1×</button>
+            <button class="speed-btn" onclick="setSpeed(1.25,this)">1.25×</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-secondary" onclick="toggleScript('script2')">📄 Показать/скрыть текст</button></div>
+      </div>
+      <div id="lqs2"></div>
+    </div>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section class="section" id="dialogue">
+    <div class="section-head">
+      <div class="section-icon" style="background:#FDF0F8;">💬</div>
+      <div class="section-meta"><div class="section-name">Dialogue — В супермаркете</div><div class="section-sub">Читайте вслух · нажмите 🔊 для озвучки</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="dialogue-box" id="dialogue-box"></div>
+      <div style="background:#E8F5E9;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;">
+        <div style="font-size:13px;font-weight:700;color:#1B5E20;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;">🎭 Ролевая игра</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;">Разыграйте 2 сценария: <strong>спросить где находится продукт</strong> и <strong>общение на кассе</strong>. Используйте свой реальный список покупок!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="section" id="activity">
+    <div class="section-head">
+      <div class="section-icon" style="background:#F5F5F0;">✍️</div>
+      <div class="section-meta"><div class="section-name">Practice — Практика</div><div class="section-sub">Список покупок · Угадай продукт · Диктовка</div></div>
+      <div class="section-time">10 min</div>
+    </div>
+    <div class="section-body">
+
+      <!-- Shopping list game -->
+      <div class="shopping-game">
+        <div class="game-title">🛒 Shopping List Game — Найди продукты</div>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:12px;">Нажимайте на продукты снизу чтобы найти всё из списка покупок!</p>
+        <div class="shopping-list">
+          <div class="list-title">📝 Shopping List — Список покупок</div>
+          <div class="list-items" id="list-items"></div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px;">🏪 On the shelf — На полке:</div>
+        <div class="shelf-items" id="shelf-items"></div>
+        <div style="font-size:13px;font-weight:600;margin-top:12px;min-height:18px;color:var(--accent);" id="game-score"></div>
+      </div>
+
+      <!-- Food emoji quiz -->
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
+        <div style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;">🍎 What is this? — Угадай продукт</div>
+        <div id="emoji-quiz"></div>
+      </div>
+
+      <!-- Build your sentence -->
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;">💬 Ask the staff — Спросите сотрудника</div>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:12px;">Составьте вопрос и услышьте его вслух!</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <select id="q-where" style="padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-size:14px;background:var(--bg);cursor:pointer;">
+            <option>Excuse me, where</option><option>Do you know where</option><option>Can you tell me where</option>
+          </select>
+          <select id="q-item" style="padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-size:14px;background:var(--bg);cursor:pointer;">
+            <option>the milk is</option><option>the bread is</option><option>the cheese is</option>
+            <option>the eggs are</option><option>the pasta is</option><option>the coffee is</option>
+          </select>
+          <button class="btn-primary" onclick="speakQuestion()">🔊 Say it!</button>
+        </div>
+        <div id="q-preview" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:15px;color:var(--text2);display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="section" id="check">
+    <div class="section-head">
+      <div class="section-icon" style="background:#E8F5E9;">✅</div>
+      <div class="section-meta"><div class="section-name">Check — Проверка понимания</div><div class="section-sub">5 вопросов · Без подсказок!</div></div>
+      <div class="section-time">5 min</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:15px;color:var(--text2);margin-bottom:18px;line-height:1.7;">Проверьте себя без подсказок!</p>
+      <div id="quiz-items"></div>
+      <div class="score-box" id="score-box">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-label">Lesson 06 complete! 🛒</div>
+        <div class="score-msg" id="score-msg"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="check-btn" onclick="showScore()">Завершить урок ✓</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Попробовать снова</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+let speechRate=0.75;
+function speak(text,btn){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=speechRate;
+  if(btn){btn.style.opacity='.5';u.onend=()=>btn.style.opacity='1';}
+  window.speechSynthesis.speak(u);
+}
+function setSpeed(s,btn){speechRate=s;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+
+// DATA
+const aisles=[
+  {icon:'🥩',name:'Meat & Fish',num:'Aisle 1',ru:'Мясо и рыба'},
+  {icon:'🥛',name:'Dairy',num:'Aisle 2',ru:'Молочное'},
+  {icon:'🥦',name:'Fruit & Veg',num:'Aisle 3',ru:'Фрукты и овощи'},
+  {icon:'🍞',name:'Bakery',num:'Aisle 4',ru:'Выпечка'},
+  {icon:'🧃',name:'Drinks',num:'Aisle 5',ru:'Напитки'},
+  {icon:'🥫',name:'Canned goods',num:'Aisle 6',ru:'Консервы'},
+  {icon:'🧹',name:'Cleaning',num:'Aisle 7',ru:'Уборка'},
+  {icon:'💊',name:'Pharmacy',num:'Aisle 8',ru:'Аптека'},
+  {icon:'🧊',name:'Frozen foods',num:'Aisle 9',ru:'Заморозка'},
+];
+const foods=[
+  {emoji:'🍎',en:'Apple',ru:'Яблоко'},{emoji:'🍌',en:'Banana',ru:'Банан'},
+  {emoji:'🥦',en:'Broccoli',ru:'Брокколи'},{emoji:'🥕',en:'Carrot',ru:'Морковь'},
+  {emoji:'🍅',en:'Tomato',ru:'Помидор'},{emoji:'🥔',en:'Potato',ru:'Картофель'},
+  {emoji:'🍋',en:'Lemon',ru:'Лимон'},{emoji:'🧅',en:'Onion',ru:'Лук'},
+  {emoji:'🥚',en:'Eggs',ru:'Яйца'},{emoji:'🥛',en:'Milk',ru:'Молоко'},
+  {emoji:'🧀',en:'Cheese',ru:'Сыр'},{emoji:'🍞',en:'Bread',ru:'Хлеб'},
+  {emoji:'🍗',en:'Chicken',ru:'Курица'},{emoji:'🐟',en:'Fish',ru:'Рыба'},
+  {emoji:'🍚',en:'Rice',ru:'Рис'},{emoji:'🍝',en:'Pasta',ru:'Паста'},
+  {emoji:'☕',en:'Coffee',ru:'Кофе'},{emoji:'🫖',en:'Tea',ru:'Чай'},
+];
+const vocabData=[
+  {en:'Aisle',ru:'Ряд / проход'},{en:'Checkout',ru:'Касса'},
+  {en:'Receipt',ru:'Чек'},{en:'On sale',ru:'Со скидкой'},
+  {en:'Expiry date',ru:'Срок годности'},{en:'Organic',ru:'Органический'},
+  {en:'Refund',ru:'Возврат денег'},{en:'Trolley / Cart',ru:'Тележка'},
+  {en:'Basket',ru:'Корзина'},{en:'Self-checkout',ru:'Касса самообслуживания'},
+  {en:'Loyalty card',ru:'Карта лояльности'},{en:'Contactless',ru:'Бесконтактная оплата'},
+];
+const priceTags=[
+  {name:'Whole Milk',price:'$2.49',unit:'per litre',badge:'ORGANIC',extra:'Best before: 3 days'},
+  {name:'Sourdough Bread',price:'$3.99',unit:'800g loaf',badge:'ON SALE -20%',extra:'Bakery fresh today'},
+  {name:'Free-Range Eggs',price:'$4.50',unit:'12 eggs',badge:'SPECIAL OFFER',extra:'Expiry: 2 weeks'},
+];
+const gramSome=[
+  {en:'I need some milk.',ru:'Мне нужно молоко.',note:'some → утверждение'},
+  {en:'Do you have any cheese?',ru:'У вас есть сыр?',note:'any → вопрос'},
+  {en:'We don\'t have any bread.',ru:'У нас нет хлеба.',note:'any → отрицание'},
+  {en:'Would you like some coffee?',ru:'Хотите кофе?',note:'some → предложение'},
+  {en:'Is there any pasta left?',ru:'Осталась ли паста?',note:'any → вопрос об остатке'},
+];
+const gramCount=[
+  {type:'Countable ✅',items:['apple → apples','egg → eggs','banana → bananas','carrot → carrots'],color:'#2E7D32',bg:'#E8F5E9'},
+  {type:'Uncountable ❌',items:['milk (not milks)','bread (not breads)','rice (not rices)','water (not waters)'],color:'#E65100',bg:'#FFF3E0'},
+];
+const gramExercises=[
+  {prompt:'Do you have ___ apples?',answer:'any',hint:'any / some'},
+  {prompt:'I need ___ sugar.',answer:'some',hint:'any / some'},
+  {prompt:'We don\'t have ___ eggs.',answer:'any',hint:'any / some'},
+  {prompt:'Would you like ___ tea?',answer:'some',hint:'any / some'},
+  {prompt:'Is there ___ milk left?',answer:'any',hint:'any / some'},
+];
+const listenQs1=[
+  {q:'Where is the pasta? (Track 1)',opts:['Aisle 3','Aisle 4','Aisle 5','Aisle 2'],correct:1},
+  {q:'How much is the discount? (Track 1)',opts:['10%','15%','20%','25%'],correct:2},
+];
+const listenQs2=[
+  {q:'How does the customer pay? (Track 2)',opts:['Cash','Card contactless','Card chip','Voucher'],correct:1},
+  {q:'What is the total? (Track 2)',opts:['$28.40','$32.40','$32.10','$30.40'],correct:1},
+];
+const dialogueData=[
+  {side:'left',avatar:'🧳',name:'You (customer)',text:"Excuse me, I'm looking for olive oil. Which aisle is it in?"},
+  {side:'right',avatar:'🏪',name:'Store staff',text:"Olive oil is in aisle six, with the sauces and condiments. About halfway down on the left."},
+  {side:'left',avatar:'🧳',name:'You',text:"Great! And do you have any low-fat yoghurt?"},
+  {side:'right',avatar:'🏪',name:'Store staff',text:"Yes, it's in the dairy section, aisle two. We have several brands. The store brand is on sale today!"},
+  {side:'left',avatar:'🧳',name:'You',text:"Perfect! One more thing — where can I find the self-checkout?"},
+  {side:'right',avatar:'🏪',name:'Store staff',text:"Self-checkout is at the front of the store, on the right side as you exit. You can pay by card or cash there."},
+  {side:'left',avatar:'🧳',name:'You',text:"Thank you so much, you've been very helpful!"},
+  {side:'right',avatar:'🏪',name:'Store staff',text:"My pleasure! Enjoy your shopping!"},
+];
+const shoppingList=['Milk','Bread','Eggs','Cheese','Apples'];
+const shelfAll=['Milk','Bread','Eggs','Cheese','Apples','Pasta','Rice','Coffee','Chicken','Tomatoes','Butter','Juice'];
+const emojiQuiz=[
+  {emoji:'🥕',opts:['Carrot','Potato','Onion','Tomato'],correct:0},
+  {emoji:'🥦',opts:['Lettuce','Spinach','Broccoli','Cucumber'],correct:2},
+  {emoji:'🍋',opts:['Orange','Lemon','Mango','Lime'],correct:1},
+  {emoji:'🥚',opts:['Cheese','Milk','Butter','Eggs'],correct:3},
+  {emoji:'🍚',opts:['Pasta','Bread','Rice','Flour'],correct:2},
+];
+const quizData=[
+  {q:'What does "aisle" mean?',opts:['Касса','Ряд / проход','Ценник','Скидка'],correct:1},
+  {q:'Which is correct?',opts:['I need any milk','Do you have some apples?','We don\'t have any bread','I want some informations'],correct:2},
+  {q:'What is "expiry date"?',opts:['Цена за штуку','Срок годности','Дата доставки','Акция'],correct:1},
+  {q:'How do you ask where milk is?',opts:['Where milk?','Where is the milk, please?','Milk where is?','I want milk where'],correct:1},
+  {q:'"On sale" means:',opts:['Продаётся','Со скидкой','На полке','Свежий'],correct:1},
+];
+
+// RENDER STORE MAP
+const storeGrid=document.getElementById('store-grid');
+aisles.forEach(a=>{
+  const d=document.createElement('div');d.className='aisle';
+  d.onclick=()=>speak(a.name+', '+a.num);
+  d.innerHTML=`<div class="aisle-icon">${a.icon}</div><div class="aisle-name">${a.name}</div><div class="aisle-num">${a.num} · ${a.ru}</div>`;
+  storeGrid.appendChild(d);
+});
+
+// RENDER FOODS
+const fg=document.getElementById('food-grid');
+foods.forEach(f=>{
+  const d=document.createElement('div');d.className='food-card';
+  d.onclick=()=>speak(f.en);
+  d.innerHTML=`<div class="food-emoji">${f.emoji}</div><div class="food-en">${f.en}</div><div class="food-ru">${f.ru}</div>`;
+  fg.appendChild(d);
+});
+function playAllFood(){let i=0;function n(){if(i>=foods.length)return;speak(foods[i].en);i++;setTimeout(n,1600);}n();}
+function playAllVocab(){let i=0;function n(){if(i>=vocabData.length)return;speak(vocabData[i].en);i++;setTimeout(n,1700);}n();}
+
+// RENDER VOCAB
+const vg=document.getElementById('vocab-grid');
+vocabData.forEach(w=>{
+  const d=document.createElement('div');d.className='vocab-card';
+  d.innerHTML=`<button class="vocab-play" onclick="speak('${w.en}',this)">🔊</button>
+    <div><div class="vocab-en">${w.en}</div><div class="vocab-ru">${w.ru}</div></div>`;
+  vg.appendChild(d);
+});
+
+// RENDER PRICE TAGS
+const ptDiv=document.getElementById('price-tags');
+priceTags.forEach(pt=>{
+  ptDiv.innerHTML+=`<div class="price-tag">
+    <div class="price-tag-main">${pt.price}</div>
+    <div class="price-tag-info">
+      <div class="price-tag-name">${pt.name}</div>
+      <div class="price-tag-detail">${pt.unit} · ${pt.extra}</div>
+      <span class="price-tag-badge">${pt.badge}</span>
+    </div>
+    <button class="btn-secondary" onclick="speak('${pt.name}, ${pt.price}, ${pt.unit}')">🔊</button>
+  </div>`;
+});
+
+// GRAMMAR
+const gs=document.getElementById('gram-some');
+gramSome.forEach(e=>{
+  gs.innerHTML+=`<div class="gram-row">
+    <button class="gram-play" onclick="speak('${e.en.replace(/'/g,"\\'")}')">🔊</button>
+    <span class="gram-en">${e.en}</span><span class="gram-ru">${e.ru}</span>
+    <span class="gram-tag" style="background:#FFF3E0;color:var(--accent2);">${e.note}</span></div>`;
+});
+const gc=document.getElementById('gram-count');
+gramCount.forEach(g=>{
+  gc.innerHTML+=`<div style="background:${g.bg};border-radius:10px;padding:12px;">
+    <div style="font-size:13px;font-weight:700;color:${g.color};margin-bottom:8px;">${g.type}</div>
+    ${g.items.map(i=>`<div style="font-size:13px;padding:3px 0;color:var(--text);">${i}</div>`).join('')}</div>`;
+});
+const gex=document.getElementById('gram-ex');
+gramExercises.forEach((ex,i)=>{
+  const parts=ex.prompt.split('___');
+  gex.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="font-size:15px;">${parts[0]}</span>
+    <input class="ex-input" id="gi${i}" placeholder="${ex.hint}" data-answer="${ex.answer}" style="width:100px;" onkeydown="if(event.key==='Enter')checkGrammar()">
+    <span style="font-size:15px;">${parts[1]||''}</span>
+    <button style="background:none;border:none;cursor:pointer;font-size:15px;color:var(--accent);" onclick="speak('${ex.prompt.replace('___',ex.answer).replace(/'/g,"\\'")}')">🔊</button>
+  </div>`;
+});
+function checkGrammar(){
+  gramExercises.forEach((ex,i)=>{
+    const inp=document.getElementById('gi'+i);if(!inp)return;
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===ex.answer)inp.classList.add('correct');
+    else if(inp.value.trim())inp.classList.add('wrong');
+  });
+}
+
+// AUDIO
+const tracks={
+  t1:`Excuse me, where can I find the pasta? Of course! Pasta is in aisle four, on the right side, next to the sauces. And do you have any gluten-free pasta? Yes, we do. It's on the bottom shelf, in the health food section at the end of aisle four. Is it on sale today? Yes! It's twenty percent off this week. Perfect, thank you so much! You're welcome. Enjoy your shopping!`,
+  t2:`Hello! Did you find everything you were looking for today? Yes, mostly. Do you have a loyalty card? I don't have one. Can I get one today? Absolutely! Just fill in this form. Your total comes to thirty-two dollars and forty cents. I'll pay by card. Is contactless okay? Of course. Just tap here. Would you like a bag? Yes please, one bag. That's an extra ten cents. Here's your receipt. Have a lovely day!`
+};
+function playTrack(id){
+  const n=id==='t1'?1:2;const btn=document.getElementById('play'+n),lbl=document.getElementById('lbl'+n);
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.classList.remove('playing');btn.textContent='▶';lbl.textContent='Нажмите ▶ чтобы прослушать';return;}
+  btn.textContent='⏸';btn.classList.add('playing');lbl.textContent='Playing...';
+  const u=new SpeechSynthesisUtterance(tracks[id]);u.lang='en-US';u.rate=speechRate;
+  u.onend=()=>{btn.textContent='▶';btn.classList.remove('playing');lbl.textContent='Прослушано ✓';};
+  window.speechSynthesis.speak(u);
+}
+function toggleScript(id){document.getElementById(id).classList.toggle('show');}
+function renderLQs(data,cid){
+  const c=document.getElementById(cid);
+  data.forEach((lq,qi)=>{
+    const d=document.createElement('div');d.className='lq-item';
+    d.innerHTML=`<div class="lq-text">${qi+1}. ${lq.q}</div>
+      <div class="lq-opts">${lq.opts.map((o,oi)=>`<button class="lq-opt" onclick="answerLQ(this,${oi},${lq.correct})">${o}</button>`).join('')}</div>`;
+    c.appendChild(d);
+  });
+}
+renderLQs(listenQs1,'lqs1');renderLQs(listenQs2,'lqs2');
+function answerLQ(btn,oi,correct){
+  btn.closest('.lq-opts').querySelectorAll('.lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi===correct)speak(btn.textContent);
+}
+
+// DIALOGUE
+const db=document.getElementById('dialogue-box');
+dialogueData.forEach(msg=>{
+  db.innerHTML+=`<div class="msg ${msg.side==='right'?'right':''}">
+    <div class="msg-avatar">${msg.avatar}</div>
+    <div><div class="msg-name">${msg.name}</div>
+    <div class="msg-bubble">${msg.text}<button class="msg-play-btn" onclick="speak('${msg.text.replace(/'/g,"\\'")}')">🔊</button></div></div></div>`;
+});
+
+// SHOPPING LIST GAME
+const listDiv=document.getElementById('list-items');
+const shelfDiv=document.getElementById('shelf-items');
+const found=new Set();
+shoppingList.forEach(item=>{
+  listDiv.innerHTML+=`<div class="list-item" id="li-${item}">
+    <div class="list-check" id="lc-${item}">✓</div>
+    <span>${item}</span></div>`;
+});
+[...shelfAll].sort(()=>Math.random()-.5).forEach(item=>{
+  const d=document.createElement('button');d.className='shelf-item';
+  d.id='si-'+item;d.textContent=item;
+  d.onclick=()=>{
+    if(shoppingList.includes(item)&&!found.has(item)){
+      found.add(item);d.classList.add('found');
+      document.getElementById('lc-'+item).classList.add('checked');
+      speak(item);
+      document.getElementById('game-score').textContent=`Found: ${found.size} / ${shoppingList.length} ${found.size===shoppingList.length?'🎉 All done!':''}`;
+    }
+  };
+  shelfDiv.appendChild(d);
+});
+
+// EMOJI QUIZ
+let eqIdx=0;
+function renderEmojiQuiz(){
+  const eq=document.getElementById('emoji-quiz');
+  const current=emojiQuiz[eqIdx%emojiQuiz.length];
+  eq.innerHTML=`<div style="text-align:center;">
+    <div style="font-size:64px;margin-bottom:14px;">${current.emoji}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px;">
+      ${current.opts.map((o,i)=>`<button class="lq-opt" onclick="checkEQ(this,${i},${current.correct},'${o}')">${o}</button>`).join('')}
+    </div>
+    <div style="font-size:13px;font-weight:600;min-height:18px;" id="eq-fb"></div>
+    <button class="btn-secondary" style="margin-top:10px;" onclick="eqIdx++;renderEmojiQuiz()">Next →</button>
+  </div>`;
+}
+function checkEQ(btn,oi,correct,word){
+  document.querySelectorAll('#emoji-quiz .lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(oi===correct?'correct':'wrong');
+  const fb=document.getElementById('eq-fb');
+  if(oi===correct){fb.style.color='#27AE60';fb.textContent='✓ Correct! '+word;speak(word);}
+  else{fb.style.color='#E74C3C';fb.textContent='✗ It is: '+emojiQuiz[eqIdx%emojiQuiz.length].opts[correct];}
+}
+renderEmojiQuiz();
+
+// BUILD QUESTION
+function speakQuestion(){
+  const w=document.getElementById('q-where').value;
+  const item=document.getElementById('q-item').value;
+  const q=w+' '+item+'?';
+  document.getElementById('q-preview').style.display='block';
+  document.getElementById('q-preview').textContent='"'+q+'"';
+  speak(q);
+}
+
+// WARMUP
+function warmupAns(btn,correct){
+  document.querySelectorAll('#warmup-opts .lq-opt').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById('warmup-fb');
+  if(correct){fb.style.color='#27AE60';fb.textContent="✓ Правильно! Теперь идём в магазин! 🛒";speak('Where do I get off?');}
+  else{fb.style.color='#E74C3C';fb.textContent='✗ Try again!';}
+}
+
+// QUIZ
+const qc=document.getElementById('quiz-items');
+const quizAnswers=new Array(quizData.length).fill(null);
+quizData.forEach((q,qi)=>{
+  const d=document.createElement('div');d.className='quiz-item';
+  d.innerHTML=`<div class="quiz-q"><span class="quiz-num">${qi+1}.</span>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQ(this,${qi},${oi},${q.correct})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qf${qi}"></div>`;
+  qc.appendChild(d);
+});
+function answerQ(btn,qi,oi,correct){
+  const parent=btn.closest('.quiz-item');
+  [...parent.querySelectorAll('.quiz-opt')].forEach(b=>{b.classList.remove('correct','wrong');b.disabled=true;});
+  btn.classList.add(oi===correct?'correct':'wrong');
+  if(oi!==correct)parent.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  quizAnswers[qi]=oi===correct;
+  const fb=document.getElementById('qf'+qi);
+  fb.className='quiz-feedback '+(oi===correct?'ok':'bad');
+  fb.textContent=oi===correct?'✓ Correct!':'✗ Correct: '+quizData[qi].opts[correct];
+  if(oi===correct)speak(quizData[qi].opts[correct]);
+  updateProgress();
+}
+function showScore(){
+  const c=quizAnswers.filter(a=>a===true).length;
+  const box=document.getElementById('score-box');box.classList.add('show');
+  document.getElementById('score-num').textContent=c+'/5';
+  const msgs=['Keep shopping! 🛒','Good effort!','Well done!','Almost perfect!','Perfect! Ready to shop anywhere! 🌍'];
+  document.getElementById('score-msg').textContent=msgs[c]||msgs[4];
+  box.scrollIntoView({behavior:'smooth',block:'center'});setProgress(100);
+}
+function resetQuiz(){
+  quizAnswers.fill(null);document.getElementById('score-box').classList.remove('show');
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  document.querySelectorAll('.quiz-feedback').forEach(f=>f.textContent='');
+}
+function updateProgress(){const a=quizAnswers.filter(a=>a!==null).length;setProgress(Math.round(a/quizData.length*100));}
+function setProgress(p){document.getElementById('progbar').style.width=p+'%';document.getElementById('progpct').textContent=p+'%';}
+
+// TIMER
+let totalSecs=3600,timerInterval=null,timerRunning=false;
+function toggleTimer(){
+  const btn=document.getElementById('tbtn');
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;btn.textContent='▶ Resume';}
+  else{
+    timerInterval=setInterval(()=>{
+      if(totalSecs<=0){clearInterval(timerInterval);return;}
+      totalSecs--;
+      const m=Math.floor(totalSecs/60),s=totalSecs%60;
+      document.getElementById('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      const steps=document.querySelectorAll('.tstep');
+      const mLeft=Math.floor(totalSecs/60);
+      const thr=[55,45,35,25,15,5,0];let ai=0;
+      for(let i=0;i<thr.length;i++){if(mLeft<=60&&mLeft>thr[i])ai=i;}
+      steps.forEach((s,i)=>{s.classList.remove('active','done');if(i===ai)s.classList.add('active');else if(i<ai)s.classList.add('done');});
+    },1000);
+    timerRunning=true;btn.textContent='⏸ Pause';
+  }
+}
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const ids=['warmup','vocab','grammar','listening','dialogue','activity','check'];
+  document.querySelectorAll('.tstep').forEach((s,i)=>{s.classList.remove('active');if(ids[i]===id)s.classList.add('active');});
+}
+</script>
+</body>
+</html>
